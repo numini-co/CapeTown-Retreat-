@@ -240,7 +240,7 @@
         "title": "Compare real options before locking dates",
         "text": "Share your expected headcount, preferred month and whether stays are booked separately. We will map the right scope across [turnkey corporate offsite packages](/corporate-retreats/) or a [12-person company day](/programmes/).",
         "primaryCta": {
-          "label": "request a line-item ZAR quote",
+          "label": "Request a line-item ZAR quote",
           "href": "/contact/#corporate-retreats"
         },
         "secondaryCta": {
@@ -421,7 +421,7 @@
         "title": "Hand one coordinator your running order",
         "text": "Compare our [managed 3-day Cape Town offsites](/corporate-retreats/) or start with a focused [facilitated team day agenda](/programmes/) if your group is already local.",
         "primaryCta": {
-          "label": "brief us on your offsite dates",
+          "label": "Brief us on your offsite dates",
           "href": "/contact/#corporate-retreats"
         },
         "secondaryCta": {
@@ -585,7 +585,7 @@
         "title": "Turn one idea into a timed weekday programme",
         "text": "Explore our [weekday team building activities in Cape Town](/programmes/) or combine workshops inside [overnight team offsites](/corporate-retreats/) with room checks and catering coordinated.",
         "primaryCta": {
-          "label": "design a small-group team day",
+          "label": "Design a small-group team day",
           "href": "/contact/#programmes"
         },
         "secondaryCta": {
@@ -728,7 +728,7 @@
         "title": "Test one compliant home before scaling",
         "text": "If you manage Cape Town villas, see our [white-label villa partner pilot](/villa-partners/). Booking as a guest? Explore [permission-checked private retreats](/private-wellness-retreats/) with host checks handled upfront.",
         "primaryCta": {
-          "label": "discuss a compliant 1-home pilot",
+          "label": "Discuss a compliant 1-home pilot",
           "href": "/contact/#villa-partners"
         },
         "secondaryCta": {
@@ -800,10 +800,10 @@
               "caption": "Operational comparison across Cape Town & Winelands retreat archetypes (CPT drive times are off-peak; add 20–30 min peak)",
               "headers": [
                 "Factor",
-                "[City Bowl & Waterfront](/locations/city-bowl-waterfront/) hotels",
-                "[Camps Bay & Atlantic Seaboard](/locations/camps-bay-atlantic-seaboard/) villas",
-                "[Constantia Valley](/locations/constantia/) estates",
-                "[Cape Winelands](/locations/cape-winelands/) venues"
+                "City Bowl & Waterfront hotels",
+                "Camps Bay & Atlantic Seaboard villas",
+                "Constantia Valley estates",
+                "Cape Winelands venues"
               ],
               "rows": [
                 [
@@ -849,6 +849,10 @@
                   "10–25 pax multi-day leadership"
                 ]
               ]
+            },
+            {
+              "type": "p",
+              "text": "Read the full suburb logistics for [City Bowl & Waterfront](/locations/city-bowl-waterfront/), [Camps Bay & Atlantic Seaboard](/locations/camps-bay-atlantic-seaboard/), [Constantia Valley](/locations/constantia/) and the [Cape Winelands](/locations/cape-winelands/) before locking accommodation."
             }
           ]
         },
@@ -894,7 +898,7 @@
         "title": "We do not own villas or push one hotel",
         "text": "Get neutral briefing support through our [single-lead offsite coordination](/corporate-retreats/) or explore [vetted villa partner programmes](/villa-partners/) for guest-stay mornings.",
         "primaryCta": {
-          "label": "help us shortlist a venue",
+          "label": "Help us shortlist a venue",
           "href": "/contact/#corporate-retreats"
         },
         "secondaryCta": {
@@ -1051,7 +1055,7 @@
         "title": "One calm morning, zero WhatsApp juggling",
         "text": "Explore our [private wellness mornings & stays](/private-wellness-retreats/) or ask how to [add chef & wellness to your guest desk](/villa-partners/) under your villa brand.",
         "primaryCta": {
-          "label": "plan a private villa morning",
+          "label": "Plan a private villa morning",
           "href": "/contact/#private-wellness-retreats"
         },
         "secondaryCta": {
