@@ -1,0 +1,12 @@
+.env
+.env.*
+.vercel/
+dist/
+node_modules/
+__pycache__/
+*.py[cod]
+*.csv
+*.csv.gz
+*.geojson
+research/areas.json
+.DS_Store
