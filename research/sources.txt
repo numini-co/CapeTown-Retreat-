@@ -1,0 +1,11 @@
+[1] Inside Airbnb · Cape Town release 23 September 2026 — https://github.com/Khoro2001/cape-town-short-stay-platform/tree/bronze/snapshots/2026-09-23
+[2] Inside Airbnb · September 2025 comparison — https://github.com/tmabasa-ds/capetown-housing-analysis/blob/main/data/listings.csv
+[3] City of Cape Town · Official Suburb boundaries — https://github.com/tmabasa-ds/capetown-housing-analysis/blob/main/data/Official_Suburb.geojson
+[4] Ramasibi · 21459060 — https://www.airbnb.com/rooms/21459060
+[5] Boulders Beach Hotel · 50530420 — https://www.airbnb.com/rooms/50530420
+[6] Hollywood Mansion · 15704 — https://www.airbnb.com/rooms/15704
+[7] Municipal Planning, 2015 — https://github.com/laws-africa/openbylaws.org.za/blob/65810e537d6cd1460eee22c911d42461a6f3a432/za-cpt/act/by-law/2015/municipal-planning/eng/index.html
+[8] Events, 2009 — https://github.com/laws-africa/openbylaws.org.za/blob/65810e537d6cd1460eee22c911d42461a6f3a432/za-cpt/act/by-law/2009/events/eng@2016-08-19/index.html
+[9] Streets, Public Places and Noise, 2007 — https://github.com/laws-africa/openbylaws.org.za/blob/65810e537d6cd1460eee22c911d42461a6f3a432/za-cpt/act/by-law/2007/streets-public-places-noise-nuisances/eng/index.html
+[10] Public Parks, 2010 — https://github.com/laws-africa/openbylaws.org.za/blob/65810e537d6cd1460eee22c911d42461a6f3a432/za-cpt/act/by-law/2010/public-parks/eng/index.html
+[11] Nature Reserve, 2021 — https://github.com/laws-africa/openbylaws.org.za/blob/65810e537d6cd1460eee22c911d42461a6f3a432/za-cpt/act/by-law/2021/nature-reserve/eng/index.html

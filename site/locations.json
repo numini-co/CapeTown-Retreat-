@@ -1,0 +1,900 @@
+{
+  "hub": {
+    "slug": "locations",
+    "eyebrow": "Cape Town & Winelands areas",
+    "title": "Cape Town Retreat Locations & Offsite Areas",
+    "description": "Compare Cape Town retreat locations: Camps Bay villas, sheltered Constantia estates, City Bowl meeting rooms and Cape Winelands outside municipal borders.",
+    "h1": "Choose the area before the venue.",
+    "headline": [
+      "Choose the area",
+      "before the venue."
+    ],
+    "cta": "Shortlist the right area",
+    "intro": [
+      "Compare Cape Town retreat locations by airport drive time, wind and rain shelter, property stock and municipal boundaries before booking a single room.",
+      "Cape Town spreads across steep coastal passes, sheltered valleys and neighbouring wine municipalities. A working agenda that puts breakfast in Sea Point, a workshop in Stellenbosch and dinner in Hout Bay loses three hours to traffic and road closures. Choosing one cluster per day protects the conversations you flew here to have.",
+      "Start with four core zones below: three inside the City of Cape Town metro and one separate Winelands corridor quoted under Stellenbosch and Drakenstein rules. Note that Hout Bay and Noordhoek remain part of our metro coverage on enquiry, though we always quote Chapman's Peak Drive reroutes via Ou Kaapse Weg."
+    ],
+    "quickStats": [
+      {
+        "value": "4 zones",
+        "label": "3 CoCT + 1 Winelands",
+        "note": "Distinct permits & pricing"
+      },
+      {
+        "value": "20–75 min",
+        "label": "CPT airport off-peak range",
+        "note": "Add 20–30 min peak traffic"
+      },
+      {
+        "value": "168",
+        "label": "Camps Bay reviewed multi-homes",
+        "note": "Inside Airbnb Sep 2026 screen"
+      },
+      {
+        "value": "84.4%",
+        "label": "Listings tagged 'Entire home'",
+        "note": "Not 'Entire villa' (3,753 of 4,449)"
+      }
+    ],
+    "comparisonTable": {
+      "caption": "Cape Town retreat areas compared (off-peak CPT airport drives; add 20–30 min weekday rush hours)",
+      "headers": [
+        "Area",
+        "Municipal authority",
+        "CPT airport drive",
+        "Weather exposure",
+        "Best retreat fit"
+      ],
+      "rows": [
+        [
+          "[Camps Bay & Atlantic Seaboard](/locations/camps-bay-atlantic-seaboard/)",
+          "City of Cape Town (CoCT)",
+          "35–50 min (Green/Sea Pt 25–35 min)",
+          "High summer southeaster gusts",
+          "Villa partner pilots & private stays"
+        ],
+        [
+          "[Constantia Valley](/locations/constantia/)",
+          "City of Cape Town (CoCT)",
+          "20–25 min via N2 + M3",
+          "Sheltered from SE wind; wetter winter",
+          "Private retreats & small leadership days"
+        ],
+        [
+          "[Cape Winelands](/locations/cape-winelands/)",
+          "Stellenbosch & Drakenstein (Outside CoCT)",
+          "35–45 min Stell. · 55–75 min Fransch.",
+          "Hotter dry summers; crisp winters",
+          "Multi-day exec offsites & estate venues"
+        ],
+        [
+          "[City Bowl & V&A Waterfront](/locations/city-bowl-waterfront/)",
+          "City of Cape Town (CoCT)",
+          "20–30 min via N2",
+          "Winter-proof indoor rooms",
+          "Company days, hybrid AV & winter resets"
+        ]
+      ]
+    },
+    "sections": [
+      {
+        "id": "boundary",
+        "label": "Municipal split",
+        "title": "City of Cape Town vs Cape Winelands boundaries",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Franschhoek, Stellenbosch and Paarl sit outside City of Cape Town (CoCT) municipal boundaries. They operate under Stellenbosch or Drakenstein municipal by-laws, separate liquor licensing processes and longer airport transfer windows. Review our [municipal boundary and by-law checklist](/guides/villa-retreat-compliance-checklist-cape-town/) before assuming a residential listing allows organised workshops or outside chefs."
+          },
+          {
+            "type": "p",
+            "text": "We quote Winelands programmes separately from metro Cape Town so supplier travel charges, pass times and estate minimum spends stay transparent from the start."
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "label": "Pick a format",
+        "title": "Hotels, boardrooms or private residences?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In Inside Airbnb's September 2026 Cape Town dataset (3+ bedrooms, sleeps 6+), only 696 of 4,449 screened homes carry the label 'Entire villa' while 3,753 (84.4%) are listed as 'Entire home'. Filtering solely for villas hides most of the market, yet no short-stay listing proves lawful business or event use on its own."
+          },
+          {
+            "type": "p",
+            "text": "Use our side-by-side matrix to [compare conference venues versus private villas](/guides/cape-town-retreat-venues-vs-villas/) before paying accommodation deposits, or jump directly to [corporate retreats in Cape Town](/corporate-retreats/) or our [villa partner pilot programme](/villa-partners/)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which Cape Town area is best for a corporate offsite?",
+        "a": "City Bowl and the V&A Waterfront are strongest for weekday company days, hotel walkability, hybrid AV reliability and wet winter weather. Stellenbosch and Franschhoek excel for multi-day executive retreats with dedicated estate rooms, while Constantia suits sheltered small-group leadership days 20–25 minutes from the airport."
+      },
+      {
+        "q": "Can we split one day between Cape Town city and the Winelands?",
+        "a": "Avoid mixing both on a single working day. Stellenbosch takes 35–45 minutes off-peak from the airport and Franschhoek takes 55–75 minutes (longer in rush hour). Give the Winelands its own dedicated day."
+      },
+      {
+        "q": "Are Hout Bay and Noordhoek included in your planning coverage?",
+        "a": "Yes on enquiry. Hout Bay (339 screened homes) and Noordhoek (161 screened homes) suit self-contained family or private multi-day stays, provided you plan for Chapman's Peak Drive closures and quote Ou Kaapse Weg reroutes."
+      },
+      {
+        "q": "Is the suburb called Retreat where your retreats take place?",
+        "a": "No. Retreat is a residential suburb in southern Cape Town. Our planning work takes place across approved hotels, boardrooms, guest houses and estates in the Atlantic Seaboard, Constantia, City Bowl, Waterfront and Cape Winelands."
+      }
+    ],
+    "closing": {
+      "title": "Unsure which cluster fits your dates?",
+      "text": "Share your month, headcount and whether overnight stays are booked, and [ask us to shortlist the right area](/contact/)."
+    }
+  },
+  "areas": [
+    {
+      "slug": "camps-bay-atlantic-seaboard",
+      "name": "Camps Bay & Atlantic Seaboard",
+      "municipality": "City of Cape Town (CoCT)",
+      "isOutsideCoct": false,
+      "airportDrive": "35–50 min CPT (Green/Sea Point 25–35 min)",
+      "seasonBest": "Oct–Nov & Feb–Apr (mornings before wind lifts)",
+      "villaProfile": "467 screened 3+BR homes · 168 reviewed multi-host · 229 villas",
+      "eyebrow": "City of Cape Town · Atlantic Seaboard",
+      "title": "Camps Bay Villa Retreats & Concierge | Atlantic Seaboard",
+      "description": "Private wellness mornings and white-label concierge services for Camps Bay villa stays across Bakoven, Clifton, Bantry Bay, Llandudno and Sea Point.",
+      "h1": "Camps Bay & Atlantic Seaboard.",
+      "headline": [
+        "Camps Bay &",
+        "Atlantic Seaboard."
+      ],
+      "cta": "Discuss a Camps Bay pilot",
+      "summary": "Cape Town's densest cluster of managed coastal villas (168 reviewed multi-listing homes in Camps Bay/Bakoven alone). Built for white-label villa partner pilots and private stays with strict southeaster wind backups.",
+      "intro": [
+        "Camps Bay, Bakoven, Clifton, Bantry Bay, Llandudno, Fresnaye, Sea Point and Green Point form Cape Town's primary luxury villa corridor.",
+        "If you manage a Camps Bay villa portfolio or are booking an Atlantic Seaboard residence for a milestone week, the opportunity is obvious: dramatic sunset terraces minutes from the ocean. The friction is just as real: fierce summer southeaster gusts, steep multi-level stairs, tight street parking for catering vans and active neighbourhood noise enforcement.",
+        "Retreat Partners brings vetted morning wellness, movement and private chef coordination into approved homes inside this corridor, starting indoors whenever wind thresholds lift."
+      ],
+      "quickStats": [
+        {
+          "value": "168",
+          "label": "Camps Bay/Bakoven 'Both' homes",
+          "note": "28.1% of Cape Town's 598 total"
+        },
+        {
+          "value": "138",
+          "label": "Reviewed 5BR / 10+ guest homes",
+          "note": "High concentration of large houses"
+        },
+        {
+          "value": "35–50 min",
+          "label": "CPT airport via N2 & Kloof Nek",
+          "note": "+20–30 min in peak traffic"
+        },
+        {
+          "value": "CoCT",
+          "label": "City of Cape Town by-laws",
+          "note": "Strict noise & HOA checks"
+        }
+      ],
+      "sections": [
+        {
+          "id": "supply",
+          "label": "Suburb profile",
+          "title": "Why Camps Bay leads villa-partner demand",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Inside Airbnb's September 2026 release (3+ bedrooms, sleeps 6+, City of Cape Town polygon), Camps Bay / Bakoven holds 467 screened homes (334 reviewed in the prior 12 months), including 229 classified as villas and 168 reviewed listings managed by multi-listing accounts (3+ homes). That makes it the clearest launch corridor for our [Camps Bay white-label villa pilot](/villa-partners/)."
+            },
+            {
+              "type": "table",
+              "caption": "Atlantic Seaboard screened supply snapshot (Inside Airbnb Sep 2026, 3+ BR / 6+ pax; listing counts ≠ event permission)",
+              "headers": [
+                "Suburb",
+                "Screened homes",
+                "Reviewed & multi-listing",
+                "Typical property & access note"
+              ],
+              "rows": [
+                [
+                  "Camps Bay / Bakoven",
+                  "467",
+                  "168 (28.1% of metro)",
+                  "Multi-level coastal villas; steep stairs, tight bay parking"
+                ],
+                [
+                  "Green Point",
+                  "98",
+                  "24",
+                  "Mix of town houses & apartments; 25–35 min CPT"
+                ],
+                [
+                  "Sea Point",
+                  "91",
+                  "24",
+                  "Walkable coastal apartments; body corporate rules apply"
+                ],
+                [
+                  "Llandudno",
+                  "58",
+                  "13",
+                  "Secluded beach houses; extra Kloof Nek / Suikerbossie drive"
+                ],
+                [
+                  "Clifton",
+                  "47",
+                  "14",
+                  "Cliffside steps, limited supplier loading zones"
+                ],
+                [
+                  "Bantry Bay",
+                  "42",
+                  "10",
+                  "Wind-sheltered pocket vs Camps Bay, tight driveway turns"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "We do not own, lease or hold exclusive rights to any Camps Bay villa, nor do we claim affiliation with Camps Bay Retreat boutique hotel or any third-party management brand."
+            }
+          ]
+        },
+        {
+          "id": "logistics",
+          "label": "Local logistics",
+          "title": "Southeaster wind, stairs, parking & noise rules",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "**Southeaster ('Cape Doctor') cut-off.** From November to March, exposed ocean decks become windy by late morning. Outdoor movement runs 07:30–09:30 only with an enclosed lounge confirmed before booking.",
+                "**Kloof Nek & peak traffic.** Drives from Cape Town International Airport average 35–50 minutes off-peak via the N2 and Kloof Nek Road, stretching by 20–30 minutes during morning/evening commutes or sunny Sunday returns.",
+                "**Stairs & supplier load-in.** Clifton bungalows and hillside Bakoven homes often have 40+ steps from road to lounge. Confirm step counts before ordering mobile massage beds, mats or private chef gear.",
+                "**HOA & CoCT noise limits.** Body corporate rules and City of Cape Town Noise By-laws (2007) strictly curb audible music and unapproved non-staying visitors. Review our [Atlantic Seaboard noise and HOA checks](/guides/villa-retreat-compliance-checklist-cape-town/)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Best fit",
+          "title": "Who should base in Camps Bay & the Atlantic Seaboard",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "**Strong fit:** White-label concierge pilots for multi-home property managers, [private villa wellness mornings](/private-wellness-retreats/) for 2–8 registered guests, and chef-supported celebrations reviewed through our [in-villa chefs and sound baths](/guides/private-chef-in-villa-wellness-cape-town/) guide."
+            },
+            {
+              "type": "p",
+              "text": "**Poor fit without extra screening:** 15-person daytime corporate workshops with outside visitors arriving from hotels. For formal meetings, keep the villa for sleeping and move the workday to indoor rooms in the City Bowl or V&A Waterfront."
+            }
+          ]
+        }
+      ],
+      "nearby": [
+        {
+          "slug": "constantia",
+          "label": "Constantia Valley",
+          "note": "Sheltered from southeaster gusts, 20–25 min from CPT airport"
+        },
+        {
+          "slug": "city-bowl-waterfront",
+          "label": "City Bowl & V&A Waterfront",
+          "note": "Purpose-built indoor meeting rooms & winter-proof boardrooms"
+        }
+      ],
+      "moneyLinks": [
+        {
+          "label": "Camps Bay white-label villa pilot",
+          "href": "/villa-partners/",
+          "text": "Test one repeatable morning service in one approved Bakoven or Camps Bay home."
+        },
+        {
+          "label": "Private villa wellness mornings",
+          "href": "/private-wellness-retreats/",
+          "text": "Private yoga, mobility, breathwork and lunch pacing for registered guests."
+        }
+      ],
+      "guides": [
+        {
+          "slug": "villa-retreat-compliance-checklist-cape-town",
+          "title": "Atlantic Seaboard noise and HOA checks",
+          "note": "Dwelling-unit limits, quiet hours and host consent."
+        },
+        {
+          "slug": "private-chef-in-villa-wellness-cape-town",
+          "title": "In-villa chefs and sound baths",
+          "note": "R638 food safety, cold-chain and add-on pricing checks."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can we book a Camps Bay villa for a 14-person corporate workshop?",
+          "a": "Only where the property's zoning, owner consent, insurer and HOA allow commercial meetings and outside visitors. Most Camps Bay listings are dwelling units suited to registered overnight guests rather than daytime conferences. Pair overnight stays with an approved City Bowl meeting room instead."
+        },
+        {
+          "q": "How does wind affect morning yoga on a Camps Bay terrace?",
+          "a": "Cape Town's southeaster wind peaks from November to March and can chill terraces or lift mats by late morning. We schedule terrace options early (07:30–09:30) and lock a sheltered indoor lounge upfront with an agreed weather decision cut-off."
+        },
+        {
+          "q": "How long does a transfer take from CPT airport to Camps Bay or Clifton?",
+          "a": "Allow 35–50 minutes off-peak via the N2 and Kloof Nek Road, adding 20–30 minutes during weekday rush hours (07:00–09:00 and 16:00–18:30) or peak summer beach days."
+        },
+        {
+          "q": "Do you manage Airbnb bookings or own luxury villas in Camps Bay?",
+          "a": "No. We coordinate guest experiences, vetted facilitators and chef handovers alongside existing property managers and owners. Accommodation contracts remain separate."
+        }
+      ],
+      "closing": {
+        "title": "Testing one Atlantic Seaboard property?",
+        "text": "Explore [all Cape Town retreat areas](/locations/) or share one property suburb and guest request to [Discuss a Camps Bay pilot](/contact/#villa-partners)."
+      }
+    },
+    {
+      "slug": "constantia",
+      "name": "Constantia Valley",
+      "municipality": "City of Cape Town (CoCT)",
+      "isOutsideCoct": false,
+      "airportDrive": "20–25 min CPT (22 km via N2 + M3)",
+      "seasonBest": "Oct–Apr (naturally sheltered from SE wind)",
+      "villaProfile": "309 screened 3+BR homes · 32 reviewed multi-host · 54 villas",
+      "eyebrow": "City of Cape Town · Southern Suburbs",
+      "title": "Constantia Retreats & Estate Offsites | Cape Town",
+      "description": "Plan a sheltered Constantia retreat 20–25 minutes from Cape Town airport. Leafy estates, calm micro-climate, private chefs, Newlands & Bishopscourt coverage.",
+      "h1": "Constantia Valley retreats.",
+      "headline": [
+        "Constantia Valley",
+        "retreats."
+      ],
+      "cta": "Plan a Constantia retreat",
+      "summary": "Calm, leafy estates tucked behind Table Mountain's eastern flank, 20–25 minutes from CPT airport. Naturally sheltered from the summer southeaster and suited to private groups or small leadership days.",
+      "intro": [
+        "Constantia, neighbouring Newlands and Bishopscourt sit on the green eastern slope of Table Mountain, far calmer than the exposed Atlantic coast.",
+        "When Camps Bay decks howl with southeaster gusts in January, Constantia gardens frequently stay still and shaded. Combined with flat ground-floor lawns, generous off-street parking and a 20–25 minute airport drive via the M3, the valley excels for slower private stays and small leadership teams seeking privacy without Winelands travel time.",
+        "The trade-off comes in winter: Constantia receives notably higher rainfall than the coast from May to August, making a heated conservatory or enclosed lounge essential for cooler months."
+      ],
+      "quickStats": [
+        {
+          "value": "20–25 min",
+          "label": "CPT airport via N2 + M3",
+          "note": "Fastest estate transfer"
+        },
+        {
+          "value": "309",
+          "label": "Constantia screened homes",
+          "note": "32 reviewed multi-listing ('Both')"
+        },
+        {
+          "value": "SE sheltered",
+          "label": "Table Mountain wind shadow",
+          "note": "Calmer summer garden hours"
+        },
+        {
+          "value": "Higher rain",
+          "label": "May–Aug eastern slope",
+          "note": "Verify fireplace/heating"
+        }
+      ],
+      "sections": [
+        {
+          "id": "climate",
+          "label": "Micro-climate",
+          "title": "Wind shelter in summer, rainfall checks in winter",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Constantia's back-slope position buffers afternoon southeaster winds far better than coastal terraces. For groups arriving between November and March who want unhurried outdoor lunches, garden yoga or quiet patio conversations, Constantia saves frequent weather relocations."
+            },
+            {
+              "type": "p",
+              "text": "Between May and August, cold frontal clouds trap moisture against the eastern mountain ridges. Check indoor room warmth, covered walkways from parking to the lounge, dry shoe storage and working backup power before locking a winter date."
+            },
+            {
+              "type": "table",
+              "caption": "Constantia Valley cluster snapshot (Inside Airbnb Sep 2026, 3+ BR / 6+ pax; listing counts ≠ event permission)",
+              "headers": [
+                "Suburb",
+                "Screened homes",
+                "Reviewed & multi-listing",
+                "Typical property note"
+              ],
+              "rows": [
+                [
+                  "Constantia",
+                  "309",
+                  "32 (incl. 30 large 5BR/10+)",
+                  "Gated estates, vineyard borders, easier parking"
+                ],
+                [
+                  "Newlands",
+                  "97",
+                  "10",
+                  "Leafy residential homes close to Claremont & M3"
+                ],
+                [
+                  "Bishopscourt",
+                  "49",
+                  "6",
+                  "Large private plots; strict residential quiet rules"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "logistics",
+          "label": "Logistics",
+          "title": "Airport speed, estate gates & chef access",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "**Fastest green escape from CPT.** At 22 km off-peak via the N2 and M3, teams land in Cape Town and sit down for coffee inside 35 minutes (excluding peak rush hour congestion near Hospital Bend).",
+                "**Accessible layouts.** Unlike cliffside Atlantic homes, Constantia estates frequently offer step-free ground-floor living rooms opening directly onto sheltered gardens.",
+                "**Private residential zoning.** Many Constantia, Bishopscourt and Newlands properties lie inside single-residential zones or security estates. Confirm host permission, gate pre-registration for visiting specialists and strict quiet hours before scheduling workshops or dining.",
+                "**Nearby Southern Peninsula link.** Groups wanting coastal drives can extend toward Hout Bay or Noordhoek, though Chapman's Peak Drive closes unpredictably for rockfalls or wind; always keep Ou Kaapse Weg as the reroute."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Best fit",
+          "title": "Constantia vs Winelands & City Bowl",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Constantia works especially well for [private wellness retreats](/private-wellness-retreats/) with multi-generational families, milestone weekends pairing movement with [private dining and wellness pricing](/guides/private-chef-in-villa-wellness-cape-town/), and [small leadership retreats](/corporate-retreats/) (6–10 people) that want calm vineyard character without committing to a 70-minute Franschhoek transfer."
+            },
+            {
+              "type": "p",
+              "text": "Still deciding between valley estates and Stellenbosch? Read our [Constantia versus Winelands comparison](/guides/cape-town-retreat-venues-vs-villas/) to compare drive times, municipal rules and estate meeting capacities."
+            }
+          ]
+        }
+      ],
+      "nearby": [
+        {
+          "slug": "camps-bay-atlantic-seaboard",
+          "label": "Camps Bay and Atlantic Seaboard",
+          "note": "Ocean sunsets & Cape Town's highest luxury villa-partner density"
+        },
+        {
+          "slug": "city-bowl-waterfront",
+          "label": "City Bowl and Waterfront",
+          "note": "15–20 min via M3 for lawful weekday boardrooms"
+        },
+        {
+          "slug": "cape-winelands",
+          "label": "Cape Winelands estates",
+          "note": "Larger dedicated wine-estate conference venues outside CoCT"
+        }
+      ],
+      "moneyLinks": [
+        {
+          "label": "Private wellness retreats",
+          "href": "/private-wellness-retreats/",
+          "text": "Calm garden mornings, gentle/seated yoga and private lunches."
+        },
+        {
+          "label": "Small leadership retreats",
+          "href": "/corporate-retreats/",
+          "text": "Intimate executive strategy days 20–25 minutes from the airport."
+        }
+      ],
+      "guides": [
+        {
+          "slug": "cape-town-retreat-venues-vs-villas",
+          "title": "Constantia versus Winelands comparison",
+          "note": "Weigh drive time, zoning and estate room capacities."
+        },
+        {
+          "slug": "private-chef-in-villa-wellness-cape-town",
+          "title": "Private dining and wellness pricing",
+          "note": "Independent Cape Town chefs, R638 hygiene and add-on checks."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Why choose Constantia over Camps Bay for a summer retreat?",
+          "a": "Constantia sits on the sheltered back slope of Table Mountain, blocking much of the summer southeaster wind. Estates also offer flatter gardens, easier off-street supplier parking and a shorter 20–25 minute transfer from Cape Town International Airport."
+        },
+        {
+          "q": "Does Constantia get more rain than the Waterfront in winter?",
+          "a": "Yes. Moist frontal systems gather against the eastern slopes from May to August. Any winter Constantia brief should verify a heated indoor room, fireplace or conservatory and covered parking drop-offs."
+        },
+        {
+          "q": "Can we hire a private chef for a Constantia retreat stay?",
+          "a": "Yes, subject to the host's kitchen rules and visiting-supplier consent. We confirm R638 food-safety compliance, allergen procedures, kitchen windows and clean-down timing before booking."
+        },
+        {
+          "q": "Is Constantia inside the City of Cape Town municipality?",
+          "a": "Yes. Constantia, Newlands and Bishopscourt sit inside the City of Cape Town metro (CoCT), so municipal planning, noise and events rules apply. Stellenbosch and Franschhoek sit outside CoCT borders and are quoted separately."
+        }
+      ],
+      "closing": {
+        "title": "Quiet estates close to the airport.",
+        "text": "Browse [all Cape Town retreat areas](/locations/) or share your dates and guest count to [Plan a Constantia retreat](/contact/#private-wellness-retreats)."
+      }
+    },
+    {
+      "slug": "cape-winelands",
+      "name": "Cape Winelands (Stellenbosch & Franschhoek)",
+      "municipality": "Stellenbosch & Drakenstein (Outside CoCT)",
+      "isOutsideCoct": true,
+      "airportDrive": "Stellenbosch 35–45 min · Franschhoek 55–75 min",
+      "seasonBest": "Apr–May & Sep–Nov (mild vineyard weather)",
+      "villaProfile": "Dedicated wine estates, manor houses & conference halls",
+      "eyebrow": "Outside City of Cape Town · Separate quotes",
+      "title": "Stellenbosch & Franschhoek Offsites | Cape Winelands",
+      "description": "Compare conference venues in Stellenbosch, Franschhoek and Paarl across the Cape Winelands. Outside City of Cape Town borders, quoted separately for offsites.",
+      "h1": "Cape Winelands executive offsites.",
+      "headline": [
+        "Cape Winelands",
+        "executive offsites."
+      ],
+      "cta": "Request a Winelands quote",
+      "summary": "Dedicated wine estates, Cape Dutch manor houses and purpose-built conference venues across Stellenbosch, Franschhoek and Paarl. Located outside City of Cape Town municipal boundaries and quoted separately.",
+      "intro": [
+        "Stellenbosch, Franschhoek and Paarl anchor the Cape Winelands, South Africa's flagship vineyard setting for multi-day leadership retreats and international team offsites.",
+        "Before booking, note one firm operational line: the Cape Winelands sit outside City of Cape Town (CoCT) municipal boundaries. Stellenbosch falls under Stellenbosch Municipality; Franschhoek and Paarl sit under Drakenstein Municipality. Transfers from Cape Town International Airport run longer, supplier call-outs carry extra mileage and local by-laws differ from metro Cape Town.",
+        "We quote every Winelands retreat separately and dedicate full days to the valley rather than rushing teams over Helshoogte Pass between city meetings."
+      ],
+      "quickStats": [
+        {
+          "value": "Outside CoCT",
+          "label": "Stellenbosch & Drakenstein",
+          "note": "Separate by-laws & liquor checks"
+        },
+        {
+          "value": "35–45 min",
+          "label": "CPT to Stellenbosch (35 km)",
+          "note": "N2 + R310 off-peak"
+        },
+        {
+          "value": "55–75 min",
+          "label": "CPT to Franschhoek (70–80 km)",
+          "note": "Add 20–30 min peak traffic"
+        },
+        {
+          "value": "Separate",
+          "label": "Travel & estate minimums",
+          "note": "Never mixed with city rates"
+        }
+      ],
+      "sections": [
+        {
+          "id": "boundary",
+          "label": "Municipal split",
+          "title": "Why the Cape Winelands are quoted separately",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The City of Cape Town's Open Data suburb polygon stops west of most wine farms, leaving Franschhoek and Paarl completely outside metro boundaries and only edge records of Stellenbosch overlapping. Practically, that changes four quote lines:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**Municipal authority.** Planning, events, noise and land-use checks run under Stellenbosch Municipality or Drakenstein Municipality rather than City of Cape Town.",
+                "**Alcohol & dining licensing.** Wine-farm tastings, estate corkage and external bar services must follow Western Cape Liquor Authority licence scopes tied to the specific farm.",
+                "**Transfer & supplier mileage.** Cape Town-based facilitators, movement instructors and private chefs quote round-trip travel time (up to 2.5 hours total for Franschhoek) and overnight stays when morning starts run early.",
+                "**Estate venue minimums.** Many commercial conference venues in Stellenbosch and Franschhoek apply day-delegate rates, catering monopolies or overnight room blocks."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clusters",
+          "label": "Sub-regions",
+          "title": "Stellenbosch vs Franschhoek vs Paarl",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Winelands sub-region comparison for corporate offsites and small retreats",
+              "headers": [
+                "Town / Valley",
+                "CPT drive (off-peak)",
+                "Climate note",
+                "Typical retreat profile"
+              ],
+              "rows": [
+                [
+                  "Stellenbosch",
+                  "35–45 min (N2 + R310)",
+                  "Warm dry summers; cool crisp winters",
+                  "Broadest conference venue choice, university-town energy, practical weekday access"
+                ],
+                [
+                  "Franschhoek",
+                  "55–75 min (N1 / Helshoogte)",
+                  "Sheltered bowl; hotter peak afternoons",
+                  "Boutique luxury estates, walkable village dinners, overseas executive appeal"
+                ],
+                [
+                  "Paarl",
+                  "45–55 min (N1)",
+                  "Hottest summer highs; spacious farms",
+                  "Quiet wellness & mid-scale estate conferences away from tourist buses"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Review our [separate Winelands transfer cost guide](/guides/corporate-retreat-cost-cape-town/) and [3-day offsite itinerary with travel buffers](/guides/cape-town-offsite-itinerary/) before splitting nights between the city and the valley."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Best fit",
+          "title": "Matching Winelands venues to your format",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Stellenbosch and Franschhoek shine for [multi-day executive offsites](/corporate-retreats/) with 10–25 leaders who benefit from leaving city distractions behind, as well as [Stellenbosch team building days](/programmes/) using dedicated estate barns, conservatories or permitted culinary kitchens. Compare hotels, coastal villas and wine farms directly inside our [Stellenbosch, Franschhoek and villa comparison](/guides/cape-town-retreat-venues-vs-villas/)."
+            },
+            {
+              "type": "p",
+              "text": "In January and February, inland afternoon temperatures regularly exceed 32°C. Schedule outdoor walks or vineyard breaks early (07:30–09:30) and hold main strategy sessions inside air-conditioned halls."
+            }
+          ]
+        }
+      ],
+      "nearby": [
+        {
+          "slug": "constantia",
+          "label": "Constantia Valley (closer to CPT airport)",
+          "note": "Vineyard feel inside CoCT borders, 20–25 min from CPT"
+        },
+        {
+          "slug": "city-bowl-waterfront",
+          "label": "City Bowl and V&A Waterfront",
+          "note": "Fastest hotel-to-boardroom base for day meetings"
+        }
+      ],
+      "moneyLinks": [
+        {
+          "label": "Multi-day executive offsites",
+          "href": "/corporate-retreats/",
+          "text": "Decision-led 2–3 day strategy retreats at dedicated Winelands estates."
+        },
+        {
+          "label": "Stellenbosch team building days",
+          "href": "/programmes/",
+          "text": "Facilitated weekday workshops and optional wellness breaks outside the city."
+        }
+      ],
+      "guides": [
+        {
+          "slug": "cape-town-retreat-venues-vs-villas",
+          "title": "Stellenbosch, Franschhoek and villa comparison",
+          "note": "Weigh commercial wine estates against coastal residences."
+        },
+        {
+          "slug": "cape-town-offsite-itinerary",
+          "title": "3-day offsite itinerary with travel buffers",
+          "note": "Build Helshoogte Pass & N1 timing honestly into Day 1–3."
+        },
+        {
+          "slug": "corporate-retreat-cost-cape-town",
+          "title": "Separate Winelands transfer cost guide",
+          "note": "Why travel mileage and estate minimums sit on separate lines."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Are Stellenbosch and Franschhoek part of the City of Cape Town?",
+          "a": "No. Stellenbosch falls under Stellenbosch Municipality and Franschhoek (plus Paarl) sits inside Drakenstein Municipality. Municipal by-laws, noise limits, land-use approvals and supplier travel times are checked and quoted separately from metro Cape Town."
+        },
+        {
+          "q": "How long is the drive from Cape Town International Airport to Franschhoek or Stellenbosch?",
+          "a": "Plan 35–45 minutes off-peak to Stellenbosch (35 km via N2 and R310) and 55–75 minutes off-peak to Franschhoek (70–80 km via the N1 or Helshoogte Pass). Add 20–30 minutes during weekday commuter peaks."
+        },
+        {
+          "q": "Can we bring our own private chef or outside caterer to a wine estate?",
+          "a": "Many conference-ready wine farms restrict outside catering and enforce in-house estate menus or liquor rules. Confirm exclusivity clauses before signing, or select a self-catering manor house with written permission for R638-compliant visiting chefs."
+        },
+        {
+          "q": "When is the best month for a Cape Winelands corporate offsite?",
+          "a": "April–May (autumn harvest foliage) and September–November (mild spring days before peak summer heat) offer the strongest balance of comfortable temperatures, lower villa pressure and attractive shoulder-season estate rates."
+        }
+      ],
+      "closing": {
+        "title": "Planning a dedicated Winelands offsite?",
+        "text": "Review [all Cape Town retreat areas](/locations/) or share your dates and preferred valley to [Request a Winelands quote](/contact/#corporate-retreats)."
+      }
+    },
+    {
+      "slug": "city-bowl-waterfront",
+      "name": "City Bowl & V&A Waterfront",
+      "municipality": "City of Cape Town (CoCT)",
+      "isOutsideCoct": false,
+      "airportDrive": "20–30 min CPT (20 km via N2)",
+      "seasonBest": "Year-round (strongest May–Aug winter hub)",
+      "villaProfile": "Business hotels, serviced boardrooms & boutique townhouses",
+      "eyebrow": "City of Cape Town · Corporate & Winter Hub",
+      "title": "City Bowl & V&A Waterfront Meeting Venues | Cape Town",
+      "description": "Lawful meeting venues in Cape Town's City Bowl and V&A Waterfront. Step-free boardrooms, hybrid AV and power checks for weekday team days and winter.",
+      "h1": "City Bowl & V&A Waterfront.",
+      "headline": [
+        "City Bowl &",
+        "V&A Waterfront."
+      ],
+      "cta": "Book a weekday team day",
+      "summary": "Cape Town's strongest hub for weekday company days (8–20 guests), hybrid executive meetings and winter rain contingencies. Lawful commercial rooms within walking distance of major hotels, 20–30 minutes from CPT airport.",
+      "intro": [
+        "The City Bowl (Gardens, Oranjezicht, Tamboerskloof, Bo-Kaap, City Centre), adjacent Woodstock and the V&A Waterfront concentrate Cape Town's purpose-built meeting venues and corporate hotels.",
+        "When teams fly in from Johannesburg, London or Berlin and split across separate hotels, walkability beats coastal views. Here you get lawful commercial zoning, reliable fibre lines, dedicated inverter or generator backup, step-free entrances and heated rooms that keep running cleanly during June's heaviest winter storms.",
+        "For Cape Town-based employers looking to avoid midday commutes, Century City serves as a practical alternate business-hub quote check on request."
+      ],
+      "quickStats": [
+        {
+          "value": "20–30 min",
+          "label": "CPT airport via N2",
+          "note": "+20–30 min rush hour"
+        },
+        {
+          "value": "Year-round",
+          "label": "Best May–Aug winter base",
+          "note": "Heated, enclosed rooms"
+        },
+        {
+          "value": "8–20 pax",
+          "label": "Weekday company-day hub",
+          "note": "Lawful commercial zoning"
+        },
+        {
+          "value": "Fibre + UPS",
+          "label": "Hybrid-call checked",
+          "note": "Camera, audio & backup tested"
+        }
+      ],
+      "sections": [
+        {
+          "id": "why",
+          "label": "Why here",
+          "title": "Built for weekday company days & winter resets",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Short-stay villa counts appear modest in central Cape Town (Gardens 87 screened, Oranjezicht 58, Tamboerskloof 55, City Centre 15, Woodstock 23 in Inside Airbnb's September 2026 release) because the real corporate capacity sits inside commercial hotels, serviced boardrooms and dedicated studio venues that residential listings never track."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "**Zero residential zoning guesswork.** Commercial meeting venues confirm occupancy, fire exits, catering rules and business use in writing without neighbour complaints or HOA vetoes.",
+                "**Backup power & hybrid resilience.** Even with national load shedding suspended since May 2025, central buildings maintain strong generator, inverter and dual-fibre redundancy to handle local grid faults during hybrid calls.",
+                "**Step-free access & acoustic privacy.** Solid doors, lift access from parking basements and separate dining foyers protect confidential strategy notes during lunch.",
+                "**Rain & wind immunity.** Pair a City Bowl boardroom with our [rainy-day and winter team building ideas](/guides/small-group-indoor-team-building-cape-town/) for reliable May–August away days."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "subareas",
+          "label": "Micro-zones",
+          "title": "Choosing between Waterfront, City Centre & Gardens",
+          "blocks": [
+            {
+              "type": "table",
+              "caption": "Central Cape Town micro-zones for corporate meetings and team days",
+              "headers": [
+                "Micro-zone",
+                "Strength",
+                "Watch-out before booking"
+              ],
+              "rows": [
+                [
+                  "V&A Waterfront",
+                  "Walkable hotel cluster, strong harbourside security, easy dinner options",
+                  "Peak-season tourist footfall & higher hotel room rates Dec–Feb"
+                ],
+                [
+                  "City Centre / Foreshore",
+                  "Fast N2 airport exit, abundant serviced boardrooms, competitive rates",
+                  "07:30–09:00 & 16:00–18:30 ingress traffic; verify parking vouchers"
+                ],
+                [
+                  "Gardens / Oranjezicht / Tamboerskloof",
+                  "Calm boutique townhouses, Table Mountain backdrops, creative feel",
+                  "Narrower parking streets; verify acoustic walls & dedicated backup power"
+                ],
+                [
+                  "Woodstock (adjacent)",
+                  "Industrial studio spaces for practical workshops & design sprints",
+                  "Check heating in winter & confirm dedicated shuttle/ride-share pin"
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Compare hotel rooms directly against coastal residences inside our [business hotels versus villas](/guides/cape-town-retreat-venues-vs-villas/) guide, and budget realistically with our [illustrative 12-person company day costs](/guides/corporate-retreat-cost-cape-town/) (R42,858 total / R3,572 per guest before VAT, stays and flights)."
+            }
+          ]
+        },
+        {
+          "id": "fit",
+          "label": "Best fit",
+          "title": "Pair work indoors with optional coast or valley evenings",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Most visiting leadership groups book [weekday company team days](/programmes/) or [corporate offsites with hybrid AV](/corporate-retreats/) in the City Bowl or Waterfront, finish by 16:00 ahead of traffic and keep evenings relaxed near their hotels. Groups staying a third day can add a sheltered afternoon in Constantia or a dedicated Winelands excursion."
+            }
+          ]
+        }
+      ],
+      "nearby": [
+        {
+          "slug": "camps-bay-atlantic-seaboard",
+          "label": "Camps Bay and Atlantic Seaboard",
+          "note": "15–20 min over Kloof Nek for coastal dinners or villa stays"
+        },
+        {
+          "slug": "constantia",
+          "label": "Constantia Valley",
+          "note": "20 min south on the M3 for leafy sheltered afternoon resets"
+        },
+        {
+          "slug": "cape-winelands",
+          "label": "Cape Winelands",
+          "note": "Dedicated Day 3 estate escape outside CoCT borders"
+        }
+      ],
+      "moneyLinks": [
+        {
+          "label": "Weekday company team days",
+          "href": "/programmes/",
+          "text": "Facilitated anti-cringe challenges and wellness resets for 6–20+ staff."
+        },
+        {
+          "label": "Corporate offsites with hybrid AV",
+          "href": "/corporate-retreats/",
+          "text": "1–3 day decision-led programmes with room, power and fibre checks."
+        }
+      ],
+      "guides": [
+        {
+          "slug": "small-group-indoor-team-building-cape-town",
+          "title": "Rainy-day and winter team building ideas",
+          "note": "Workshops built for heated May–August indoor rooms."
+        },
+        {
+          "slug": "cape-town-retreat-venues-vs-villas",
+          "title": "Business hotels versus villas",
+          "note": "Decide when commercial boardrooms beat residential bookings."
+        },
+        {
+          "slug": "corporate-retreat-cost-cape-town",
+          "title": "Illustrative 12-person company day costs",
+          "note": "Line-item ZAR/USD/EUR planning model for finance approval."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Where should a team staying across different Waterfront hotels meet?",
+          "a": "A dedicated private boardroom inside the V&A Waterfront or Foreshore corridor keeps morning walks under ten minutes and eliminates multiple Uber pickups. Ask for a room with separate break-out catering so notes stay undisturbed over lunch."
+        },
+        {
+          "q": "Do City Bowl meeting rooms handle hybrid calls reliably?",
+          "a": "Commercial venues generally offer dedicated fibre plus inverter or generator power backup, unlike many older villas. Even with national load shedding suspended since May 2025, we verify camera angle, audio, backup power and mobile hotspot signal inside the exact room beforehand."
+        },
+        {
+          "q": "What time should a weekday team day finish in the City Bowl?",
+          "a": "Start around 08:30–09:00 after inbound N1/N2 rush hour eases and finish between 15:15 and 16:00 so Cape Town-based staff avoid the heaviest outbound freeway congestion."
+        },
+        {
+          "q": "Is Century City an option instead of the City Bowl?",
+          "a": "Yes. For local teams commuting from the Northern Suburbs or Tygerberg, Century City provides flat accessible conference rooms and parking and can be checked as an alternate quote hub."
+        }
+      ],
+      "closing": {
+        "title": "Planning a weekday away day or hybrid offsite?",
+        "text": "Compare [all Cape Town retreat areas](/locations/) or share your headcount and month to [Book a weekday team day](/contact/#programmes)."
+      }
+    }
+  ]
+}

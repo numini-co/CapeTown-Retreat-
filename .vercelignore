@@ -1,0 +1,10 @@
+preview/
+research/
+seo/
+*.xlsx
+*.pdf
+*.jpg
+*.md
+*.zip
+.env*
+site/dist/
