@@ -199,14 +199,14 @@
   ],
   "/locations/camps-bay-atlantic-seaboard/": [
     {
-      "file": "camps-bay-guest-space.webp",
-      "alt": "Sheltered Atlantic Seaboard lounge with ocean bay and Twelve Apostles mountain view",
-      "width": 688,
-      "height": 456,
-      "mobile": "camps-bay-guest-space-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "52% 45%"
+      "file": "camps-bay-twelve-apostles-terrace-hero.webp",
+      "alt": "Minimalist Camps Bay villa terrace with coastal fynbos facing the Twelve Apostles and Atlantic horizon",
+      "width": 1344,
+      "height": 756,
+      "mobile": "camps-bay-twelve-apostles-terrace-hero-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "62% 48%"
     },
     {
       "file": "cape-town-villa-hosts.webp",
@@ -223,14 +223,14 @@
   ],
   "/locations/constantia/": [
     {
-      "file": "constantia-garden-terrace.webp",
-      "alt": "Sun-dappled stone steps and garden table nestled among lavender, rosemary, and oak shade",
-      "width": 688,
-      "height": 456,
-      "mobile": "constantia-garden-terrace-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "48% 50%"
+      "file": "constantia-valley-estate-pavilion-hero.webp",
+      "alt": "Constantia Valley oak-shaded stone pavilion and outdoor dining table beside vineyards and mountain peaks",
+      "width": 1344,
+      "height": 756,
+      "mobile": "constantia-valley-estate-pavilion-hero-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "64% 48%"
     },
     {
       "file": "private-garden-yoga.webp",
@@ -247,14 +247,14 @@
   ],
   "/locations/cape-winelands/": [
     {
-      "file": "project-manager-brief.webp",
-      "alt": "Running-order briefing on a sheltered balcony overlooking sunlit Winelands vineyard rows",
-      "width": 688,
-      "height": 456,
-      "mobile": "project-manager-brief-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "55% 45%"
+      "file": "cape-winelands-vineyard-courtyard-hero.webp",
+      "alt": "Whitewashed Cape Dutch-inspired courtyard arch opening to vineyard rows and Winelands mountain peaks",
+      "width": 1344,
+      "height": 756,
+      "mobile": "cape-winelands-vineyard-courtyard-hero-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "58% 48%"
     },
     {
       "file": "private-garden-yoga.webp",
@@ -271,14 +271,14 @@
   ],
   "/locations/city-bowl-waterfront/": [
     {
-      "file": "cape-town-city-bowl.webp",
-      "alt": "Panoramic morning view across Cape Town City Bowl toward flat-topped Table Mountain",
-      "width": 688,
-      "height": 456,
-      "mobile": "cape-town-city-bowl-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "48% 45%"
+      "file": "city-bowl-waterfront-lounge-hero.webp",
+      "alt": "Executive workshop lounge overlooking Cape Town harbour basins and Table Mountain through tall steel windows",
+      "width": 1344,
+      "height": 756,
+      "mobile": "city-bowl-waterfront-lounge-hero-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "66% 45%"
     },
     {
       "file": "waterfront-offsite-room.webp",
@@ -319,14 +319,14 @@
   ],
   "/guides/corporate-retreat-cost-cape-town/": [
     {
-      "file": "executive-retreat-workshop.webp",
-      "alt": "Leadership team discussing retreat planning around a shaded outdoor wooden table",
-      "width": 688,
-      "height": 456,
-      "mobile": "executive-retreat-workshop-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "50% 45%"
+      "file": "corporate-retreat-budget-planning-cape-town.webp",
+      "alt": "Calm oak library meeting room with neutral notebooks and black steel windows framing coastal peaks",
+      "width": 1344,
+      "height": 756,
+      "mobile": "corporate-retreat-budget-planning-cape-town-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "55% 48%"
     },
     {
       "file": "waterfront-offsite-room.webp",
@@ -337,14 +337,14 @@
   ],
   "/guides/cape-town-offsite-itinerary/": [
     {
-      "file": "waterfront-offsite-room.webp",
-      "alt": "Morning executive offsite boardroom overlooking the harbour and coastal slopes",
-      "width": 688,
-      "height": 456,
-      "mobile": "waterfront-offsite-room-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "52% 45%"
+      "file": "three-day-cape-town-offsite-terrace.webp",
+      "alt": "Stone-arched Cape Town sunrise terrace with coffee table and notebooks overlooking the Twelve Apostles",
+      "width": 1344,
+      "height": 756,
+      "mobile": "three-day-cape-town-offsite-terrace-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "62% 48%"
     },
     {
       "file": "project-manager-brief.webp",
@@ -355,14 +355,14 @@
   ],
   "/guides/small-group-indoor-team-building-cape-town/": [
     {
-      "file": "cape-town-indoor-workshop.webp",
-      "alt": "Rainy-day glass conservatory lounge set with low cushions and blankets facing misty peaks",
-      "width": 688,
-      "height": 456,
-      "mobile": "cape-town-indoor-workshop-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "50% 48%"
+      "file": "indoor-winter-team-workshop-cape-town.webp",
+      "alt": "Small team talking beside a lit stone fireplace inside a rainy-day Cape Town lounge with mountain views",
+      "width": 1344,
+      "height": 756,
+      "mobile": "indoor-winter-team-workshop-cape-town-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "54% 48%"
     },
     {
       "file": "team-workshop-materials.webp",
@@ -373,14 +373,14 @@
   ],
   "/guides/villa-retreat-compliance-checklist-cape-town/": [
     {
-      "file": "cape-town-villa-concierge-hero.webp",
-      "alt": "Coastal Cape Town residence pool terrace with recessed sliding doors and mountain backdrop",
-      "width": 1088,
-      "height": 612,
-      "mobile": "cape-town-villa-concierge-hero-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 612,
-      "focal": "55% 45%"
+      "file": "cape-town-villa-compliance-inverter-courtyard.webp",
+      "alt": "Modern limestone Cape Town residence with wall-mounted backup inverter opening onto a sheltered courtyard",
+      "width": 1344,
+      "height": 756,
+      "mobile": "cape-town-villa-compliance-inverter-courtyard-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "62% 48%"
     },
     {
       "file": "cape-town-villa-hosts.webp",
@@ -391,14 +391,14 @@
   ],
   "/guides/cape-town-retreat-venues-vs-villas/": [
     {
-      "file": "cape-town-retreat-coordinator-hero.webp",
-      "alt": "Timber-and-glass mountain meeting pavilion balancing structured workspace with private grounds",
-      "width": 1088,
-      "height": 612,
-      "mobile": "cape-town-retreat-coordinator-hero-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 612,
-      "focal": "55% 42%"
+      "file": "cape-town-villa-boardroom-pool-lawn.webp",
+      "alt": "Slate and oak Cape Town villa boardroom opening onto a private pool terrace and coastal fynbos garden",
+      "width": 1344,
+      "height": 756,
+      "mobile": "cape-town-villa-boardroom-pool-lawn-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "65% 48%"
     },
     {
       "file": "retreat-courtyard.webp",
@@ -415,14 +415,14 @@
   ],
   "/guides/private-chef-in-villa-wellness-cape-town/": [
     {
-      "file": "private-chef-villa.webp",
-      "alt": "Private chef preparing seasonal produce in a sunlit Cape Town kitchen overlooking peaks",
-      "width": 688,
-      "height": 456,
-      "mobile": "private-chef-villa-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 408,
-      "focal": "50% 46%"
+      "file": "private-chef-farm-to-table-cape-town.webp",
+      "alt": "Private chef in linen apron plating seasonal South African dishes onto stoneware on a villa oak island",
+      "width": 1344,
+      "height": 756,
+      "mobile": "private-chef-farm-to-table-cape-town-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "52% 46%"
     },
     {
       "file": "instructor-preparing-mats.webp",

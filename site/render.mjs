@@ -892,6 +892,24 @@ function renderGuideArticle(entry) {
   );
 }
 
+const cleanTitle = s => plain(s).replace(/\.\s*$/, '').trim();
+
+const countWords = text => plain(text).split(/\s+/).filter(Boolean).length;
+
+function guideWordCount(g) {
+  const parts = [g.keyTakeaway || '', ...(g.intro || [])];
+  for (const sec of g.sections || []) {
+    parts.push(sec.title || '');
+    for (const b of sec.blocks || []) {
+      if (b.text) parts.push(b.text);
+      if (Array.isArray(b.items)) parts.push(...b.items);
+      if (Array.isArray(b.rows)) parts.push(...b.rows.flat());
+    }
+  }
+  for (const f of g.faq || []) parts.push(f.q || '', f.a || '');
+  return countWords(parts.join(' '));
+}
+
 function renderMetadata(entry, base, versions, live, inlineCss) {
   const override = seoMeta[entry.route] || {};
   const p = entry.data;
@@ -900,24 +918,60 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
   const canonical = override.canonical || base + entry.route;
   const robots = !live ? 'noindex,nofollow' : override.robots || '';
   const shots = getShots(entry);
-  const heroFile = override.ogImage || (shots[0] ? `${base}/assets/${shots[0].file}` : `${base}/assets/mark.svg`);
-  const heroAlt = shots[0]?.alt || p.h1 || 'Retreat Partners Cape Town';
+  const heroShot = shots[0] || null;
+  const heroFile = override.ogImage || (heroShot ? `${base}/assets/${heroShot.file}` : `${base}/assets/mark.svg`);
+  const heroAlt = heroShot?.alt || p.h1 || 'Retreat Partners Cape Town';
+  const heroImageObj = heroShot
+    ? {
+        '@type': 'ImageObject',
+        url: heroFile,
+        width: heroShot.width || 1200,
+        height: heroShot.height || 800,
+        caption: heroAlt,
+      }
+    : { '@type': 'ImageObject', url: heroFile };
+  const datePublished = override.datePublished || DEFAULT_PUBLISHED;
+  const dateModified = override.dateModified || p.updated || DEFAULT_MODIFIED;
+  const defaultAuthor = override.author || p.author || seoMeta._defaults?.author || 'Retreat Partners Cape Town Planning Desk';
 
   const org = {
     '@type': 'Organization',
     '@id': base + '/#company',
     name: 'Retreat Partners',
     url: base + '/',
-    telephone: phone,
-    image: heroFile,
-    logo: base + '/assets/mark.svg',
-    areaServed: {
-      '@type': 'City',
-      name: 'Cape Town',
-      containedInPlace: { '@type': 'Country', name: 'South Africa' },
+    logo: {
+      '@type': 'ImageObject',
+      url: base + '/assets/mark.svg',
     },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: phone,
+      availableLanguage: ['en-ZA', 'en'],
+      description: 'Interim International WhatsApp desk until a local +27 South Africa line is issued.',
+    },
+    areaServed: [
+      {
+        '@type': 'City',
+        name: 'Cape Town',
+        containedInPlace: { '@type': 'Country', name: 'South Africa' },
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Cape Winelands (Stellenbosch & Drakenstein Municipalities — outside City of Cape Town)',
+        containedInPlace: { '@type': 'AdministrativeArea', name: 'Western Cape, South Africa' },
+      },
+    ],
   };
   const identity = { '@id': org['@id'] };
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': base + '/#website',
+    name: org.name,
+    url: base + '/',
+    inLanguage: 'en-ZA',
+    publisher: identity,
+  };
   const pageType =
     entry.kind === 'contact'
       ? 'ContactPage'
@@ -934,13 +988,13 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
     description,
     url: canonical,
     inLanguage: 'en-ZA',
+    isPartOf: { '@id': websiteNode['@id'] },
     publisher: identity,
+    primaryImageOfPage: heroImageObj,
+    datePublished,
+    dateModified,
   };
-  const graph = [org, pageNode];
-
-  if (entry.kind === 'home') {
-    graph.push({ '@type': 'WebSite', '@id': base + '/#website', name: org.name, url: canonical, publisher: identity });
-  }
+  const graph = [org, websiteNode, pageNode];
 
   const trail = breadcrumbsFor(entry);
   if (trail.length) {
@@ -959,41 +1013,56 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
 
   if (['corporate-retreats', 'villa-partners', 'private-wellness-retreats', 'programmes'].includes(entry.slug) || entry.kind === 'location') {
     pageNode.mainEntity = { '@id': canonical + '#service' };
+    const defaultAreaServed =
+      entry.kind === 'location'
+        ? {
+            '@type': 'AdministrativeArea',
+            name: entry.data.isOutsideCoct
+              ? `${entry.data.name} (outside City of Cape Town)`
+              : `${entry.data.name}, City of Cape Town`,
+            containedInPlace: {
+              '@type': 'AdministrativeArea',
+              name: 'Western Cape, South Africa',
+            },
+          }
+        : org.areaServed;
     graph.push({
       '@type': 'Service',
       '@id': canonical + '#service',
       name: title.split(' |')[0],
+      ...(override.serviceType ? { serviceType: override.serviceType } : {}),
       provider: identity,
-      areaServed:
-        entry.kind === 'location'
-          ? `${entry.data.name}, Western Cape, South Africa`
-          : 'Cape Town, South Africa',
+      areaServed: override.areaServed || defaultAreaServed,
       url: canonical,
       description,
     });
   }
 
   if (entry.kind === 'locations-hub' && areas.length) {
+    pageNode.mainEntity = { '@id': canonical + '#list' };
     graph.push({
       '@type': 'ItemList',
       '@id': canonical + '#list',
+      numberOfItems: areas.length,
       itemListElement: areas.map((a, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: a.name,
+        name: cleanTitle(a.name),
         url: `${base}/locations/${a.slug}/`,
       })),
     });
   }
 
   if (entry.kind === 'guides-hub' && articles.length) {
+    pageNode.mainEntity = { '@id': canonical + '#list' };
     graph.push({
       '@type': 'ItemList',
       '@id': canonical + '#list',
+      numberOfItems: articles.length,
       itemListElement: articles.map((a, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        name: a.h1 || a.title,
+        name: cleanTitle(a.h1 || a.title),
         url: `${base}/guides/${a.slug}/`,
       })),
     });
@@ -1004,15 +1073,18 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
     graph.push({
       '@type': 'Article',
       '@id': canonical + '#article',
-      headline: p.h1 || title,
+      headline: cleanTitle(p.h1 || title),
       description,
-      image: heroFile,
+      image: heroImageObj,
       inLanguage: 'en-ZA',
-      datePublished: override.datePublished || DEFAULT_PUBLISHED,
-      dateModified: override.dateModified || p.updated || DEFAULT_MODIFIED,
-      author: { '@type': 'Organization', name: override.author || p.author || 'Retreat Partners Cape Town Planning Desk', url: base + '/' },
+      articleSection: override.articleSection || p.category || 'Planning Guides',
+      wordCount: guideWordCount(p),
+      datePublished,
+      dateModified,
+      author: { '@type': 'Organization', name: defaultAuthor, url: base + '/our-team/' },
       publisher: identity,
       mainEntityOfPage: { '@id': canonical + '#page' },
+      ...(Array.isArray(override.about) && override.about.length ? { about: override.about } : {}),
     });
   }
 
@@ -1097,7 +1169,7 @@ export function renderLlmsTxt(base) {
   const lines = [
     '# Retreat Partners — Cape Town, South Africa',
     '',
-    `> ${custom.summary || 'Single-lead retreat and offsite planning house in Cape Town, South Africa. We coordinate corporate offsites, facilitated weekday team days, white-label villa concierge wellness services, and private group retreats with vetted local suppliers.'}`,
+    `> ${custom.summary || 'Single-lead retreat and offsite planning house in Cape Town, South Africa. Coordinates corporate offsites, weekday team days, white-label villa concierge wellness and private group retreats.'}`,
     '',
     '## Key Scope & Fact Boundaries',
     '- Primary locale: en-ZA (British English). Currency: ZAR primary (indicative USD/EUR conversions labeled illustrative). Timezone: SAST (UTC+2).',
@@ -1105,21 +1177,28 @@ export function renderLlmsTxt(base) {
     '- Municipal split: City of Cape Town (Camps Bay/Atlantic Seaboard, Constantia, City Bowl/Waterfront) vs outside City of Cape Town (Cape Winelands — Stellenbosch & Franschhoek — quoted separately under Stellenbosch/Drakenstein rules).',
     '- Accommodation & flights: Guests arrange accommodation directly unless a written scope explicitly includes them. Retreat Partners does not claim ownership or exclusive management of Cape Town villas or venues.',
     '- No public ticketed retreats: Private groups and company teams only.',
-    '- Editorial imagery: Generated editorial illustrations, not photographs of named client properties or staff.',
+    '- Editorial imagery: Editorial illustrations of settings and activities, not photographs of named client properties or staff.',
     ...(custom.notes || []).map(n => `- ${n}`),
+  ];
+
+  if (Array.isArray(custom.facts) && custom.facts.length) {
+    lines.push('', '## Key Quotable Facts', ...custom.facts.map(f => `- ${f}`));
+  }
+
+  lines.push(
     '',
-    '## Core Pages',
+    '## Core Services & Pages',
     ...entries
       .filter(e => ['home', 'core', 'contact'].includes(e.kind))
-      .map(e => `- [${e.navName}](${base}${e.route}): ${plain(e.data.description)}`),
-  ];
+      .map(e => `- [${cleanTitle(e.navName)}](${base}${e.route}): ${plain(e.data.description)}`),
+  );
 
   if (locationsData.hub) {
     lines.push('', '## Locations');
     lines.push(`- [Cape Town & Winelands Areas](${base}/locations/): ${plain(locationsData.hub.description)}`);
     for (const a of areas) {
       lines.push(
-        `- [${a.name}](${base}/locations/${a.slug}/): ${a.isOutsideCoct ? '(Outside CoCT) ' : ''}${plain(a.summary || a.description)}`,
+        `- [${cleanTitle(a.name)}](${base}/locations/${a.slug}/): ${a.isOutsideCoct ? '(Outside CoCT) ' : ''}${plain(a.summary || a.description)}`,
       );
     }
   }
@@ -1128,11 +1207,19 @@ export function renderLlmsTxt(base) {
     lines.push('', '## Planning Guides');
     lines.push(`- [Planning Guides Hub](${base}/guides/): ${plain(guidesData.hub.description)}`);
     for (const g of articles) {
-      lines.push(`- [${g.h1 || g.title}](${base}/guides/${g.slug}/): ${plain(g.summary || g.description)}`);
+      lines.push(`- [${cleanTitle(g.h1 || g.title)}](${base}/guides/${g.slug}/): ${plain(g.summary || g.description)}`);
     }
   }
 
-  lines.push('', '## Technical', `- [XML Sitemap](${base}/sitemap.xml)`, `- [Robots](${base}/robots.txt)`);
+  lines.push(
+    '',
+    '## Contact & Technical',
+    `- Website: ${base}/`,
+    `- Enquiry builder (local-only, POPIA-aware): ${base}/contact/`,
+    `- ${contactLabel}: ${phone}`,
+    `- [XML Sitemap](${base}/sitemap.xml)`,
+    `- [Robots](${base}/robots.txt)`,
+  );
   return lines.join('\n') + '\n';
 }
 
