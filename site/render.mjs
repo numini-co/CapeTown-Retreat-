@@ -44,6 +44,24 @@ const loadIcon = (name, cls = 'np-icon') => {
 const CAP_ICONS = ['food', 'wellness', 'venues', 'transport', 'staffing', 'operations'];
 const PARTNER_ICONS = ['organizers', 'companies', 'agencies', 'coaches', 'villas'];
 const CONCEPT_ICONS = ['concept-wellness', 'concept-corporate', 'concept-fitness'];
+
+const pickPageIcon = text => {
+  const s = String(text || '').toLowerCase();
+  if (/food|chef|dining|coffee|hospitality|kitchen|meal|menu/.test(s)) return 'food';
+  if (/fitness|training|strength|camp|performance/.test(s)) return 'concept-fitness';
+  if (/wellness|yoga|breath|recovery|spa|rest|retreat leader/.test(s)) return 'wellness';
+  if (/villa|property|estate|accommodation|venue|host|home|preparing/.test(s)) return 'venues';
+  if (/transport|transfer|logistic|driver|arrival|movement/.test(s)) return 'transport';
+  if (/staff|guest|concierge|service|bell/.test(s)) return 'staffing';
+  if (/corporate|offsite|executive|leadership|company|business|team|indoor/.test(s)) return 'companies';
+  if (/agenc|partner|global|international/.test(s)) return 'agencies';
+  if (/schedule|rhythm|itinerary|multi-day|day|stage|process|how we work|calendar|dates/.test(s)) return 'calendar';
+  if (/location|area|camps bay|constantia|winelands|city bowl|waterfront|stellenbosch|franschhoek|cape town|setting/.test(s)) return 'location';
+  if (/guide|note|read|scope|scoping|proposal|factor|comparison|vs/.test(s)) return 'book';
+  if (/contact|discuss|conversation|enquiry|chat|next step|mind/.test(s)) return 'chat';
+  if (/about|principle|approach|vision|organizer/.test(s)) return 'organizers';
+  return 'operations';
+};
 const waIcon =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>';
 const logo = '<a class="brand" href="/">' + mark + '<span>Retreat Partners</span></a>';
@@ -189,18 +207,18 @@ function renderPicture(shot, { isHero = false, cls = '', fallbackAlt = '' } = {}
 
 // Section 10: Simplified navigation
 const HEADER_NAV = [
-  { href: '/#what-we-do', label: 'What We Do', match: ['/programmes/'] },
-  { href: '/#who-we-work-with', label: 'Who We Work With', match: ['/corporate-retreats/', '/villa-partners/', '/private-wellness-retreats/'] },
-  { href: '/#how-we-work', label: 'How We Work', match: [] },
-  { href: '/locations/', label: 'Locations', match: ['location'] },
-  { href: '/our-team/', label: 'About Us', match: ['/our-team/'] },
-  { href: '/contact/', label: 'Contact', match: ['/contact/'] },
+  { href: '/#what-we-do', label: 'What We Do', icon: 'operations', match: ['/programmes/'] },
+  { href: '/#who-we-work-with', label: 'Who We Work With', icon: 'coaches', match: ['/corporate-retreats/', '/villa-partners/', '/private-wellness-retreats/'] },
+  { href: '/#how-we-work', label: 'How We Work', icon: 'calendar', match: [] },
+  { href: '/locations/', label: 'Locations', icon: 'location', match: ['location'] },
+  { href: '/our-team/', label: 'About Us', icon: 'organizers', match: ['/our-team/'] },
+  { href: '/contact/', label: 'Contact', icon: 'chat', match: ['/contact/'] },
 ];
 
 const contactUrlFor = entry => (entry.kind === 'contact' ? '#enquiry' : '/contact/');
 
 const ctaButton = (label, href, cls = '') =>
-  `<a class="button${cls ? ' ' + cls : ''}" href="${href}">${esc(label)}</a>`;
+  `<a class="button${cls ? ' ' + cls : ''}" href="${href}"><span>${esc(label)}</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</a>`;
 
 function renderHeader(entry) {
   const navHtml = HEADER_NAV.map(item => {
@@ -208,9 +226,9 @@ function renderHeader(entry) {
       entry.route === item.href ||
       item.match.includes(entry.route) ||
       item.match.includes(entry.kind);
-    return `<a href="${item.href}"${isCurrent ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`;
+    return `<a href="${item.href}"${isCurrent ? ' aria-current="page"' : ''}>${loadIcon(item.icon, 'np-icon nav-icon')}<span>${esc(item.label)}</span></a>`;
   }).join('');
-  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}">Plan Your Retreat</a></div></header>`;
+  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}"><span>Plan Your Retreat</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</a></div></header>`;
 }
 
 function breadcrumbsFor(entry) {
@@ -325,7 +343,7 @@ function renderClosing(entry, pageWaUrl) {
   return `<section class="closing surface-forest pad"><div class="wrap">
   <h2>${esc(closing.title)}</h2>
   <p>${inline(closing.text)}</p>
-  <div class="actions">${ctaButton(primaryLabel, contactUrlFor(entry))}<a class="secondary-link light" href="${secondaryHref}" data-wa-direct target="_blank" rel="noopener noreferrer">${esc(secondaryLabel)}</a></div>
+  <div class="actions">${ctaButton(primaryLabel, contactUrlFor(entry))}<a class="secondary-link light icon-link" href="${secondaryHref}" data-wa-direct target="_blank" rel="noopener noreferrer">${loadIcon('chat', 'np-icon sm')}<span>${esc(secondaryLabel)}</span></a></div>
 </div></section>`;
 }
 
@@ -336,7 +354,7 @@ function renderRelatedLinks(title, items, bandCls = '') {
   <div class="related-grid">${items
     .map(
       it => `<a class="related-item" href="${esc(it.href)}">
-        <h3>${esc(it.title)}</h3>
+        <div class="icon-row">${loadIcon(pickPageIcon(it.title + ' ' + (it.label || '')), 'np-icon sm')}<h3>${esc(it.title)}</h3></div>
         ${it.description ? `<p>${inline(it.description)}</p>` : ''}
         <span class="text-link">Explore</span>
       </a>`,
@@ -356,7 +374,7 @@ function renderHome(entry, pageWaUrl) {
   const whatWeDo = p.whatWeDo;
   const whatHtml = `<section id="${esc(whatWeDo.id)}" class="surface-paper pad"><div class="wrap split">
     <div class="side"><h2>${esc(whatWeDo.title)}</h2></div>
-    <div class="prose">${(whatWeDo.paragraphs || []).map(t => `<p>${inline(t)}</p>`).join('')}<p><a class="text-link" href="/programmes/">See how our capabilities connect</a></p></div>
+    <div class="prose">${(whatWeDo.paragraphs || []).map(t => `<p>${inline(t)}</p>`).join('')}<p><a class="text-link icon-link" href="/programmes/">${loadIcon('operations', 'np-icon sm')}<span>See how our capabilities connect</span></a></p></div>
   </div></section>`;
 
   // Section 3: One partner. Everything connected. (6 integrated capabilities + photography)
@@ -471,8 +489,9 @@ function renderHome(entry, pageWaUrl) {
 function renderStorySection(sec, idx, shot, anchorId, { isDayTabs = false, band = '' } = {}) {
   const blocks = sec.blocks || [];
   const body = isDayTabs ? renderDayTabs(blocks, anchorId) : blocks.map(renderBlock).join('');
+  const icon = loadIcon(pickPageIcon((sec.label || '') + ' ' + sec.title));
   return `<section id="${esc(anchorId)}" class="${band} pad"><div class="wrap split">
-  <div class="side"><h2>${esc(sec.title)}</h2>${shot ? `<figure class="side-photo">${renderPicture(shot, { isHero: false })}</figure>` : ''}</div>
+  <div class="side"><div class="icon-row heading-icon">${icon}<h2>${esc(sec.title)}</h2></div>${shot ? `<figure class="side-photo">${renderPicture(shot, { isHero: false })}</figure>` : ''}</div>
   <div class="prose">${body}</div>
 </div></section>`;
 }
@@ -524,13 +543,13 @@ function renderForm(pageWaUrl) {
     <label>General operational requirements<input id="requirements" maxlength="200" placeholder="e.g. private chefs, coffee bar, transport, trainers, on-site team"></label>
     <label>Additional information<textarea id="notes" rows="4" maxlength="700" placeholder="Tell us about your retreat concept, schedule and priorities in your own words."></textarea></label>
     <p class="form-hint">Your enquiry prepares a structured message locally in your browser so you can send it via WhatsApp or copy it to email.</p>
-    <div class="actions"><button class="button dark" type="submit">Prepare Enquiry</button><a class="secondary-link" href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div>
+    <div class="actions"><button class="button dark" type="submit"><span>Prepare Enquiry</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</button><a class="secondary-link icon-link" href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">${loadIcon('chat', 'np-icon sm')}<span>Message on WhatsApp</span></a></div>
   </form>
   <div id="draft" hidden>
     <strong>Review your enquiry</strong>
     <p id="message"></p>
     <div class="actions">
-      <a id="send" class="button dark" rel="noreferrer">Send via WhatsApp</a>
+      <a id="send" class="button dark" rel="noreferrer"><span>Send via WhatsApp</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</a>
       <button type="button" id="copy" class="secondary-link">Copy text</button>
     </div>
     <span id="copied" role="status"></span>
@@ -550,7 +569,7 @@ function renderContact(entry, pageWaUrl) {
     renderBreadcrumb(entry) +
     `<section class="wrap enquiry" id="enquiry">
       <div class="welcome">
-        <h2>Share what you are planning</h2>
+        <div class="icon-row heading-icon">${loadIcon('chat')}<h2>Share what you are planning</h2></div>
         <p>${inline(p.intro?.[1] || p.description)}</p>
         ${shots[1] ? `<figure class="side-photo">${renderPicture(shots[1], { isHero: false, fallbackAlt: p.h1 })}</figure>` : ''}
       </div>
@@ -645,7 +664,7 @@ function renderGuideCard(article) {
   return `<a class="guide-card" href="/guides/${esc(article.slug)}/">
     ${shots[0] ? `<div class="card-media">${renderPicture(shots[0], { isHero: false, fallbackAlt: article.h1 })}</div>` : ''}
     <div class="card-body">
-      <h3>${esc(article.h1 || article.title)}</h3>
+      <div class="icon-row">${loadIcon(pickPageIcon((article.category || '') + ' ' + (article.h1 || '')), 'np-icon sm')}<h3>${esc(article.h1 || article.title)}</h3></div>
       <p>${inline(article.summary || article.description || '')}</p>
       <span class="text-link">Read note</span>
     </div>
@@ -714,7 +733,7 @@ function renderGuideArticle(entry, pageWaUrl) {
           ${sections
             .map(
               (sec, idx) =>
-                `<section id="${esc(anchors[idx])}"><h2>${esc(sec.title)}</h2>${(sec.blocks || []).map(renderBlock).join('')}</section>`,
+                `<section id="${esc(anchors[idx])}"><div class="icon-row heading-icon">${loadIcon(pickPageIcon((sec.label || '') + ' ' + sec.title), 'np-icon sm')}<h2>${esc(sec.title)}</h2></div>${(sec.blocks || []).map(renderBlock).join('')}</section>`,
             )
             .join('')}
         </div>
