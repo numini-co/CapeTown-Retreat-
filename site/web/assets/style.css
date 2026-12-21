@@ -208,8 +208,9 @@ a:hover{text-decoration-thickness:2px}
     linear-gradient(90deg,rgba(19,37,31,.84) 0%,rgba(19,37,31,.48) 46%,rgba(19,37,31,.04) 84%);
 }
 .first{position:relative;width:100%;max-width:var(--container-max);text-align:left;display:flex;flex-direction:column;align-items:flex-start;margin-inline:auto}
-.hero h1{max-width:15ch;margin-bottom:22px;line-height:1.04}
-.hero .lead{max-width:50ch;margin:0 0 32px;font-size:clamp(17px,1.3vw,21px);line-height:1.54;color:rgba(255,255,255,.94)}
+.hero h1{font-size:clamp(48px,6.8vw,108px);max-width:14ch;margin-bottom:24px;line-height:1.02}
+.hero .lead{max-width:48ch;margin:0 0 34px;font-size:clamp(18px,1.45vw,23px);line-height:1.5;color:rgba(255,255,255,.95)}
+.hero .button{min-height:54px;padding:14px 32px;font-size:16px}
 .actions{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
 .hero .secondary-link{color:var(--paper);text-decoration-color:rgba(255,255,255,.58)}
 .hero .secondary-link:hover{color:var(--sand);text-decoration-color:var(--sand)}
@@ -458,8 +459,8 @@ textarea{resize:vertical;min-height:104px}
   body{font-size:16px}
   .bar .small{display:none}
   .hero{min-height:100svh;min-height:100dvh;padding-block:100px 64px}
-  .hero h1{font-size:clamp(36px,9.5vw,52px);max-width:100%}
-  .hero .lead{font-size:16px;margin-bottom:24px}
+  .hero h1{font-size:clamp(42px,11vw,58px);max-width:100%}
+  .hero .lead{font-size:17.5px;margin-bottom:26px}
   .hero .actions{flex-direction:column;align-items:flex-start;width:100%;gap:12px}
   .fields,.process-grid,.foot{grid-template-columns:1fr}
   .pad{padding-block:52px}
