@@ -3,25 +3,19 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk"
+    "author": "Retreat Partners Cape Town"
   },
   "_llms": {
-    "summary": "Single-lead retreat and offsite planning house in Cape Town, South Africa. Coordinates corporate offsites, weekday team days, white-label villa concierge wellness and private group retreats.",
+    "summary": "Retreat Partners is a Cape Town retreat operations company. We are the local operational partner behind retreats organized by retreat leaders, companies, travel agencies, coaches and hospitality businesses. You bring the people, the purpose and the vision; we build and manage the customized local operation around your retreat.",
     "notes": [
-      "Fact Lock: Zero fabricated client reviews, star ratings, testimonials, named staff bios, registered South African street address, CIPC/VAT claims or villa ownership claims.",
-      "Interim enquiry channel: International WhatsApp +62 822-3756-5997 until a dedicated South African +27 line is provisioned. Brief builder runs locally in the browser; drafts are sent only when the user opens WhatsApp.",
-      "Municipal distinction: City of Cape Town (Camps Bay/Atlantic Seaboard, Constantia, City Bowl/V&A Waterfront) vs outside City of Cape Town (Cape Winelands — Stellenbosch, Franschhoek & Paarl — under Stellenbosch and Drakenstein municipalities, quoted separately).",
-      "Regulatory framing: City of Cape Town by-laws (Municipal Planning 2015, Events 2009, Noise 2007, Public Parks 2010, Nature Reserve 2021 — archived through Jul 2023; reconfirm live texts before booking), R638 food safety for visiting chefs, Western Cape Liquor Authority rules and POPIA (s18/s69/s72) data minimisation.",
-      "Pricing disclaimer: All ZAR/USD/EUR unit economics published in guides are illustrative planning assumptions dated December 2026 (~R17.75/USD, ~R18.95/EUR), excluding VAT, flights, accommodation, alcohol and regulated excursions."
+      "Core positioning: Your Retreat. Our Operation. We are not a wellness retreat company selling predefined packages, nor a travel agency competing for your guests. We provide the local operational infrastructure in Cape Town.",
+      "Capabilities coordinated as one integrated operation: Food & Hospitality, Wellness & Fitness, Accommodation & Venues, Transportation & Logistics, Staffing & Guest Services, and Planning & On-site Operations.",
+      "Customization & pricing: Every retreat is different. There are no fixed packages or public pricing tables; scope and commercial proposals are developed individually after understanding the organizer's requirements.",
+      "Operating areas: Cape Town, Camps Bay, Constantia, Stellenbosch and Franschhoek."
     ],
     "facts": [
-      "Illustrative 12-person Cape Town company day floor (30% target margin): R42,858 total (~$2,415 / €2,262), or R3,572/guest (~$201 / €188). Planning assumption only, not a live supplier quote.",
-      "Illustrative 4-guest hosted villa morning floor (incl. 15% partner share): R5,091 total (~$287 / €269), or R1,273/guest (~$72 / €67).",
-      "Illustrative 2-guest private session floor: R2,500 total (~$141 / €132), or R1,250/guest (~$70 / €66).",
-      "Seasonality: Peak summer (Nov–Mar) holds 56.9% of Cape Town listing reviews (Jan peak) with strong southeaster wind exposure; shoulder (Apr, Sep–Oct) holds 22.0% and balances weather with pricing; wet winter (May–Aug) holds 21.1% and supports indoor weekday company days.",
-      "Power & connectivity: National load shedding has been suspended since May 2025, yet Retreat Partners verifies inverter/battery backup and fibre uptime at every venue for localised municipal faults and winter storms.",
-      "Approximate off-peak CPT airport drives: City Bowl/V&A Waterfront 20–30 min, Constantia Valley 20–25 min, Camps Bay/Bakoven 25–35 min, Stellenbosch 35–45 min, Franschhoek 55–75 min (+20–30 min peak traffic).",
-      "Primary supply insight: Screened multi-listing homes (598 reviewed properties) cluster heaviest in Camps Bay and Bakoven (168 homes, 28.1%), making it the primary white-label villa partner pilot corridor."
+      "Retreat Partners builds customized ground operations in Cape Town for retreat organizers, corporate teams, travel agencies, coaches and villa partners.",
+      "Clients can bring their own accommodation or request assistance sourcing a suitable villa, estate or corporate meeting venue."
     ]
   },
   "/": {
@@ -33,7 +27,7 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Corporate Retreat & Executive Offsite Planning",
+    "serviceType": "Corporate Retreat Planning & Operations in Cape Town",
     "areaServed": [
       {
         "@type": "City",
@@ -42,7 +36,7 @@
       },
       {
         "@type": "AdministrativeArea",
-        "name": "Cape Winelands (Stellenbosch & Drakenstein, quoted separately)",
+        "name": "Cape Winelands (Stellenbosch & Franschhoek)",
         "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
       }
     ]
@@ -51,7 +45,7 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Facilitated Team Building & Weekday Company Days",
+    "serviceType": "Customized Retreat Capabilities & Operational Services",
     "areaServed": [
       {
         "@type": "City",
@@ -60,7 +54,7 @@
       },
       {
         "@type": "AdministrativeArea",
-        "name": "Cape Winelands (Stellenbosch & Drakenstein, quoted separately)",
+        "name": "Cape Winelands",
         "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
       }
     ]
@@ -69,7 +63,7 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "White-Label Villa Concierge & Guest Wellness Coordination",
+    "serviceType": "Hospitality, Villa & Agency Retreat Operations Partner",
     "areaServed": [
       {
         "@type": "City",
@@ -78,7 +72,7 @@
       },
       {
         "@type": "AdministrativeArea",
-        "name": "Cape Winelands (Stellenbosch & Drakenstein, quoted separately)",
+        "name": "Cape Winelands",
         "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
       }
     ]
@@ -87,7 +81,7 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Private Group Wellness Retreat Planning",
+    "serviceType": "Wellness Retreat Operations & Organizer Support in Cape Town",
     "areaServed": [
       {
         "@type": "City",
@@ -96,7 +90,7 @@
       },
       {
         "@type": "AdministrativeArea",
-        "name": "Western Cape (incl. Cape Winelands, quoted separately)",
+        "name": "Western Cape, South Africa",
         "containedInPlace": { "@type": "Country", "name": "South Africa" }
       }
     ]
@@ -120,10 +114,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Villa Partner & Private Retreat Coordination",
+    "serviceType": "Retreat Operations in Camps Bay & Atlantic Seaboard",
     "areaServed": {
       "@type": "AdministrativeArea",
-      "name": "Camps Bay & Atlantic Seaboard, City of Cape Town",
+      "name": "Camps Bay & Atlantic Seaboard, Cape Town",
       "containedInPlace": { "@type": "City", "name": "Cape Town" }
     }
   },
@@ -131,10 +125,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Sheltered Estate & Private Retreat Coordination",
+    "serviceType": "Retreat Operations in Constantia Valley",
     "areaServed": {
       "@type": "AdministrativeArea",
-      "name": "Constantia Valley, City of Cape Town",
+      "name": "Constantia Valley, Cape Town",
       "containedInPlace": { "@type": "City", "name": "Cape Town" }
     }
   },
@@ -142,10 +136,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Winelands Corporate Offsite & Estate Retreat Coordination",
+    "serviceType": "Retreat Operations in Stellenbosch & Franschhoek",
     "areaServed": {
       "@type": "AdministrativeArea",
-      "name": "Cape Winelands (Stellenbosch & Drakenstein Municipalities — outside City of Cape Town)",
+      "name": "Cape Winelands (Stellenbosch & Franschhoek)",
       "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
     }
   },
@@ -153,10 +147,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "serviceType": "Weekday Company Day & Hybrid Meeting Venue Coordination",
+    "serviceType": "Retreat Operations in City Bowl & V&A Waterfront",
     "areaServed": {
       "@type": "AdministrativeArea",
-      "name": "City Bowl & V&A Waterfront, City of Cape Town",
+      "name": "City Bowl & V&A Waterfront, Cape Town",
       "containedInPlace": { "@type": "City", "name": "Cape Town" }
     }
   },
@@ -169,10 +163,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Budget & Venues",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Operations & Scoping",
     "about": [
-      { "@type": "Thing", "name": "Corporate retreat budgeting in South African rand (ZAR)" },
+      { "@type": "Thing", "name": "Planning and scoping customized corporate retreat operations in Cape Town" },
       { "@type": "City", "name": "Cape Town" }
     ]
   },
@@ -180,10 +174,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Planning & Activities",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Planning & Logistics",
     "about": [
-      { "@type": "Thing", "name": "3-day corporate offsite itinerary planning (SAST UTC+2)" },
+      { "@type": "Thing", "name": "Structuring multi-day retreat schedules and daily logistics in Cape Town" },
       { "@type": "City", "name": "Cape Town" }
     ]
   },
@@ -191,10 +185,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Planning & Activities",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Planning & Logistics",
     "about": [
-      { "@type": "Thing", "name": "Indoor and small-group team building activities" },
+      { "@type": "Thing", "name": "Indoor workshops, catering and team session coordination in Cape Town" },
       { "@type": "City", "name": "Cape Town" }
     ]
   },
@@ -202,10 +196,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Villas, Dining & Compliance",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Venues & Operations",
     "about": [
-      { "@type": "Thing", "name": "City of Cape Town municipal by-laws, R638 food safety and POPIA screening" },
+      { "@type": "Thing", "name": "Venue suitability, kitchen readiness and operational preparation for Cape Town retreats" },
       { "@type": "City", "name": "Cape Town" }
     ]
   },
@@ -213,10 +207,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Budget & Venues",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Venues & Operations",
     "about": [
-      { "@type": "Thing", "name": "Comparison of conference venues and private villas" },
+      { "@type": "Thing", "name": "Comparing private estates, boutique hotels and corporate meeting venues in Cape Town" },
       { "@type": "City", "name": "Cape Town" }
     ]
   },
@@ -224,10 +218,10 @@
     "lastmod": "2026-12-21",
     "datePublished": "2026-12-21",
     "dateModified": "2026-12-21",
-    "author": "Retreat Partners Cape Town Planning Desk",
-    "articleSection": "Villas, Dining & Compliance",
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Food & Hospitality",
     "about": [
-      { "@type": "Thing", "name": "Private chefs, sound baths, breathwork and mobile wellness in villas" },
+      { "@type": "Thing", "name": "Private chefs, customized retreat dining, coffee bars and kitchen operations in Cape Town" },
       { "@type": "City", "name": "Cape Town" }
     ]
   }

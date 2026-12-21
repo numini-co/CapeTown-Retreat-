@@ -2,894 +2,216 @@
   {
     "slug": "",
     "navLabel": "Home",
-    "eyebrow": "Retreat planning in South Africa",
-    "title": "Cape Town Retreat Planner for Teams & Private Groups",
-    "description": "Cape Town retreat planner for company offsites, weekday team days, villa guest programmes and private wellness stays. One project lead, clear rand quotes.",
-    "h1": "Cape Town retreats, calmly run.",
-    "headline": [
-      "Cape Town retreats,",
-      "calmly run."
-    ],
-    "cta": "Prepare your retreat brief",
-    "directAnswer": "Retreat Partners is a Cape Town retreat planner coordinating corporate offsites, weekday team days, white-label villa guest programmes and private wellness mornings under one project lead. We plan the room, facilitators, weather backup and supplier handover around your dates, while accommodation, flights and alcohol stay separately contracted.",
-    "quickStats": [
-      {
-        "value": "1 lead",
-        "label": "Single point of accountability",
-        "note": "Brief through venue handover"
-      },
-      {
-        "value": "R42,858",
-        "label": "Illustrative 12-person company day",
-        "note": "Excl. VAT, stays & flights (Dec 2026 model)"
-      },
-      {
-        "value": "4 areas",
-        "label": "Covered across metro & Winelands",
-        "note": "CoCT & separate Winelands quotes"
-      },
-      {
-        "value": "UTC+2",
-        "label": "South African Standard Time",
-        "note": "Year-round, no daylight saving"
-      }
-    ],
+    "title": "Retreat Partners | Cape Town Retreat Operations",
+    "description": "Your Retreat. Our Operation. Customized retreat planning, staffing, hospitality and ground operations in Cape Town for organizers, companies, coaches and partners.",
+    "h1": "Your Retreat. Our Operation.",
+    "cta": "Tell Us About Your Retreat",
+    "secondaryCta": {
+      "label": "Explore Our Capabilities",
+      "href": "#capabilities"
+    },
     "intro": [
-      "One Cape Town retreat planner for your company offsite, weekday team day or private stay, from the first conversation to the final handover.",
-      "Start with the people coming. What do they need time for while they are in the same city? For an international remote team landing from Europe or the US, Cape Town offers easy UTC+2 overlap and strong value in rand for luxury villa rentals and serviced meeting rooms. For three generations sharing a house, it may be one quiet morning in the garden before anyone gets in a car.",
-      "We build the timetable around that priority and manage every moving part on either side of it: room screening, facilitators, catering windows, wet-weather backups and supplier arrival notes. Your accommodation, flights, alcohol and insurance remain yours to book unless a written quote explicitly includes them."
+      "We plan, coordinate and operate customized retreats in Cape Town for retreat organizers, companies, coaches and hospitality partners. You focus on your guests and your vision. We take care of the operation behind it."
     ],
-    "sections": [
-      {
-        "id": "setting",
-        "label": "The setting",
-        "title": "A good room changes the conversation",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "At nine in the morning a terrace above the Atlantic looks ideal. By eleven the southeaster wind lifts papers off the table and forces everyone indoors. Across 17,210 Cape Town short-stay guest reviews analysed from September 2025 to August 2026, wind and rain came up 127 times, far ahead of yoga or private chefs. Every plan we write begins with the indoor room."
-          },
-          {
-            "type": "p",
-            "text": "For strategy work, we check acoustics, daylight screen readability, comfortable chairs for a full morning and a breakout corner for two-person conversations. For movement, we check level floors, mat spacing, drinking water and a quiet entrance. We also verify inverter or battery backup, fibre speed and mobile hotspot reception inside the exact room. South Africa has had no national load shedding since May 2025, yet local cable faults and winter storms still interrupt hybrid calls."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**Already booked a house or luxury villa?** Share the public listing and your group size. We draft the exact questions for your host about outside suppliers, permitted use and quiet hours.",
-              "**Still comparing options?** Send a one-paragraph group brief. We write a room specification so you can compare hotels, boardrooms and approved estates before signing.",
-              "**Mixing strategy with a villa stay?** Run formal meetings where business use is approved and keep the house for rest. A nearby boardroom often saves more time than rearranging a lounge."
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "The wet-Wednesday test for any venue"
-          },
-          {
-            "type": "p",
-            "text": "Ask every shortlisted venue to describe a rainy Wednesday in June for your headcount. Where do bags and wet coats go? Can everyone eat lunch without clearing the morning workshop table? Is there a step-free route from drop-off to the room? Specific answers quickly separate a working meeting space from a pretty photograph."
-          },
-          {
-            "type": "p",
-            "text": "Confirm full access hours too. A 09:00 door opening gives a facilitator zero setup time for a 09:00 start. Our schedules account for the first supplier arrival and the last box leaving, even when guests only see a short morning agenda."
-          }
-        ]
-      },
-      {
-        "id": "experiences",
-        "label": "Ways to retreat",
-        "title": "Who is coming to Cape Town?",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Choose the route that fits your brief. Each path has its own sample schedule, practical checks and pre-selected enquiry form."
-          },
-          {
-            "type": "h3",
-            "text": "Villa hosts & concierges"
-          },
-          {
-            "type": "p",
-            "text": "Give staying guests a private morning they can book directly through your desk. We agree the space, supplier access, quiet hours and guest wording before anything goes on sale. Explore [white-label villa concierge partnerships](/villa-partners/)."
-          },
-          {
-            "type": "h3",
-            "text": "Companies & leadership teams"
-          },
-          {
-            "type": "p",
-            "text": "Bring a South African or distributed team together for a working day or a three-day offsite. See how we [plan a corporate retreat in Cape Town](/corporate-retreats/) around decisions, hybrid reliability and a room built for the task."
-          },
-          {
-            "type": "h3",
-            "text": "Friends & families"
-          },
-          {
-            "type": "p",
-            "text": "Book private yoga in a sheltered garden, strength coaching or a relaxed shared lunch at an approved home or studio. Design [private wellness retreats in Cape Town](/private-wellness-retreats/) paced for your group alone."
-          }
-        ]
-      },
-      {
-        "id": "operations",
-        "label": "How we work",
-        "title": "One person holds the running order",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Your project manager puts the day onto two clean sheets. Suppliers receive gate codes, loading slots, key contacts and clear-out times. Guests receive arrival directions, timings and what to bring, with private dietary or invoice details kept out of group messages. Read [how our single project lead model works](/our-team/)."
-          },
-          {
-            "type": "ol",
-            "items": [
-              "**Set a rand spending range.** Confirm whether your budget covers the programme alone or also room hire, catering and transfers. Check [illustrative Cape Town retreat costs](/guides/corporate-retreat-cost-cape-town/) before requesting formal quotes.",
-              "**Choose the format and pace.** Review our [team building and weekday company days](/programmes/) or a three-day offsite outline, then flag which sessions should stay optional.",
-              "**Screen the space and compliance.** We check host permission, noise limits, municipal boundaries, power backup and an indoor fallback before you commit a date.",
-              "**Run and hand over the day.** We brief each specialist, hold transitions on SAST time, manage weather switches and walk the room back with the host at close."
-            ]
-          },
-          {
-            "type": "table",
-            "caption": "Illustrative planning models (excl. VAT, accommodation, flights & alcohol; Dec 2026 FX snapshot ~R17.75/USD, ~R18.95/EUR)",
-            "headers": [
-              "Format",
-              "Group size",
-              "Indicative total (ZAR)",
-              "Approx. USD / EUR",
-              "Best fit"
-            ],
-            "rows": [
-              [
-                "Weekday company day",
-                "12 guests",
-                "R42,858 (R3,572/guest)",
-                "~$2,415 / €2,262",
-                "Local or visiting teams needing a working room"
-              ],
-              [
-                "Hosted villa morning",
-                "4 guests",
-                "R5,091 (R1,273/guest)",
-                "~$287 / €269",
-                "Partner-managed stays (incl. 15% partner share)"
-              ],
-              [
-                "Private session",
-                "2 guests",
-                "R2,500 (R1,250/guest)",
-                "~$141 / €132",
-                "Couples or small stays inside an approved space"
-              ]
-            ]
-          }
-        ]
-      },
-      {
-        "id": "locations",
-        "label": "Areas",
-        "title": "How to choose a part of the city",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Start where your group wakes up. Keeping a working day inside one suburb saves hours lost to Kloof Nek traffic, mountain passes or late-afternoon returns. You can [compare Cape Town retreat areas](/locations/) side by side before choosing a venue."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**[City Bowl and V&A Waterfront](/locations/city-bowl-waterfront/).** Lawful business rooms, step-free entrances and reliable winter-proof venues 20–30 minutes from Cape Town International Airport.",
-              "**[Camps Bay and Atlantic Seaboard](/locations/camps-bay-atlantic-seaboard/).** Cape Town's highest concentration of managed luxury villas, suited to partner pilots and small stays with verified wind backups.",
-              "**[Constantia Valley](/locations/constantia/).** Leafy, sheltered estates 20–25 minutes from the airport, protected from the summer southeaster and suited to unhurried garden lunches.",
-              "**[Cape Winelands (Stellenbosch & Franschhoek)](/locations/cape-winelands/).** Outside City of Cape Town municipal boundaries, quoted separately with dedicated estate venues and 35–75 minute transfers."
-            ]
-          },
-          {
-            "type": "callout",
-            "label": "Planning library",
-            "title": "Start with real Cape Town logistics",
-            "text": "Browse our [Cape Town retreat planning guides](/guides/) covering indicative budgets, venue comparisons, three-day itineraries, indoor winter team building, villa by-laws and private chef checks.",
-            "cta": {
-              "label": "Read the guides",
-              "href": "/guides/"
-            },
-            "secondaryCta": {
-              "label": "Compare areas",
-              "href": "/locations/"
-            }
-          }
-        ]
-      }
-    ],
-    "related": [
-      {
-        "label": "Cost guide",
-        "title": "Corporate retreat costs in Cape Town",
-        "href": "/guides/corporate-retreat-cost-cape-town/",
-        "description": "Illustrative rand, USD and EUR planning figures with CFO exclusions."
-      },
-      {
-        "label": "Comparison",
-        "title": "Conference venues vs private villas",
-        "href": "/guides/cape-town-retreat-venues-vs-villas/",
-        "description": "Compare City Bowl rooms, coastal villas, Constantia and the Winelands."
-      },
-      {
-        "label": "Checklist",
-        "title": "Villa retreat compliance checklist",
-        "href": "/guides/villa-retreat-compliance-checklist-cape-town/",
-        "description": "Municipal planning, noise, park permits, R638 food safety and POPIA."
-      }
-    ],
-    "faq": [
-      {
-        "q": "Do you sell individual tickets on a public retreat calendar?",
-        "a": "No. We plan exclusively for groups who already know each other, such as companies, leadership teams, families or friends staying together. You choose the dates, attendees and pace."
-      },
-      {
-        "q": "Can you work with a Cape Town venue or luxury villa we already booked?",
-        "a": "Yes, subject to the host or property manager's written approval. Share the public listing name or venue link and we will list the exact supplier, noise and permitted-use questions to confirm before you commit."
-      },
-      {
-        "q": "How much does a Cape Town corporate retreat or private morning cost?",
-        "a": "Our illustrative planning models start at R2,500 (~$141 / €132) for a 2-guest private session, R5,091 (~$287 / €269) for a 4-guest hosted villa morning and R42,858 (~$2,415 / €2,262) for a 12-person weekday company day, excluding VAT, stays, flights and alcohol. Final quotes depend on real supplier availability. See [illustrative Cape Town retreat costs](/guides/corporate-retreat-cost-cape-town/) for the full breakdown."
-      },
-      {
-        "q": "Are flights, accommodation and airport transfers included?",
-        "a": "No, unless a written quote explicitly states otherwise. You contract flights, accommodation and alcohol directly so you keep full flexibility and transparent tax treatment. We help write the venue brief before you book."
-      },
-      {
-        "q": "Wait, is 'Retreat' in Cape Town a suburb or a type of event?",
-        "a": "Retreat is also a residential suburb in Cape Town's Southern Suburbs near Tokai and Muizenberg. Our service plans corporate offsites, team days and private wellness stays across the Atlantic Seaboard, Constantia, City Bowl, Waterfront and the Cape Winelands, not property inside the suburb of Retreat."
-      }
-    ],
+    "whatWeDo": {
+      "id": "what-we-do",
+      "title": "You Create the Experience. We Make It Happen.",
+      "paragraphs": [
+        "Retreat Partners is the local operational partner behind retreats organized by other people and businesses. You bring the people, the purpose and the vision. We bring the local team, planning, hospitality and operational expertise to make it happen.",
+        "From private chefs and healthy meals to accommodation sourcing, transportation, wellness sessions and daily coordination, we build and manage the operation around your retreat. Whether you need us to manage selected parts of a program or coordinate the complete ground operation, you work with one accountable partner in Cape Town."
+      ]
+    },
+    "capabilities": {
+      "id": "capabilities",
+      "title": "One partner. Everything connected.",
+      "lead": "Every capability is coordinated as part of one cohesive operation built around your schedule, your venue and your guests.",
+      "items": [
+        {
+          "title": "Food & Hospitality",
+          "text": "Private chefs, customized daily menus, vegetarian, vegan and high-protein meals, dietary handling, coffee bars and baristas, smoothie stations, serving staff and kitchen management."
+        },
+        {
+          "title": "Wellness & Fitness",
+          "text": "Personal trainers, yoga and Pilates instructors, meditation, breathwork, mobility and strength sessions, massage therapists, recovery experiences and training equipment when your concept calls for them."
+        },
+        {
+          "title": "Accommodation & Venues",
+          "text": "Sourcing suitable villas, private estates, boutique accommodation and corporate meeting facilities, or assessing a property you already hold for kitchen capacity, training space and guest flow."
+        },
+        {
+          "title": "Transportation & Logistics",
+          "text": "Airport transfers, private drivers, group transport, excursion transfers, supplier deliveries, equipment movement and arrival and departure coordination."
+        },
+        {
+          "title": "Staffing & Guest Services",
+          "text": "On-site hospitality staff, setup and breakdown crews, dining table preparation, daily refreshment service and attentive guest support throughout the stay."
+        },
+        {
+          "title": "Planning & On-site Operations",
+          "text": "Dedicated retreat coordinators, daily running orders, local supplier management, schedule adjustments, contingency planning and calm on-the-ground problem solving."
+        }
+      ]
+    },
+    "whoWeWorkWith": {
+      "id": "who-we-work-with",
+      "title": "Built for People Who Organize Retreats.",
+      "lead": "We support the people and businesses responsible for delivering the retreat, adapting our operation to your commercial and organizational goals.",
+      "groups": [
+        {
+          "title": "Retreat organizers",
+          "text": "Independent leaders bringing yoga, fitness, wellness, leadership, creative or adventure groups to Cape Town. Keep full control of your concept, audience and customer relationships while relying on local execution."
+        },
+        {
+          "title": "Companies",
+          "text": "Leadership offsites, executive retreats, strategy meetings and team gatherings. One accountable local partner managing facilities, catering, transport and continuity so your team stays focused on business objectives."
+        },
+        {
+          "title": "Travel agencies",
+          "text": "Agencies and retreat operators delivering customized South Africa experiences for their clients. We work behind the scenes as your Cape Town operational partner without competing for your customers."
+        },
+        {
+          "title": "Coaches and personal brands",
+          "text": "Fitness coaches, business mentors and community leaders who have the audience and program but do not want to build local infrastructure in South Africa from scratch."
+        },
+        {
+          "title": "Villa and hospitality partners",
+          "text": "Property owners, villa managers and boutique hotels looking to support complete retreat stays for their guests without hiring and managing an internal operations department."
+        }
+      ]
+    },
+    "concepts": {
+      "id": "concepts",
+      "title": "Every Retreat Is Different. So Are Our Operations.",
+      "lead": "There are no predefined packages or fixed menus. Each operation is assembled around your group size, schedule and objectives. These examples show how capabilities can combine.",
+      "items": [
+        {
+          "title": "A multi-day wellness retreat",
+          "text": "Chef-led daily menus tailored to dietary preferences, morning yoga or breathwork instructors, massage and recovery therapists, airport transfers and quiet daily coordination inside a sourced estate."
+        },
+        {
+          "title": "An executive corporate offsite",
+          "text": "Private meeting spaces prepared for focused sessions, barista coffee service, balanced working lunches, group transportation, facilitated team activities and seamless daily schedule management."
+        },
+        {
+          "title": "A performance and fitness camp",
+          "text": "Strength and conditioning coaches, high-protein meal preparation, training equipment coordination, recovery sessions and venue logistics near coastal and mountain routes."
+        }
+      ],
+      "note": "Every retreat is different. Tell us what you are planning, and we will develop the operational solution around your requirements."
+    },
+    "howWeWork": {
+      "id": "how-we-work",
+      "title": "How We Work",
+      "steps": [
+        {
+          "title": "Tell us your vision",
+          "text": "We understand your concept, group size, location, schedule and operational requirements."
+        },
+        {
+          "title": "We build the operation",
+          "text": "We develop a customized operational plan and identify the people, suppliers and services required."
+        },
+        {
+          "title": "We prepare everything",
+          "text": "We coordinate the agreed services, logistics, staffing and operational details before the retreat begins."
+        },
+        {
+          "title": "We operate your retreat",
+          "text": "Our local team manages the agreed ground operation while you focus on your guests and program."
+        }
+      ]
+    },
+    "capeTown": {
+      "id": "cape-town",
+      "title": "Your Local Partner in Cape Town",
+      "text": "Operating a retreat in Cape Town requires local supplier relationships, practical venue knowledge and calm coordination across neighborhoods. Whether your group is based along the Atlantic Seaboard in Camps Bay, in the sheltered gardens of Constantia, near central City Bowl meeting spaces, or out in the Stellenbosch and Franschhoek Winelands, we manage the local details so you do not have to build a company in South Africa to run a retreat here.",
+      "links": [
+        { "label": "Explore operating areas", "href": "/locations/" },
+        { "label": "Read operational guides", "href": "/guides/" }
+      ]
+    },
     "closing": {
-      "title": "What would make the day worthwhile?",
-      "text": "Send a short starting brief to [prepare your retreat brief](/contact/), even if you only have a month, a rough headcount and one goal."
-    }
-  },
-  {
-    "slug": "villa-partners",
-    "navLabel": "Villa partners",
-    "eyebrow": "B2B villa partnerships",
-    "title": "Villa Concierge & Partner Services in Cape Town",
-    "description": "White-label villa concierge team in Cape Town for vetted yoga, wellness mornings and private chef coordination under your brand. Start with one home.",
-    "h1": "Your guests. Your name.",
-    "headline": [
-      "Your guests.",
-      "Your name."
-    ],
-    "cta": "Discuss a villa pilot",
-    "directAnswer": "Retreat Partners provides white-label villa concierge services in Cape Town for property managers, boutique guest houses and destination management companies (DMCs). We start with one approved property and one repeatable morning service, protecting your guest relationship, house staff workflow and owner standards under a written non-poaching pilot scope.",
-    "quickStats": [
-      {
-        "value": "1 home",
-        "label": "Recommended starting pilot",
-        "note": "Prove standards before scaling"
-      },
-      {
-        "value": "15%",
-        "label": "Illustrative partner share",
-        "note": "Or net wholesale supplier rate"
-      },
-      {
-        "value": "168",
-        "label": "Reviewed multi-listing homes",
-        "note": "Camps Bay & Bakoven (Sep 2026)"
-      },
-      {
-        "value": "POPIA",
-        "label": "Minimised guest data",
-        "note": "No direct guest poaching"
-      }
-    ],
-    "intro": [
-      "White-label villa concierge services for Cape Town property managers, boutique guest houses and inbound DMCs, delivered under your brand.",
-      "A guest messages on Tuesday asking for private yoga or a guided wellness morning on Thursday. Your reservations desk needs three things quickly: confirmation that the room works, a clear total price and a reliable specialist who enters through the right gate without adding work for housekeeping.",
-      "We build that repeatable workflow one property at a time. Across Inside Airbnb's September 2026 Cape Town dataset, 139 multi-listing accounts manage 598 reviewed homes sleeping six or more. Rather than pitch a portfolio rollout on day one, we test one quiet morning in one home and let desk minutes, margin and owner feedback decide what comes next."
-    ],
-    "sections": [
-      {
-        "id": "white-label",
-        "label": "The pilot",
-        "title": "Start with one property",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Consider a managed home in the [Camps Bay and Bakoven pilot corridor](/locations/camps-bay-atlantic-seaboard/) hosting four staying guests. The owner allows an external instructor by appointment, and a sheltered lounge fits four mats without moving the dining table. That gives your desk one simple, repeatable offer."
-          },
-          {
-            "type": "p",
-            "text": "We walk the space with whoever knows the house best. Listing photos rarely show which doors share a passage with neighbours, where southeaster gusts hit glass sliders or how steep the stairs are for equipment bags."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**Before listing.** Confirm permitted use, management mandate, body corporate or HOA restrictions and insurer terms using our [Cape Town villa retreat by-law checklist](/guides/villa-retreat-compliance-checklist-cape-town/). Record the owner's written approval for the named activity.",
-              "**Before confirming.** Check arrivals, housekeeping windows, gate access, parking and quiet hours. Confirm headcount and whether any non-staying visitors are involved.",
-              "**Before leaving.** Return furniture to the agreed layout, collect all equipment and sign out with the house manager before the next turnover."
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "One-home Guest Desk Service Card"
-          },
-          {
-            "type": "table",
-            "caption": "Template card kept by your reservations desk so new staff can answer enquiries in under two minutes",
-            "headers": [
-              "Field",
-              "What gets recorded per home"
-            ],
-            "rows": [
-              [
-                "Approved room & fallback",
-                "Primary indoor space, terrace conditions, wind cut-off time and wet-weather alternative"
-              ],
-              [
-                "Capacity & visitors",
-                "Maximum registered guests plus approved visiting specialists (no unapproved drop-ins)"
-              ],
-              [
-                "Gate, parking & quiet hours",
-                "Service entrance, supplier parking bay, arrival buffer and HOA quiet period"
-              ],
-              [
-                "Booking cut-off & pricing",
-                "Lead time, whole-booking rand total, partner share (e.g. illustrative 15%) and refund window"
-              ],
-              [
-                "Handover owner",
-                "Named house contact, sign-out photo/check and escalation line"
-              ]
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "Sample wording for your concierge desk"
-          },
-          {
-            "type": "p",
-            "text": "\"Would you like a private morning session here during your stay? We can check availability with a vetted visiting teacher for the guests on your booking. Let us know which day suits you and how many people plan to join, and we will confirm the time, total price and indoor option before you decide.\""
-          }
-        ]
-      },
-      {
-        "id": "services",
-        "label": "Guest services",
-        "title": "Three services your desk can explain fast",
-        "blocks": [
-          {
-            "type": "h3",
-            "text": "Private villa yoga or mobility"
-          },
-          {
-            "type": "p",
-            "text": "Guests pick a gentle or more active pace when they enquire. Standing and seated options let mixed-age families join together in the same room. On the Atlantic coast we prioritise a level indoor floor with wind protection ahead of an open pool deck."
-          },
-          {
-            "type": "h3",
-            "text": "A hosted wellness morning"
-          },
-          {
-            "type": "p",
-            "text": "A private coach leads movement, pause and stretching across a calm morning window with easy bathroom and drinking-water access. Review our format for [hosted private wellness mornings](/private-wellness-retreats/). As an illustrative planning anchor, a 4-guest hosted morning models at R5,091 (~$287 / €269), leaving roughly R764 (~$43 / €40) at a 15% partner share before VAT."
-          },
-          {
-            "type": "h3",
-            "text": "Private chef & dining coordination"
-          },
-          {
-            "type": "p",
-            "text": "Keep your preferred house chef whenever you have one. Where guests request extra cover, we manage [in-villa private chef and wellness coordination](/guides/private-chef-in-villa-wellness-cape-town/), aligning kitchen windows, R638 food-safety checks, allergen confirmation and cold-chain handling while your guest keeps one reservation contact."
-          }
-        ]
-      },
-      {
-        "id": "management",
-        "label": "White label",
-        "title": "What white-label means in practice",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Your brand sits on the guest description and itinerary by written agreement. We decide upfront who answers guest questions, who issues the invoice and who holds guest funds. Mandatory supplier and safety notices stay visible so liability never gets blurred."
-          },
-          {
-            "type": "p",
-            "text": "We never market directly to your guests or hand out promotional cards inside managed properties. Under South Africa's POPIA framework, we request only the minimum delivery data needed for the session, keeping health or allergy details strictly inside private supplier channels. See [how our team works with house staff](/our-team/) during live turnovers."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**Commercial models.** Pick either a net wholesale rate (you set the guest margin) or an agreed referral share such as 15%. Confirm VAT treatment, invoicing, cancellation cut-offs and refunds before accepting payment.",
-              "**DMC & international operator support.** Inbound DMCs and remote-owner management teams can plug our delivery layer into [Constantia Valley estates](/locations/constantia/) or Atlantic Seaboard villas without hiring seasonal coordinators.",
-              "**When a request outgrows a villa.** If staying guests want to invite outside colleagues or turn a holiday into a 14-person strategy meeting, pause the residential booking and route them to [offsites at suitable business venues](/corporate-retreats/)."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pilot",
-        "label": "First bookings",
-        "title": "Reviewing the first three bookings",
-        "blocks": [
-          {
-            "type": "ol",
-            "items": [
-              "**Walk one property.** Bring your operations lead and choose a single approved room plus its fallback. Mark private doors, artwork and fragile finishes that remain off limits.",
-              "**Equip the desk.** We supply a one-page service card, net/commission sheet and clear rules for answering [programme options](/programmes/) enquiries without chasing suppliers on WhatsApp.",
-              "**Measure three clean runs.** Track enquiry count, bookings confirmed, partner contribution, minutes of desk admin and guest feedback. Decide whether to refine timing, add a chef module or approve a second home."
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "Handling last-minute guest changes"
-          },
-          {
-            "type": "p",
-            "text": "When a guest asks over breakfast to shift a 10:00 class to 16:00, we check room availability, teacher schedule, neighbour quiet periods and housekeeping shifts before quoting any change fee. One update goes simultaneously to guest, specialist, concierge and gate security."
-          }
-        ]
-      }
-    ],
-    "related": [
-      {
-        "label": "Compliance",
-        "title": "Cape Town villa retreat by-law checklist",
-        "href": "/guides/villa-retreat-compliance-checklist-cape-town/",
-        "description": "Municipal Planning, Events, Noise, HOA limits and R638 food safety."
-      },
-      {
-        "label": "Corridor",
-        "title": "Camps Bay & Atlantic Seaboard",
-        "href": "/locations/camps-bay-atlantic-seaboard/",
-        "description": "Cape Town's densest luxury villa-partner cluster and wind rules."
-      },
-      {
-        "label": "Add-on guide",
-        "title": "Private chef & in-villa wellness guide",
-        "href": "/guides/private-chef-in-villa-wellness-cape-town/",
-        "description": "Independent Cape Town chef, breathwork, sound bath and massage notes."
-      }
-    ],
-    "faq": [
-      {
-        "q": "What is a white-label villa concierge service?",
-        "a": "It means vetted external experiences such as private yoga, guided wellness mornings and chef coordination are offered under your villa management brand. Your desk keeps the guest relationship and pricing visibility while our coordinator manages supplier scheduling, gate checks and room handover."
-      },
-      {
-        "q": "What does a villa concierge service include and exclude?",
-        "a": "Our scope covers screening the approved room, matching vetted specialists, setting SAST timings, running weather-change communications and signing out the space. It excludes accommodation booking, direct marketing to your guests, alcohol supply without proper Western Cape Liquor Authority licensing and medical care."
-      },
-      {
-        "q": "How does pricing work with an Airbnb or villa management company?",
-        "a": "Partners choose between a net supplier rate (adding your own concierge margin) or a referral share (for example, an illustrative 15% on a R5,091 hosted morning). Confirm VAT, invoicing and refund ownership in writing before listing. We are not an Airbnb property management agency and do not take over short-stay hosting."
-      },
-      {
-        "q": "Do you work with international DMCs bringing groups to Cape Town?",
-        "a": "Yes. DMCs sourcing luxury stays across Camps Bay, Clifton, Constantia or the Winelands can use us for on-the-ground wellness sessions, approved meeting venues and private chef coordination under agreed white-label terms."
-      },
-      {
-        "q": "Will Retreat Partners ever contact our villa guests directly after the stay?",
-        "a": "No. Your client list stays yours. Where a specialist needs brief practical contact for safety or gate access on the day, we agree that route upfront and share no marketing follow-up."
-      }
-    ],
-    "closing": {
-      "title": "Start with one home.",
-      "text": "Send the suburb, property type and most common guest request to [Discuss a villa pilot](/contact/#villa-partners)."
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Whether you are planning your first retreat in Cape Town or looking for a reliable operational partner for future groups, we can help you build the right solution.",
+      "primaryLabel": "Discuss Your Retreat",
+      "secondaryLabel": "Contact Us"
     }
   },
   {
     "slug": "corporate-retreats",
     "navLabel": "Corporate retreats",
-    "eyebrow": "Team & executive offsites",
-    "title": "Corporate Retreats & Executive Offsites in Cape Town",
-    "description": "Plan a corporate retreat in Cape Town for 8–20+ staff. Executive offsites, 3-day agendas, hybrid AV and power checks, weather backups and rand quotes.",
-    "h1": "Corporate retreats in Cape Town.",
-    "headline": [
-      "Corporate retreats",
-      "in Cape Town."
-    ],
-    "cta": "Plan a team offsite",
-    "directAnswer": "We coordinate 1–3 day corporate retreats, executive offsites and leadership strategy sessions in Cape Town for South African and international remote teams. Every brief puts a lawful, weather-ready meeting room ahead of terrace views, verifies hybrid AV and backup power inside the room, and supplies itemised rand quotes with clear exclusions.",
-    "quickStats": [
-      {
-        "value": "1–3 days",
-        "label": "Away days to full offsites",
-        "note": "SAST timed decision agendas"
-      },
-      {
-        "value": "R42,858",
-        "label": "Illustrative 12-person day",
-        "note": "R3,572/pax · ~$2,415 / €2,262"
-      },
-      {
-        "value": "AV + UPS",
-        "label": "Room power & fibre checked",
-        "note": "Ready for local grid faults"
-      },
-      {
-        "value": "Indoor",
-        "label": "Backup locked before booking",
-        "note": "Wind & May–Aug rain ready"
-      }
-    ],
+    "title": "Corporate Retreat Planning Cape Town | Retreat Partners",
+    "description": "Customized corporate retreat operations in Cape Town for leadership offsites, strategy meetings and team gatherings. One local partner for venues, catering and logistics.",
+    "h1": "Corporate Retreat Operations in Cape Town",
+    "cta": "Discuss Your Retreat",
     "intro": [
-      "Turnkey corporate retreats, executive offsites and leadership days in Cape Town, built so your team leaves with clear decisions.",
-      "Start with one question: what needs to change on Monday morning? A leadership team flying in from Johannesburg, London or Berlin needs quiet acoustics, a working table and uninterrupted time to settle three hard trade-offs. A newly remote team meeting for the first time needs structured pairs, shared meals and fewer slide decks.",
-      "We coordinate the lawful meeting venue, facilitator brief, optional movement, catering schedule and weather backup under one project manager. For shorter single-day resets, see our [single-day team building programmes](/programmes/)."
+      "We plan, coordinate and operate customized corporate retreats, leadership offsites and strategy gatherings in Cape Town so your team can focus on business objectives rather than managing local suppliers.",
+      "Corporate organizers prioritize accountability, clear responsibilities, appropriate facilities and operational continuity. We provide a single point of local coordination across venue sourcing, meeting room preparation, private catering, coffee service, transportation and on-site support."
     ],
     "sections": [
       {
-        "id": "venue",
-        "label": "The venue",
-        "title": "The room comes before the view",
+        "id": "corporate-scope",
+        "label": "Capabilities",
+        "title": "Operational infrastructure built for leadership and team offsites",
         "blocks": [
           {
             "type": "p",
-            "text": "Before approving a venue for twelve people, ask for a photo of the table set for twelve laptops with room to walk behind every chair. Theatre-row photography tells you nothing about a working strategy session."
+            "text": "Every corporate gathering has different requirements. Whether you are hosting an executive board meeting, a cross-functional planning week or a company incentive trip, we build the ground operation around your agenda."
           },
           {
             "type": "ul",
             "items": [
-              "**Confidential strategy work.** Verify solid doors, acoustic separation and whether hotel guests pass through the room. Confirm rules on whiteboards, printed notes and photography.",
-              "**Hybrid calls & power backup.** Although South Africa's national load shedding has been suspended since May 2025, municipal faults and winter storms still happen. We test inverter or battery backup, fibre speed, camera framing, microphones and mobile hotspot signal inside the exact room, scheduling remote dial-ins strictly in SAST (UTC+2).",
-              "**Breakout capacity.** Confirm a second quiet room within a short step-free walk so pair conversations never compete with lobby coffee machines."
-            ]
-          },
-          {
-            "type": "p",
-            "text": "Compare our full breakdown of [conference venues versus private villas](/guides/cape-town-retreat-venues-vs-villas/). Most working offsites run best in [City Bowl and Waterfront meeting venues](/locations/city-bowl-waterfront/) or dedicated [Stellenbosch and Franschhoek estate offsites](/locations/cape-winelands/), keeping private villas purely for overnight stays unless commercial meeting approval exists in writing. If you already booked a villa for sleeping, ask its [property manager about guest services](/villa-partners/) separately."
-          }
-        ]
-      },
-      {
-        "id": "agenda",
-        "label": "Three-day agenda",
-        "title": "Three days with a team of twelve",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "This sample assumes a meeting room within walking distance of the team's accommodation. All times are South African Standard Time (UTC+2). For airport drive-time buffers, Chapman's Peak reroutes and southeaster cut-offs, open the full [3-day Cape Town offsite itinerary](/guides/cape-town-offsite-itinerary/)."
-          },
-          {
-            "type": "h3",
-            "text": "Day one · Find the question"
-          },
-          {
-            "type": "timeline",
-            "items": [
-              "**14:00 · Settle in.** Build slack for delayed flights from OR Tambo or international arrivals. Share one meeting point and keep the opening hour free of votes.",
-              "**15:30 · Surface the friction.** In pairs, name the decision each person wants resolved before flying home. Group overlapping points and let the sponsor pick Day Two's priority.",
-              "**17:00 · Close early.** Optional guided stretch or quiet coffee outside usual reporting lines. Keep dinner a short walk or single shuttle away."
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "Day two · Do the work"
-          },
-          {
-            "type": "timeline",
-            "items": [
-              "**08:00 · Choice of starts.** Sheltered movement session or relaxed breakfast. Everyone rejoins the working table at the same minute.",
-              "**09:30 · Test two options.** Split into small groups with the same problem and different constraints. Separate verified facts from guesses and log open risks.",
-              "**12:15 · Protect lunch.** Keep the workshop room locked so confidential sheets stay put during the meal break.",
-              "**14:00 · Cross-team handover.** Run a practical [facilitated team challenge](/programmes/) built around a real workflow bottleneck.",
-              "**16:30 · Record decisions.** Read back agreed actions, assign one owner per item and finish with the evening free."
-            ]
-          },
-          {
-            "type": "h3",
-            "text": "Day three · Make it stick"
-          },
-          {
-            "type": "timeline",
-            "items": [
-              "**09:00 · Stress-test the call.** Ask what looks different after sleeping on it. Collect written notes from quieter voices before locking the final direction.",
-              "**10:15 · Book follow-up dates.** Attach a calendar date, owner and metric to each action and confirm remote colleagues hold the same document.",
-              "**11:15 · Clean handover.** Clear whiteboards, return the room, confirm airport transfers with your operator and allow time for checkout."
+              "**Venues and working environments.** Sourcing private estates, boutique hotels or corporate meeting spaces with reliable connectivity, appropriate seating and quiet breakout areas.",
+              "**Food, coffee and hospitality.** Barista coffee bars, working breakfasts, chef-prepared lunches, afternoon refreshments and private group dinners timed to your session breaks.",
+              "**Transportation and transfers.** Coordinated airport pickups, daily group transport and evening dinner transfers without fragmented bookings.",
+              "**Movement and team sessions.** Optional morning training, guided hikes, workshops or facilitated team activities integrated naturally around your working hours.",
+              "**On-site coordination.** Setup, supplier communication, schedule adjustments and contingency handling managed quietly in the background."
             ]
           }
         ]
       },
       {
-        "id": "formats",
-        "label": "Formats",
-        "title": "Shortening the plan for executive or local teams",
-        "blocks": [
-          {
-            "type": "h3",
-            "text": "Executive & leadership retreat"
-          },
-          {
-            "type": "p",
-            "text": "For six to twelve senior leaders, remove external keynote speakers and circulate pre-read memos 72 hours ahead. Spend the first hour mapping real disagreements, then dedicate the rest of the morning to trade-offs, risk owners and a single-page decision record. Add a quiet Winelands afternoon only on its own dedicated day."
-          },
-          {
-            "type": "h3",
-            "text": "International remote team offsite"
-          },
-          {
-            "type": "p",
-            "text": "Cape Town suits UK, European and US East Coast distributed teams because UTC+2 keeps morning calls with Europe simultaneous and US East Coast check-ins viable from 15:00 SAST. Shoulder months (April, September and October) balance calmer winds with lower hotel rates than December–January peak."
-          },
-          {
-            "type": "h3",
-            "text": "Single-day company away day"
-          },
-          {
-            "type": "p",
-            "text": "For Cape Town-based employers, start after the morning commute (08:30–09:00) and wrap before 16:00 traffic. One versatile room with separate catering space avoids double hire fees and keeps momentum steady. See our [single-day team building programmes](/programmes/) for timed schedules."
-          }
-        ]
-      },
-      {
-        "id": "planning",
-        "label": "Costs",
-        "title": "What finance and procurement need to compare",
+        "id": "sample-rhythm",
+        "label": "Example rhythm",
+        "title": "How a multi-day offsite operation comes together",
         "blocks": [
           {
             "type": "p",
-            "text": "Before comparing quotes, separate fixed items (facilitator fees, room hire, AV, project lead time) from per-head items (catering, stationery, transfers) and items booked directly by your company (flights, hotels, alcohol, insurance). Review illustrative [corporate retreat costs in ZAR, USD and EUR](/guides/corporate-retreat-cost-cape-town/) for our planning benchmark."
-          },
-          {
-            "type": "table",
-            "caption": "CFO checklist: lines every Cape Town corporate offsite quote should separate",
-            "headers": [
-              "Quote section",
-              "What to verify before signing"
-            ],
-            "rows": [
-              [
-                "Principal vs agent status",
-                "Who contracts each supplier, collects funds and carries cancellation liability"
-              ],
-              [
-                "Min / max headcount",
-                "Total price impact if two colleagues drop out seven days before start"
-              ],
-              [
-                "Tax & currency",
-                "ZAR invoice basis, VAT status confirmed in writing, FX conversion date if overseas"
-              ],
-              [
-                "Weather fallback release",
-                "Cost and exact SAST release deadline for any held indoor backup room"
-              ],
-              [
-                "Approval ceiling",
-                "Pre-agreed small-change limit so nobody interrupts a strategy meeting for extra chairs"
-              ]
-            ]
-          },
-          {
-            "type": "p",
-            "text": "Every proposal links back to [our venue screening and accountability process](/our-team/), listing open checks explicitly so a provisional room never reads like a confirmed booking."
-          }
-        ]
-      }
-    ],
-    "related": [
-      {
-        "label": "Budget guide",
-        "title": "Corporate retreat costs in South Africa",
-        "href": "/guides/corporate-retreat-cost-cape-town/",
-        "description": "Illustrative 12-person company day unit model in ZAR, USD and EUR."
-      },
-      {
-        "label": "Itinerary",
-        "title": "3-day Cape Town offsite itinerary",
-        "href": "/guides/cape-town-offsite-itinerary/",
-        "description": "SAST running order, weather decision gates and travel buffers."
-      },
-      {
-        "label": "Comparison",
-        "title": "Conference venues vs private villas",
-        "href": "/guides/cape-town-retreat-venues-vs-villas/",
-        "description": "Pick between City Bowl rooms, coastal homes, Constantia and Winelands."
-      }
-    ],
-    "faq": [
-      {
-        "q": "What is the purpose of a corporate retreat?",
-        "a": "A well-scoped corporate retreat creates uninterrupted time to settle priorities, align leadership teams, repair cross-department handovers and build trust across people who normally collaborate through screens. Measuring outcomes starts by naming one or two concrete decisions before booking flights or venues."
-      },
-      {
-        "q": "How do you plan a corporate retreat in Cape Town without wasting time on six vendors?",
-        "a": "Start with headcount range, target month, core decision and whether overnight rooms are separate. From there we write one venue brief, screen lawful rooms for AV, power backup and wet-weather space, coordinate facilitators and catering, and hand your team a single SAST running order."
-      },
-      {
-        "q": "How much does a corporate retreat in Cape Town cost per person?",
-        "a": "Our illustrative weekday company day for 12 guests models at R42,858 total (R3,572 per guest, ~$2,415 / €2,262), covering facilitation, room allowance, coordination, meals, AV/contingency and travel before VAT, flights, accommodation and alcohol. Multi-day offsites quote from real supplier rates. See [corporate retreat costs in ZAR, USD and EUR](/guides/corporate-retreat-cost-cape-town/)."
-      },
-      {
-        "q": "Where are the best corporate event areas around Cape Town?",
-        "a": "City Bowl and the V&A Waterfront suit hotel-based groups and winter indoor days. Constantia fits smaller sheltered leadership days close to the airport. Stellenbosch and Franschhoek in the Cape Winelands offer spacious estate venues outside City of Cape Town municipal boundaries and should be quoted on a dedicated day."
-      },
-      {
-        "q": "Can our own executive team facilitate the workshops?",
-        "a": "Yes. Share the layout, whiteboard count, hybrid call requirements and break times your internal leader needs. We handle room checks, transitions, catering and weather contingencies while your team leads the substance."
-      },
-      {
-        "q": "Do all colleagues have to join physical or wellness sessions?",
-        "a": "No. Optional movement runs beside relaxed alternatives such as seated stretches, coffee or quiet breaks. Everyone reconnects for the shared working session with participation choices kept private."
-      }
-    ],
-    "closing": {
-      "title": "What needs a room full of people?",
-      "text": "Send your dates, expected headcount and core decision to [Plan a team offsite](/contact/#corporate-retreats)."
-    }
-  },
-  {
-    "slug": "private-wellness-retreats",
-    "navLabel": "Private retreats",
-    "eyebrow": "Private wellness retreats",
-    "title": "Private Wellness Retreats in Cape Town & Western Cape",
-    "description": "Plan a private wellness retreat in Cape Town or the Western Cape. Private villa yoga, breathwork, sound baths and shared lunches for small groups.",
-    "h1": "A little time for yourselves.",
-    "headline": [
-      "A little time",
-      "for yourselves."
-    ],
-    "cta": "Plan a private retreat",
-    "directAnswer": "Retreat Partners organises private wellness retreats across Cape Town and the Western Cape for couples, families and friend groups who want private yoga, movement, breathwork or shared dining without joining strangers on a public schedule. We confirm host permission, indoor weather space and clear whole-booking rand pricing before any session is booked.",
-    "quickStats": [
-      {
-        "value": "2–12+",
-        "label": "Private groups only",
-        "note": "No stranger seat-mixing"
-      },
-      {
-        "value": "R2,500",
-        "label": "Illustrative 2-guest session",
-        "note": "~$141 / €132 (Dec 2026 model)"
-      },
-      {
-        "value": "R5,091",
-        "label": "Illustrative 4-guest morning",
-        "note": "~$287 / €269 hosted format"
-      },
-      {
-        "value": "Jan–Mar",
-        "label": "Peak Cape Town demand window",
-        "note": "Book early for summer stays"
-      }
-    ],
-    "intro": [
-      "Private yoga, guided movement, breathwork, sound baths and unhurried lunches planned around your Cape Town or Western Cape stay.",
-      "Every group holiday hits the moment where everyone wants a different pace. One person wants to train early. Another wants to read in the sun. A third is still recovering from a long-haul flight. A private wellness retreat brings everyone together for one calm morning and leaves the rest of the day open.",
-      "Choose a single 75-minute session, a hosted morning or several spaced sessions across a week. Accommodation stays directly on your own booking while we coordinate approved instructors, equipment, timing and indoor alternatives."
-    ],
-    "sections": [
-      {
-        "id": "setting",
-        "label": "A private morning",
-        "title": "A morning for four in Constantia",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Imagine two couples staying at a guest house in [sheltered Constantia garden sessions](/locations/constantia/). The host approves a visiting teacher in writing and reserves a quiet garden room until 11:00. Breakfast finishes at 09:00, leaving an unhurried private window."
-          },
-          {
-            "type": "timeline",
-            "items": [
-              "**09:15 · Meet the teacher.** Agree the pace quietly. A chair sits ready for anyone wanting supported seated options without explaining an injury to the table.",
-              "**09:30 · Gentle opening.** Guided mobility and breath-led movement adapted so regular practitioners and beginners stay together comfortably.",
-              "**10:15 · Pause & reset.** Step into the garden or rest indoors with water and herbal tea, phones away while logistics stay handled.",
-              "**10:45 · Quiet pack-down.** Equipment leaves promptly and the coordinator checks the room with the host so lunch or afternoon plans begin undisturbed."
-            ]
-          },
-          {
-            "type": "p",
-            "text": "This morning is an example only. We confirm residential settings strictly after host approval. If a lounge lacks floor space or privacy, we source a nearby private studio instead."
-          }
-        ]
-      },
-      {
-        "id": "groups",
-        "label": "Activities",
-        "title": "Choose the sessions that suit your group",
-        "blocks": [
-          {
-            "type": "h3",
-            "text": "Private villa yoga, breathwork & sound baths"
-          },
-          {
-            "type": "p",
-            "text": "Book gentle recovery flows after travel, active vinyasa for experienced groups, guided breathwork or a quiet sound bath indoors. Across Cape Town we favour protected floors away from pool edges and southeaster gusts. Compare [private chef, breathwork and sound bath pricing](/guides/private-chef-in-villa-wellness-cape-town/) for common add-on structures."
+            "text": "Every schedule is customized to your team. The outline below illustrates how hospitality, logistics and working sessions connect across a three-day Cape Town offsite."
           },
           {
             "type": "h3",
-            "text": "Personal training & couples resets"
-          },
-          {
-            "type": "p",
-            "text": "A visiting coach brings resistance bands and mat gear for strength or low-impact conditioning inside an approved space. Couples travelling for a milestone or burnout recovery reset can pair separate morning intensity (one training session, one gentle yoga class) with a shared lunch."
-          },
-          {
-            "type": "h3",
-            "text": "A shared table at home"
-          },
-          {
-            "type": "p",
-            "text": "Leave 30 to 45 minutes between movement and dining so nobody rushes. Keep your host's preferred kitchen staff or ask us to coordinate an independent Cape Town private chef with R638 hygiene checks and clear allergy protocols."
-          }
-        ]
-      },
-      {
-        "id": "privacy",
-        "label": "Privacy",
-        "title": "South Africa & Western Cape options beyond the city",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Travellers searching for wellness retreats across South Africa or the Western Cape often compare city villa mornings against multi-day vineyard or coastal stays. Keep each setting grounded in real drive times and permissions:"
+            "text": "Day 1 · Arrival & alignment"
           },
           {
             "type": "ul",
             "items": [
-              "**[Camps Bay villa mornings](/locations/camps-bay-atlantic-seaboard/).** Ocean-view residences suited to milestone groups and smaller 2–4 guest stays, always paired with a sheltered indoor room before afternoon winds rise.",
-              "**[Sheltered Constantia garden sessions](/locations/constantia/).** Leafy valley homes 20–25 minutes from CPT airport with calmer micro-climate protection from summer gusts.",
-              "**[Cape Winelands estate retreats](/locations/cape-winelands/).** Stellenbosch and Franschhoek stays sit outside City of Cape Town municipal boundaries, offering spacious vineyard rooms and slower multi-day resets quoted separately."
+              "**Morning · Coordinated arrivals.** Airport transfers, luggage handling and venue readiness completed before your team steps inside.",
+              "**Midday · Welcome lunch & coffee service.** Seasonal chef-prepared lunch and barista service followed by your opening strategy session.",
+              "**Evening · Private group dinner.** Hosted dining at the residence or a reserved local venue with return transport arranged."
             ]
           },
           {
             "type": "h3",
-            "text": "Host permission, access and health privacy"
+            "text": "Day 2 · Deep work & local experience"
           },
           {
-            "type": "p",
-            "text": "An overnight booking never guarantees permission for outside instructors or visiting chefs. Review our guide to [checking host permission before confirming](/guides/villa-retreat-compliance-checklist-cape-town/). If you are staying inside a managed portfolio, ask us to liaise through existing [villa management partnerships](/villa-partners/) so gate access, bedrooms and quiet hours stay respected."
-          },
-          {
-            "type": "p",
-            "text": "Keep medical diagnoses out of your first enquiry. Mention only practical setup requests (a chair nearby, step-free access or a quieter room). Sessions support leisure, rest and movement rather than medical treatment."
-          }
-        ]
-      },
-      {
-        "id": "options",
-        "label": "Day or stay",
-        "title": "One morning or a multi-day private retreat",
-        "blocks": [
-          {
-            "type": "ol",
+            "type": "ul",
             "items": [
-              "**Day one · Arrive & decompress.** A gentle 60–75 minute reset after long flights, leaving the afternoon entirely unscheduled.",
-              "**Middle of stay · Rest or add a chef.** Keep space open between booked mornings so the group can change pace after seeing Cape Town's weather.",
-              "**Final morning · Shared finish.** A calm closing stretch and coffee before packing, ending cleanly ahead of checkout."
+              "**Morning · Optional movement & breakfast.** Early mobility or coastal walk for those who choose to join, followed by a full working breakfast.",
+              "**Daytime · Working sessions.** Meeting room reset, refreshment breaks and lunch delivered cleanly around your agenda.",
+              "**Late afternoon · Team excursion.** Curated outdoor activity, coastal transfer or culinary experience managed end to end."
             ]
           },
           {
-            "type": "p",
-            "text": "For larger milestone groups (10–16 guests) who want more structured facilitation alongside rest, we can adapt elements from our [Cape Town group programmes](/programmes/) once a lawful venue or approved estate space is locked."
+            "type": "h3",
+            "text": "Day 3 · Synthesis & departure"
           },
           {
-            "type": "table",
-            "caption": "Illustrative private booking anchors (excl. VAT, accommodation, chef ingredients & alcohol; Dec 2026 FX)",
-            "headers": [
-              "Private format",
-              "Illustrative ZAR total",
-              "Per guest",
-              "Approx. USD / EUR"
-            ],
-            "rows": [
-              [
-                "Private session (2 guests)",
-                "R2,500",
-                "R1,250",
-                "~$141 / €132"
-              ],
-              [
-                "Hosted villa morning (4 guests)",
-                "R5,091",
-                "R1,273",
-                "~$287 / €269"
-              ],
-              [
-                "Additional add-ons (chef, sound bath, massage)",
-                "Quoted separately",
-                "Depends on headcount & suburb",
-                "Confirmed before booking"
-              ]
+            "type": "ul",
+            "items": [
+              "**Morning · Closing session.** Final working block with coffee bar service and light refreshments.",
+              "**Afternoon · Departures.** Staggered airport transfers and venue close-out handled by our ground team."
             ]
           }
         ]
@@ -897,409 +219,314 @@
     ],
     "related": [
       {
-        "label": "Add-on pricing",
-        "title": "Private chef & in-villa wellness guide",
-        "href": "/guides/private-chef-in-villa-wellness-cape-town/",
-        "description": "What to verify for Cape Town private chefs, sound baths and mobile massage."
+        "label": "Capabilities",
+        "title": "Explore our operational capabilities",
+        "href": "/programmes/",
+        "description": "See how food, hospitality, staffing, venues, transport and wellness fit together."
       },
       {
-        "label": "Compliance",
-        "title": "Villa retreat compliance checklist",
-        "href": "/guides/villa-retreat-compliance-checklist-cape-town/",
-        "description": "Host permission, beach/park permit limits and quiet hours."
-      },
-      {
-        "label": "Location",
-        "title": "Constantia Valley",
-        "href": "/locations/constantia/",
-        "description": "Sheltered estates 20–25 minutes from Cape Town International Airport."
+        "label": "Locations",
+        "title": "Cape Town operating areas",
+        "href": "/locations/",
+        "description": "Compare Camps Bay, Constantia, City Bowl and the Cape Winelands."
       }
     ],
     "faq": [
       {
-        "q": "What does a private wellness retreat in Cape Town cost?",
-        "a": "Fixed instructor, travel and equipment costs are quoted for the whole group. Our illustrative planning models start at R2,500 (~$141 / €132) for a 2-guest private session and R5,091 (~$287 / €269) for a 4-guest hosted morning, excluding VAT, villa accommodation, chef catering and alcohol. Multi-day retreats and add-ons such as sound baths or mobile massage are quoted individually."
+        "q": "Do we need a venue booked before reaching out?",
+        "a": "No. You can bring a property or hotel you have already selected, or ask us to help source and assess suitable venues for your group size and meeting requirements."
       },
       {
-        "q": "Can two people or a solo traveller book a private wellness experience?",
-        "a": "Yes. Because sessions are private rather than ticketed per seat, two guests or an individual traveller can book directly. Tell us the approved space you have and whether you want separate sessions (for example, training for one partner and gentle yoga for the other) or a shared practice."
+        "q": "How do you handle proposals and pricing?",
+        "a": "Every corporate retreat is scoped individually. Tell us what you are planning—dates, estimated group size, venue status and priorities—and we will develop an operational proposal around your requirements."
       },
       {
-        "q": "Are there luxury yoga retreats in Cape Town without joining a public group?",
-        "a": "Yes. Rather than fixed public dates with strangers, we coordinate private yoga, breathwork, mobility and chef-supported mornings inside your approved villa, boutique guest house or a hired private studio across Cape Town and the Winelands."
-      },
-      {
-        "q": "What happens in a private yoga session for mixed fitness levels?",
-        "a": "The instructor agrees pacing quietly at the start, offers seated or supported variations alongside active options, brings agreed equipment and adapts sequences around space limits, travel fatigue or room temperature."
-      },
-      {
-        "q": "Can we book yoga on Camps Bay or Clifton beach?",
-        "a": "Only after checking City of Cape Town Public Parks, Nature Reserve or SANParks permit rules, wind forecasts and provider approvals. We recommend starting with a sheltered indoor room and never guarantee public beach permits."
-      },
-      {
-        "q": "What signs suggest a short burnout reset is worth booking?",
-        "a": "Persistent sleep disruption, constant screen fatigue, irritability and trouble unplugging even on holiday are common cues that an unscheduled trip alone is not giving enough recovery. Even a single quiet morning without cooking, driving or coordinating vendors can set a calmer tone for the rest of the stay."
+        "q": "Can we select only specific operational services?",
+        "a": "Yes. Some companies ask us to manage only catering, coffee service and airport transfers, while others hand over the entire ground operation."
       }
     ],
     "closing": {
-      "title": "Make a little space in your stay.",
-      "text": "Share where you are staying, your group size and free mornings to [Plan a private retreat](/contact/#private-wellness-retreats)."
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Share your dates, group size and goals, and we will build an operational plan tailored to your team."
     }
   },
   {
     "slug": "programmes",
-    "navLabel": "Team days",
-    "eyebrow": "Team building & wellness days",
-    "title": "Team Building Activities & Away Days in Cape Town",
-    "description": "Facilitated team building activities in Cape Town for small groups and wellness days. Practical workshops, winter indoor rooms and clear rand quotes.",
-    "h1": "A team day with purpose.",
-    "headline": [
-      "A team day",
-      "with purpose."
-    ],
-    "cta": "Design a team day",
-    "directAnswer": "Our Cape Town team building activities and corporate wellness days turn a real workplace handover, delay or communication snag into a practical 90-minute to full-day exercise. Designed for small groups of 6–20+ staff, every day runs comfortably indoors during Cape Town's wet winter (May–August), offers optional movement with seated alternatives and finishes before peak traffic.",
-    "quickStats": [
-      {
-        "value": "6–20+",
-        "label": "Small-group sweet spot",
-        "note": "No awkward stage games"
-      },
-      {
-        "value": "R42,858",
-        "label": "Illustrative 12-person day",
-        "note": "R3,572/pax · excl. VAT & stays"
-      },
-      {
-        "value": "May–Aug",
-        "label": "Winter-proof indoor design",
-        "note": "Dedicated heated rooms"
-      },
-      {
-        "value": "09:00–15:30",
-        "label": "Weekday SAST pacing",
-        "note": "Home ahead of traffic"
-      }
-    ],
+    "navLabel": "What We Do",
+    "title": "Retreat Capabilities & Operations | Retreat Partners",
+    "description": "Food and hospitality, wellness and fitness, venue sourcing, transportation, staffing and on-site retreat coordination in Cape Town.",
+    "h1": "One partner. Everything connected.",
+    "cta": "Tell Us About Your Retreat",
     "intro": [
-      "Facilitated team building activities, small-group away days and weekday corporate wellness days in Cape Town built for sceptical teams.",
-      "Skip trust falls and forced icebreakers. Ask what would run more smoothly on Monday if two parts of your business understood each other better: a recurring sales-to-delivery handover, slow approvals or hybrid communication gaps across offices.",
-      "We turn that friction into a calm, structured exercise with optional movement and proper breaks. For multi-day leadership stays or international teams flying in, upgrade to our [multi-day corporate offsites](/corporate-retreats/)."
+      "Healthy food, yoga, personal trainers, coffee bars, transportation and accommodation sourcing are capabilities we bring together—not separate products in an online shop.",
+      "Whether you need support across every part of your retreat or only specific operational functions, we assemble the right local team and suppliers around your concept."
     ],
     "sections": [
       {
-        "id": "schedule",
-        "label": "Team day",
-        "title": "From morning coffee to a clear Monday action",
+        "id": "hospitality-food",
+        "label": "Food & Hospitality",
+        "title": "Private chefs, coffee bars and daily dining operations",
         "blocks": [
           {
             "type": "p",
-            "text": "This sample schedule fits a Cape Town team of 12 to 16 inside a private meeting room with four small tables, step-free access and a separate lounge for breaks. Check our [team day budget breakdown in rand](/guides/corporate-retreat-cost-cape-town/) for illustrative line items."
-          },
-          {
-            "type": "timeline",
-            "items": [
-              "**08:30 · Arrive without rushing.** Give one entrance, parking pin and contact name after morning traffic clears.",
-              "**09:00 · Name the snag.** Each person writes down one thing another team needs from them to finish work cleanly. Compare pairs before opening the room.",
-              "**09:45 · Role-swap challenge.** Tables receive a fictional client brief with incomplete specs and a deadline. One pair writes the handover; another tries to execute it.",
-              "**10:45 · Optional movement break.** Guided mobility stretch, chair-based reset or quiet coffee outside. Notes stay put.",
-              "**11:15 · Second round.** Tighten one handover rule and repeat the simulation to test what stopped getting missed.",
-              "**12:30 · Unhurried lunch.** Step away from workshop tables with zero slides playing during the meal.",
-              "**13:45 · Real workflow commit.** Pick one real handover (excluding confidential client records), name one owner and set a two-week check-in.",
-              "**15:15 · Close on time.** Read commitments back, clear sensitive notes and wrap ahead of 16:00 Cape Town traffic."
-            ]
-          }
-        ]
-      },
-      {
-        "id": "activities",
-        "label": "Activities",
-        "title": "Small-group formats & corporate wellness days",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Every activity scales down cleanly for small groups of 6–12 without relying on outdoor weather or athletic stamina. Browse more formats inside our [indoor and small-group team building ideas](/guides/small-group-indoor-team-building-cape-town/) guide."
-          },
-          {
-            "type": "h3",
-            "id": "wellness",
-            "text": "Corporate wellness day (seated or gentle)"
-          },
-          {
-            "type": "p",
-            "text": "After an intense quarter, replace the second workshop round with guided breathwork, a gentle seated stretch and structured decompression. Everyone chooses their level of participation privately without explaining why they opted out."
-          },
-          {
-            "type": "h3",
-            "id": "fitness",
-            "text": "Low-impact studio movement"
-          },
-          {
-            "type": "p",
-            "text": "An optional coach-led session in an approved studio using bodyweight and resistance bands, scaled across fitness levels with mat and floor-protection checks completed beforehand. Smaller stays can pair this with a [private wellness morning](/private-wellness-retreats/)."
-          },
-          {
-            "type": "h3",
-            "id": "team-building",
-            "text": "Problem-solving & new-team labs"
-          },
-          {
-            "type": "p",
-            "text": "Pair cross-department staff on a timed brief using simple materials where one directs and the other builds, then swap roles. Differences in assumptions surface quickly without awkward performance pressure."
-          },
-          {
-            "type": "h3",
-            "id": "dining",
-            "text": "Culinary & Stellenbosch team building days"
-          },
-          {
-            "type": "p",
-            "text": "Add a shared lunch or small-group chef demonstration inside a permitted kitchen with allergen controls and separate dining seating. For full-day escapes beyond the city, we quote [Stellenbosch team building days](/locations/cape-winelands/) separately from metro Cape Town to account for transfers and estate minimums."
-          }
-        ]
-      },
-      {
-        "id": "weather",
-        "label": "Weather plan",
-        "title": "Built for Cape Town wind & wet winter (May–August)",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "June brings Cape Town's heaviest frontal rain, while November to March delivers sharp southeaster gusts. We design weekday team days around [winter-proof City Bowl and Waterfront rooms](/locations/city-bowl-waterfront/) so your agenda keeps its purpose regardless of the forecast."
+            "text": "Food shapes the rhythm of a retreat. We coordinate private chefs, kitchen operations, serving staff and table setups around your daily schedule and nutritional approach."
           },
           {
             "type": "ul",
             "items": [
-              "**Indoor room reserved upfront.** Lock the dry room for full hours and headcount before paying deposits, noting any release cut-off for optional terrace use.",
-              "**Day-before briefing.** Our [programme lead](/our-team/) checks wind warnings, heating, lighting, step-free access and route closures (including Chapman's Peak Drive reroutes via Ou Kaapse Weg).",
-              "**One live timetable.** If a location shifts, guests, caterers and equipment vans receive the updated map pin and entry door in one message."
+              "**Customized daily menus.** Healthy breakfast, lunch and dinner menus adapted for vegetarian, vegan, high-protein or specific dietary requirements.",
+              "**Coffee bars and refreshments.** Professional baristas, smoothie stations, fresh juices, snacks and afternoon refreshments.",
+              "**Full kitchen and table service.** Food procurement, kitchen management, table styling, service and post-meal clean-up."
             ]
+          }
+        ]
+      },
+      {
+        "id": "venues-logistics",
+        "label": "Venues, Transport & Staffing",
+        "title": "Accommodation sourcing, transport and on-site execution",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Great retreats depend on quiet behind-the-scenes coordination. Our team handles venue preparation, movement between locations and day-to-day supplier management."
           },
           {
-            "type": "callout",
-            "label": "Upgrading to overnight?",
-            "title": "Turn a strong team day into a 3-day offsite",
-            "text": "If colleagues are flying in from Johannesburg or overseas, fold this facilitated day into one of our [multi-day corporate offsites](/corporate-retreats/) with strategy sessions, hybrid checks and separate hotel or estate logistics.",
-            "cta": {
-              "label": "Explore corporate offsites",
-              "href": "/corporate-retreats/"
-            },
-            "secondaryCta": {
-              "label": "See team day budget",
-              "href": "/guides/corporate-retreat-cost-cape-town/"
-            }
+            "type": "ul",
+            "items": [
+              "**Accommodation and venue sourcing.** Assisting with villas, private estates, boutique accommodation and corporate meeting spaces, or assessing a venue you already hold.",
+              "**Transportation and logistics.** Airport transfers, private drivers, group shuttles, activity transport and equipment or supplier deliveries.",
+              "**Staffing and on-site operations.** Retreat coordinators, hospitality staff, setup and breakdown, schedule management and contingency planning."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wellness-excursions",
+        "label": "Supporting Capabilities",
+        "title": "Wellness professionals and customized local experiences",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When your retreat concept includes movement, recovery or local excursions, we coordinate vetted professionals and equipment so everything runs to one schedule."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Wellness and fitness.** Personal trainers, yoga and Pilates instructors, breathwork, meditation, strength and mobility coaches, massage therapists and equipment setup.",
+              "**Experiences and extras.** Outdoor excursions, workshops, photography, videography, meeting equipment and special celebration dinners."
+            ]
           }
         ]
       }
     ],
     "related": [
       {
-        "label": "Ideas list",
-        "title": "Small-group & indoor team building ideas",
-        "href": "/guides/small-group-indoor-team-building-cape-town/",
-        "description": "Anti-cringe workshop formats built for Cape Town's rainy winter months."
+        "label": "Corporate",
+        "title": "Corporate retreat operations",
+        "href": "/corporate-retreats/",
+        "description": "Operational infrastructure for leadership offsites and company gatherings."
       },
       {
-        "label": "Budget",
-        "title": "Corporate retreat & team day costs",
-        "href": "/guides/corporate-retreat-cost-cape-town/",
-        "description": "Illustrative R42,858 12-person company day unit model and CFO checklist."
-      },
-      {
-        "label": "Location",
-        "title": "City Bowl & V&A Waterfront",
-        "href": "/locations/city-bowl-waterfront/",
-        "description": "Lawful indoor meeting rooms and step-free access near corporate hotels."
+        "label": "Partners",
+        "title": "Agencies, coaches & villa partners",
+        "href": "/villa-partners/",
+        "description": "Local Cape Town execution behind your brand and your guests."
       }
     ],
     "faq": [
       {
-        "q": "How much does a team building activity cost in Cape Town?",
-        "a": "Costs depend on group size, room hire, facilitation length and catering. As an illustrative planning benchmark, our 12-person full company day models at R42,858 total (R3,572 per guest, ~$2,415 / €2,262), excluding VAT, overnight accommodation and alcohol. Teams using their own boardroom pay less because venue hire drops out."
+        "q": "Do you sell fixed retreat packages?",
+        "a": "No. We do not sell predefined packages or individual activities. Every operation is customized around the organizer's concept, group size and schedule."
       },
       {
-        "q": "What are the best team building activities for a small group in Cape Town?",
-        "a": "Small groups of 6–12 get the most value from role-swap handover labs, constraint-based design briefs, moderated strategy sessions, chef-led cooking workshops with allergen checks and optional mobility or breathwork breaks. All work inside one heated room with zero crowd noise."
-      },
-      {
-        "q": "What happens on a corporate wellness day?",
-        "a": "A balanced corporate wellness day mixes calm morning framing, one optional movement or seated stretch session, a relaxed dietary-safe lunch, a practical workload or communication workshop and clear breaks. Staff never have to perform physically or disclose personal health conditions."
-      },
-      {
-        "q": "Do these activities work in winter rain (May–August)?",
-        "a": "Yes. Every standard schedule runs completely indoors with lighting, heating, dry bag storage and accessible entrances checked beforehand. Outdoor coastal walks remain optional add-ons subject to land permits and forecasts."
-      },
-      {
-        "q": "How long does a team building session take?",
-        "a": "A focused handover exercise takes 90 minutes plus debrief. A half-day leaves space for a second iteration, while a full weekday away day (08:30–15:30 SAST) adds lunch, optional movement and concrete Monday follow-through owners."
+        "q": "Do you own the villas or venues?",
+        "a": "No. We do not claim ownership of villas or venues. You can bring your own booked accommodation, or we can help source and assess a suitable property for your retreat."
       }
     ],
     "closing": {
-      "title": "Give us one challenge to work on.",
-      "text": "Share your group size, month and the friction you want to fix to [Design a team day](/contact/#programmes)."
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Share the capabilities you need and we will build an operational solution around your retreat."
+    }
+  },
+  {
+    "slug": "villa-partners",
+    "navLabel": "Villa & agency partners",
+    "title": "Agency & Hospitality Operations Partner | Retreat Partners",
+    "description": "Local Cape Town operational infrastructure for travel agencies, retreat organizers, coaches and villa owners. Deliver your own retreat concepts without building a local company.",
+    "h1": "Your Vision. Your Guests. Our Operation.",
+    "cta": "Discuss Your Retreat",
+    "intro": [
+      "Travel agencies, retreat leaders, coaches and hospitality operators already have the concept, the audience or the property. What you often lack is a reliable local operational team in Cape Town.",
+      "We do not compete with you for your customers. We provide the local people, suppliers, planning and on-site execution so you can deliver your own retreats in South Africa seamlessly."
+    ],
+    "sections": [
+      {
+        "id": "partner-support",
+        "label": "For Organizers & Agencies",
+        "title": "Operate in Cape Town without building local infrastructure",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Running an international retreat requires vetted suppliers, food safety awareness, transport coordination and on-the-ground troubleshooting. We act as your local operational arm."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Protect your brand and client relationships.** You own the concept and the guest relationship; our team works in support of your delivery.",
+              "**Predictable operational planning.** Clear scope, coordinated local suppliers and a single operational point of contact.",
+              "**Scale across retreat formats.** From boutique coaching masterminds to multi-day wellness and fitness residencies."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "villa-hospitality",
+        "label": "For Villa & Property Partners",
+        "title": "Support complete retreat stays at your property",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Villa owners, property managers and boutique hotels can offer full retreat hospitality—chefs, coffee service, trainers, staff and coordination—without hiring and managing an internal operations department."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Respect for the property.** Careful kitchen management, setup and breakdown, and clear host communication.",
+              "**Customized to each booking.** Operational services assembled around the specific group staying at the property."
+            ]
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "label": "How we work",
+        "title": "Our four-stage operating model",
+        "href": "/our-team/",
+        "description": "See how we move from your initial concept to on-site Cape Town delivery."
+      },
+      {
+        "label": "Locations",
+        "title": "Where we operate",
+        "href": "/locations/",
+        "description": "Explore Camps Bay, Constantia, City Bowl and the Cape Winelands."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can we operate under our own brand?",
+        "a": "Yes. You own the retreat concept and the customer relationship. We operate behind the scenes or alongside your team according to the arrangement you prefer."
+      },
+      {
+        "q": "How are partner engagements scoped?",
+        "a": "We develop a customized operational proposal once we understand your retreat format, group size, dates and required capabilities."
+      }
+    ],
+    "closing": {
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Whether you are bringing an upcoming group or exploring an ongoing Cape Town partnership, start a conversation with our team."
+    }
+  },
+  {
+    "slug": "private-wellness-retreats",
+    "navLabel": "Wellness & fitness operations",
+    "title": "Wellness & Fitness Retreat Operations | Retreat Partners",
+    "description": "Local Cape Town operations for yoga, fitness, breathwork and personal development retreat organizers. Bring your community and program; we run the ground operation.",
+    "h1": "Operational Support for Wellness & Fitness Leaders",
+    "cta": "Tell Us About Your Retreat",
+    "intro": [
+      "Retreat Partners is not a yoga studio or a predefined wellness holiday brand. We are the operational partner behind independent wellness, fitness, meditation and personal development leaders who bring their communities to Cape Town.",
+      "You bring your audience, your teaching curriculum and your schedule. We coordinate the venue, private chefs, nutrition, trainers, recovery specialists, transport and daily logistics."
+    ],
+    "sections": [
+      {
+        "id": "organizer-freedom",
+        "label": "For Retreat Leaders & Coaches",
+        "title": "Focus on your guests and program—not supplier chasing",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Leading a group internationally is demanding enough without managing caterers, drivers, equipment deliveries and kitchen schedules yourself. We take ownership of the agreed operational scope."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Nutrition matched to your concept.** Customized menus including plant-forward, vegetarian, vegan or high-protein meals, smoothie stations and coffee bars.",
+              "**Training and recovery support.** Local yoga, Pilates, strength or breathwork specialists, massage therapists and equipment setup when required.",
+              "**Seamless group movement.** Airport arrivals, daily transfers, excursion logistics and quiet on-site coordination."
+            ]
+          }
+        ]
+      }
+    ],
+    "related": [
+      {
+        "label": "Capabilities",
+        "title": "All operational capabilities",
+        "href": "/programmes/",
+        "description": "Food, venues, transport, staffing, wellness and on-site management."
+      },
+      {
+        "label": "Guides",
+        "title": "Private chefs and dining operations",
+        "href": "/guides/private-chef-in-villa-wellness-cape-town/",
+        "description": "How customized retreat kitchens and dining operate in Cape Town."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can individual travelers book a seat on a Retreat Partners wellness retreat?",
+        "a": "No. We do not sell public tickets or predefined retreats. We partner exclusively with retreat organizers, coaches, companies, agencies and hospitality hosts."
+      },
+      {
+        "q": "What if we already have our own instructors and only need food and logistics?",
+        "a": "That works well. We build the operation around what you need—whether that is private chefs and transport only, or full ground coordination."
+      }
+    ],
+    "closing": {
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Share your retreat dates, group profile and concept, and we will build the local operation around it."
     }
   },
   {
     "slug": "our-team",
-    "navLabel": "How we work",
-    "eyebrow": "Process & accountability",
-    "title": "Event Planner Process & Team | Cape Town Retreats",
-    "description": "See how our Cape Town event planner model assigns one project lead to screen venues, manage suppliers, protect privacy and run clean handovers on SAST time.",
-    "h1": "One person to call.",
-    "headline": [
-      "One person",
-      "to call."
-    ],
-    "cta": "Brief the planner",
-    "directAnswer": "Retreat Partners operates an event planner model built around a single project lead who coordinates your venue brief, specialist facilitators, catering windows, weather fallback and final host handover across Cape Town and the Winelands. We publish how responsibilities work honestly, without fabricated staff bios, fake client reviews or unverified local office claims.",
-    "quickStats": [
-      {
-        "value": "2 briefs",
-        "label": "Guest vs supplier sheets",
-        "note": "Private data stays separated"
-      },
-      {
-        "value": "8 checks",
-        "label": "Venue decision record",
-        "note": "Every open item flagged"
-      },
-      {
-        "value": "SAST",
-        "label": "UTC+2 running orders",
-        "note": "Consistent for remote teams"
-      },
-      {
-        "value": "No hype",
-        "label": "Strict fact-lock policy",
-        "note": "Zero fake reviews or claims"
-      }
-    ],
+    "navLabel": "About Us",
+    "title": "About Us & How We Work | Retreat Partners Cape Town",
+    "description": "Meet the operational approach behind Retreat Partners in Cape Town. One local partner turning your retreat vision into a calm, well-executed ground operation.",
+    "h1": "One Local Partner. A Completely Customized Operation.",
+    "cta": "Plan Your Retreat",
     "intro": [
-      "One project lead holds your Cape Town brief from the first message through to the final room walk-through.",
-      "When a flight lands late, a workshop runs twenty minutes over or a caterer waits at the wrong security gate, you need one calm contact who sees the whole board. We assign clear decision authority upfront so nobody stalls the room waiting for approval. You can inspect our working rules across our [Cape Town retreat planning guides](/guides/).",
-      "While our South Africa desk establishes local operations, we stay direct about what is in place today: our interim enquiry line runs on International WhatsApp (+62 822-3756-5997) until a local +27 line is appointed, and we publish zero invented team profiles, client logos or registered office addresses."
+      "Retreat Partners exists for one reason: to give retreat organizers, companies, coaches, agencies and hospitality partners reliable operational infrastructure in Cape Town.",
+      "You should be able to arrive in South Africa with your guests, focus completely on your program and relationships, and leave the local execution to an experienced team."
     ],
     "sections": [
       {
-        "id": "roles",
-        "label": "Your team",
-        "title": "Who does what on the day",
+        "id": "process",
+        "label": "How We Work",
+        "title": "Four clear stages from vision to execution",
         "blocks": [
-          {
-            "type": "h3",
-            "text": "Your project manager"
-          },
-          {
-            "type": "p",
-            "text": "One lead keeps the guest schedule, supplier arrival times and written scope aligned. They track approvals, flag price changes before spending and confirm who sits on site during every live transition across [corporate offsite coordination](/corporate-retreats/) and private bookings."
-          },
-          {
-            "type": "h3",
-            "text": "Your host or venue manager"
-          },
-          {
-            "type": "p",
-            "text": "The property owner or venue manager confirms permitted rooms, fire exits, parking bays, supplier access rules and how furniture should be returned. A booking platform listing alone never proves lawful event use."
-          },
-          {
-            "type": "h3",
-            "text": "Independent specialists"
-          },
-          {
-            "type": "p",
-            "text": "Facilitators lead strategy discussions, coaches adapt [wellness sessions](/private-wellness-retreats/) for mixed abilities and independent Cape Town chefs manage kitchens and allergen protocols. You can keep preferred existing suppliers and ask us to coordinate around them."
-          },
-          {
-            "type": "h3",
-            "text": "One plan, two separate sheets"
-          },
-          {
-            "type": "p",
-            "text": "Guests receive start times, dress notes, entrances and wrap times. Suppliers receive earlier loading slots, key contacts and clear-out deadlines. Invoices, private phone numbers and dietary requests stay off shared WhatsApp groups."
-          }
-        ]
-      },
-      {
-        "id": "standards",
-        "label": "Our standards",
-        "title": "Eight checks before we confirm a venue",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Our event management workflow logs every open check before deposits move. Review the public version of [our municipal and venue-screening checklist](/guides/villa-retreat-compliance-checklist-cape-town/) and compare the [areas we cover across Cape Town and Winelands](/locations/)."
-          },
-          {
-            "type": "table",
-            "caption": "Venue decision record used for every booking (open rows stay marked Pending until evidence clears)",
-            "headers": [
-              "Check area",
-              "Owner",
-              "What gets verified"
-            ],
-            "rows": [
-              [
-                "Permitted use & capacity",
-                "Venue",
-                "Dwelling unit vs guest house vs commercial meeting approval, total pax incl. staff"
-              ],
-              [
-                "Host / HOA authority",
-                "Host",
-                "Written consent for visiting suppliers, lease/body corporate rules, quiet hours"
-              ],
-              [
-                "By-laws & public permits",
-                "Planner",
-                "CoCT vs Winelands authority, noise limits, parks/SANParks permits if outdoors"
-              ],
-              [
-                "Safety & exits",
-                "Safety lead",
-                "Fire exits, emergency access, rescue plan and insurance requirements"
-              ],
-              [
-                "Specialist competence",
-                "Operations",
-                "Experience, substitutions, contract scope and work authorisation"
-              ],
-              [
-                "Food & liquor rules",
-                "Food lead",
-                "R638 hygiene, cold-chain, allergens and Western Cape Liquor Authority status"
-              ],
-              [
-                "Weather & route risk",
-                "Activity lead",
-                "Wind cut-off, dry indoor room, power/fibre check, Chapman's Peak reroute"
-              ],
-              [
-                "Privacy & commercial terms",
-                "Director",
-                "POPIA s18/s69/s72 notice, principal vs agent status, tax & refund terms"
-              ]
-            ]
-          },
-          {
-            "type": "p",
-            "text": "If a critical item stays unresolved, we rescope, relocate to an approved venue or cancel cleanly rather than sending guests into an unapproved room."
-          }
-        ]
-      },
-      {
-        "id": "staff",
-        "label": "Villa staff",
-        "title": "Working alongside house teams & handovers",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "When coordinating [white-label standards for villa partners](/villa-partners/) on turnover days, we work backwards from the exact minute housekeeping needs the room clear. A 15-minute buffer sits on both sides for setup and equipment removal so staff shifts never collide."
-          },
           {
             "type": "ol",
             "items": [
-              "**Before arrival.** Confirm entrance, parking, keys, restricted doors and real access hours against the [programme timing](/programmes/).",
-              "**During delivery.** Keep one contact managing late arrivals, kitchen holds and schedule shifts so instructors stay focused on guests.",
-              "**At close.** Count equipment, return furniture, walk the space with the host and send a concise note covering decisions (if facilitated) or property learnings for next time."
+              "**Tell us your vision.** We take time to understand your retreat concept, group profile, location preferences, daily schedule and operational needs.",
+              "**We build the operation.** We design a customized operational plan and identify the right people, venues, chefs, trainers and transport providers.",
+              "**We prepare everything.** Before your guests land, we align the agreed services, logistics, staffing, equipment and contingency details.",
+              "**We operate your retreat.** Our local team manages the agreed ground operation on site while you stay present with your group."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "principles",
+        "label": "Operating Principles",
+        "title": "What defines our approach",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "**We do not sell your retreat.** We help you deliver it. You retain full ownership of your concept and guest relationships.",
+              "**Everything is customized.** No fixed packages, no rigid menus and no unnecessary services.",
+              "**Calm problem solving.** Local coordination, supplier communication and contingency planning handled quietly behind the scenes."
             ]
           }
         ]
@@ -1307,159 +534,52 @@
     ],
     "related": [
       {
-        "label": "Compliance",
-        "title": "Villa retreat compliance checklist",
-        "href": "/guides/villa-retreat-compliance-checklist-cape-town/",
-        "description": "Public by-law, permit, food safety and POPIA checklist."
+        "label": "Capabilities",
+        "title": "Explore our capabilities",
+        "href": "/programmes/",
+        "description": "See the six operational areas we bring together."
       },
       {
-        "label": "Areas",
-        "title": "Cape Town & Winelands locations",
-        "href": "/locations/",
-        "description": "Compare airport drives, micro-climate and municipal boundaries."
-      },
-      {
-        "label": "Corporate",
-        "title": "Corporate retreats in Cape Town",
-        "href": "/corporate-retreats/",
-        "description": "See how the planning model runs across a 3-day offsite."
+        "label": "Contact",
+        "title": "Start a conversation",
+        "href": "/contact/",
+        "description": "Tell us what you are planning in Cape Town."
       }
     ],
     "faq": [
       {
-        "q": "Why don't you list individual staff bios, reviews or a Cape Town street address yet?",
-        "a": "Strict accuracy. Until our South African entity, local +27 line, named local delivery leads and signed client case studies are formally appointed and verified, we publish no fabricated profiles, stock portraits, ratings or placeholder office addresses."
-      },
-      {
-        "q": "Will we speak with the people running our sessions before confirming?",
-        "a": "Yes. Ask for an introduction whenever facilitator style or coaching background matters. Availability is subject to dates and final scope."
-      },
-      {
-        "q": "Who has authority to pause or stop an activity on the day?",
-        "a": "Both the responsible specialist and the venue host hold authority to pause unsafe activity. Emergency contacts and escalation steps are agreed in writing before guests arrive."
-      },
-      {
-        "q": "Can you complete vendor onboarding or procurement forms?",
-        "a": "Tell us early which compliance checks, insurance certificates or supplier forms finance needs. We will confirm what is available, what requires third-party approval and any gaps before a purchase order is raised."
+        "q": "Why work with one operational partner instead of booking local vendors directly?",
+        "a": "Coordinating private chefs, drivers, venue hosts, trainers and equipment separately from abroad creates fragmented communication and unnecessary risk. One local partner keeps every moving part aligned to one schedule."
       }
     ],
     "closing": {
-      "title": "Where would extra help make a difference?",
-      "text": "Share what is already booked and what you want handled to [send an initial brief](/contact/)."
+      "title": "Tell Us What You Have in Mind.",
+      "text": "Let us know what you are organizing in Cape Town and we will walk through how we can support it."
     }
   },
   {
     "slug": "contact",
     "navLabel": "Contact",
-    "eyebrow": "Cape Town enquiries",
-    "title": "Contact Retreat Partners Cape Town | Build a Brief",
-    "description": "Build a private WhatsApp brief for Retreat Partners Cape Town. Share your dates, area, headcount and rand budget. Draft stays local until you click send.",
-    "h1": "Tell us about your plans.",
-    "headline": [
-      "Tell us about",
-      "your plans."
-    ],
-    "cta": "Prepare my message",
-    "directAnswer": "Use this local brief builder to prepare a WhatsApp enquiry for Retreat Partners Cape Town across corporate offsites, weekday team days, villa partner pilots or private wellness stays. Nothing is saved on a server or sent automatically; your draft stays on your device until you choose to open WhatsApp on our interim international line (+62 822-3756-5997).",
-    "quickStats": [
-      {
-        "value": "Local",
-        "label": "Browser-only draft builder",
-        "note": "Nothing stored on our server"
-      },
-      {
-        "value": "UTC+2",
-        "label": "SAST planning timezone",
-        "note": "Year-round Cape Town time"
-      },
-      {
-        "value": "+62",
-        "label": "Interim International WhatsApp",
-        "note": "Until local +27 line is active"
-      },
-      {
-        "value": "No spam",
-        "label": "Zero health data requested",
-        "note": "POPIA-mindful enquiry flow"
-      }
-    ],
+    "title": "Plan Your Retreat | Contact Retreat Partners Cape Town",
+    "description": "Tell us what you are planning in Cape Town. Share your retreat concept, dates, group size and operational needs to start a tailored conversation.",
+    "h1": "Tell Us What You Have in Mind.",
+    "cta": "Discuss Your Retreat",
     "intro": [
-      "Draft a short Cape Town retreat brief. Review every line locally, then choose whether to open WhatsApp.",
-      "A rough month, expected guest range and one sentence on what matters most are enough to begin. If you have not chosen a suburb or venue yet, write 'still deciding', or browse our [full retreat planning library](/guides/) before sending a brief.",
-      "You will reach our interim International WhatsApp desk (+62 822-3756-5997) until a dedicated South African +27 number is appointed. Please keep medical details, gate codes and passport numbers out of the initial brief."
+      "Every retreat is different. Tell us what you are planning, and we will develop the operational solution around your requirements.",
+      "Share as much or as little as you know right now—our team will follow up to clarify scope and build a tailored operational plan."
     ],
     "sections": [
       {
-        "id": "guide",
-        "label": "What to share",
-        "title": "Helpful details for your first message",
-        "blocks": [
-          {
-            "type": "h3",
-            "text": "For a corporate offsite or away day"
-          },
-          {
-            "type": "p",
-            "text": "Share minimum and maximum headcount, preferred suburb or hotel base, fixed meeting hours and whether you need a facilitator or purely operational coordination. Review our [corporate offsite scope](/corporate-retreats/) or [single-day team building formats](/programmes/) if still comparing."
-          },
-          {
-            "type": "p",
-            "text": "Example: \"Twelve colleagues in the City Bowl in May. Private room 09:00–16:00, one remote colleague dialling in from London, finishing with three decisions. Hotel already booked.\""
-          },
-          {
-            "type": "h3",
-            "text": "For a villa manager or concierge desk"
-          },
-          {
-            "type": "p",
-            "text": "Start with one property. Note the suburb, rooms usable for guests, any known HOA or supplier limits and whether you want a single guest request handled or a repeatable [one-home villa pilot](/villa-partners/)."
-          },
-          {
-            "type": "h3",
-            "text": "For friends, couples or families"
-          },
-          {
-            "type": "p",
-            "text": "Note which mornings are free, roughly where you are staying and whether everyone wants the same pace. Compare our [private retreat options](/private-wellness-retreats/) before sending, and keep personal health notes out of WhatsApp."
-          }
-        ]
-      },
-      {
-        "id": "next",
+        "id": "what-happens-next",
         "label": "Next steps",
-        "title": "What happens after you send",
+        "title": "How the conversation moves forward",
         "blocks": [
           {
             "type": "ol",
             "items": [
-              "**Clarify the brief.** We confirm dates, headcount range, goals and who holds venue permission.",
-              "**Check the room.** We flag open questions on access, outside suppliers, hybrid AV, power backup and wet-weather space before contacting any property on your behalf.",
-              "**Outline & exclusions.** Compare an itemised scope in rand covering inclusions, exclusions and open supplier quotes. Check [illustrative budget ranges before enquiring](/guides/corporate-retreat-cost-cape-town/).",
-              "**Written confirmation.** Confirm contracting entity, total price, VAT status, cancellation deadlines and release times before paying. Sending a brief does not reserve a date."
-            ]
-          },
-          {
-            "type": "p",
-            "text": "If finance or procurement requires an email trail and formal quotation cover, mention that in your opening line so we can set up the right channel immediately."
-          }
-        ]
-      },
-      {
-        "id": "areas",
-        "label": "Areas",
-        "title": "Areas we plan across",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Compare all [Cape Town and Winelands areas](/locations/) before locking a shortlist. Suburb choice drives travel buffers, wind exposure and municipal rules."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**City Bowl & V&A Waterfront.** Corporate hotels, step-free rooms and winter-proof weekday meetings.",
-              "**Camps Bay, Bakoven & Clifton.** Managed villas suited to partner pilots and small stays with sheltered backups.",
-              "**Constantia, Newlands & Bishopscourt.** Sheltered leafy estates 20–25 minutes from CPT airport.",
-              "**Stellenbosch, Franschhoek & Cape Winelands.** Outside City of Cape Town municipal boundaries; flag early so transfer charges and local authority checks are quoted separately."
+              "**Share your concept.** Use the enquiry form above to outline your retreat type, dates, group size and whether you need venue sourcing.",
+              "**Scope review.** We review your operational requirements and discuss how food, hospitality, staffing, transport or wellness support should fit together.",
+              "**Customized proposal.** We prepare an operational plan and commercial proposal built specifically for your retreat."
             ]
           }
         ]
@@ -1467,25 +587,17 @@
     ],
     "faq": [
       {
-        "q": "Does this enquiry form send automatically or store my data on a server?",
-        "a": "No. The form builds a plain-text draft inside your browser only. Clicking Open WhatsApp passes that text to WhatsApp under WhatsApp's own privacy policy. You decide whether to send it, edit it or copy the draft for internal approval."
+        "q": "Do I need every detail finalized before contacting you?",
+        "a": "Not at all. An approximate month, estimated group size and a short description of your retreat concept are enough to start."
       },
       {
-        "q": "Why does the enquiry link show a +62 International WhatsApp number?",
-        "a": "While South African operations are being finalised, our interim enquiry line is +62 822-3756-5997 (International WhatsApp). Under POPIA Section 72, please note messages sent to our international desk may be processed outside South Africa. We will update this to a verified +27 line once appointed."
-      },
-      {
-        "q": "Do I need an exact budget or confirmed dates before messaging?",
-        "a": "No. A month, rough guest range and whether your budget is total or per person in rand (ZAR) is plenty to start. Check [illustrative budget ranges before enquiring](/guides/corporate-retreat-cost-cape-town/) for anchors."
-      },
-      {
-        "q": "Can I change my brief after sending it?",
-        "a": "Reply in the same WhatsApp thread with updated dates, headcount or venue details. We re-check supplier availability, room rules and quote totals before locking any revision."
+        "q": "Do you list standard prices?",
+        "a": "No. Because every retreat differs in group size, duration, venue, catering and staffing, we prepare a customized proposal after understanding your requirements."
       }
     ],
     "closing": {
-      "title": "Ready when you are.",
-      "text": "Select your retreat type above to draft your brief, or jump straight back to the form on this page."
+      "title": "Your Vision. Your Guests. Our Operation.",
+      "text": "Reach out with your concept and let us build the local Cape Town operation behind it."
     }
   }
 ]

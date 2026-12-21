@@ -19,19 +19,22 @@ if (!/^\+[0-9 -]+$/.test(phone) || digits.length < 9 || digits.length > 15) {
 const DEFAULT_DATE = seoMeta._defaults?.lastmod || '2026-12-21';
 const DEFAULT_PUBLISHED = seoMeta._defaults?.datePublished || DEFAULT_DATE;
 const DEFAULT_MODIFIED = seoMeta._defaults?.dateModified || DEFAULT_DATE;
-const DESK = 'Cape Town, South Africa · UTC+2';
-const WA_DEFAULT =
+const DESK = 'Cape Town, South Africa';
+const waUrlFor = pageUrl =>
   'https://wa.me/' +
   digits +
   '?text=' +
-  encodeURIComponent('Hello Retreat Partners, I’d like to plan a retreat in Cape Town.');
+  encodeURIComponent(
+    "Hi Retreat Partners, I'd like to discuss a Cape Town retreat operation.\n\nPage: " + pageUrl,
+  );
+const WA_DEFAULT = waUrlFor('https://www.retreatpartners.co.za/');
 
 const mark = readFileSync('web/assets/mark.svg', 'utf8')
   .replace('#173d32', 'currentColor')
   .replace('<svg ', '<svg aria-hidden="true" ');
-const arrow =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>';
-const logo = '<a class="brand" href="/">' + mark + 'Retreat Partners</a>';
+const waIcon =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>';
+const logo = '<a class="brand" href="/">' + mark + '<span>Retreat Partners</span></a>';
 
 const esc = s =>
   String(s ?? '')
@@ -60,34 +63,21 @@ const slugify = s =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'section';
 
-const labelTag = text => (text ? `<span class="label">${esc(text)}</span>` : '');
-const directWa = `<a href="${WA_DEFAULT}" rel="noreferrer">Chat on WhatsApp <span class="out">${arrow}</span></a>`;
-
 const coreBySlug = new Map(corePages.map(p => [p.slug, p]));
 const areas = Array.isArray(locationsData.areas) ? locationsData.areas : [];
 const articles = Array.isArray(guidesData.articles) ? guidesData.articles : [];
 const areaBySlug = new Map(areas.map(a => [a.slug, a]));
 const articleBySlug = new Map(articles.map(g => [g.slug, g]));
 
-// Build unified route registry across all 19 Wave 1 routes (gracefully skips absent JSON during partial builds)
 const entries = [];
 const CORE_NAMES = {
   '': 'Home',
   'corporate-retreats': 'Corporate retreats',
-  'programmes': 'Team days',
-  'villa-partners': 'Villa partners',
-  'private-wellness-retreats': 'Private retreats',
-  'our-team': 'How we work',
+  'programmes': 'What We Do',
+  'villa-partners': 'Partners',
+  'private-wellness-retreats': 'Wellness & fitness',
+  'our-team': 'About Us',
   'contact': 'Contact',
-};
-const CORE_TAGS = {
-  '': 'Retreat planning in Cape Town',
-  'villa-partners': 'Villa partnerships',
-  'corporate-retreats': 'Team offsites',
-  'private-wellness-retreats': 'Private wellness retreats',
-  'programmes': 'Cape Town team days',
-  'our-team': 'How we work',
-  'contact': 'Cape Town enquiries',
 };
 
 const CORE_ORDER = [
@@ -99,6 +89,7 @@ const CORE_ORDER = [
   'our-team',
   'contact',
 ];
+
 for (const slug of CORE_ORDER) {
   const page = coreBySlug.get(slug);
   if (!page) continue;
@@ -107,9 +98,7 @@ for (const slug of CORE_ORDER) {
     slug,
     route: slug ? `/${slug}/` : '/',
     navName: page.navLabel || CORE_NAMES[slug] || slug,
-    eyebrow: page.eyebrow || CORE_TAGS[slug] || 'Retreat Partners',
     data: page,
-    legacyIndex: corePages.indexOf(page),
   });
 }
 
@@ -119,7 +108,6 @@ if (locationsData.hub) {
     slug: 'locations',
     route: '/locations/',
     navName: locationsData.hub.navLabel || 'Locations',
-    eyebrow: locationsData.hub.eyebrow || 'Cape Town & Winelands areas',
     data: locationsData.hub,
   });
 }
@@ -128,8 +116,7 @@ for (const area of areas) {
     kind: 'location',
     slug: area.slug,
     route: `/locations/${area.slug}/`,
-    navName: area.name || area.slug,
-    eyebrow: area.eyebrow || area.municipality || 'Cape Town area',
+    navName: area.navLabel || area.name || area.slug,
     data: area,
   });
 }
@@ -140,7 +127,6 @@ if (guidesData.hub) {
     slug: 'guides',
     route: '/guides/',
     navName: guidesData.hub.navLabel || 'Guides',
-    eyebrow: guidesData.hub.eyebrow || 'Planning library',
     data: guidesData.hub,
   });
 }
@@ -150,7 +136,6 @@ for (const article of articles) {
     slug: article.slug,
     route: `/guides/${article.slug}/`,
     navName: article.navLabel || article.h1 || article.slug,
-    eyebrow: article.eyebrow || article.category || 'Planning guide',
     data: article,
   });
 }
@@ -159,14 +144,7 @@ export const pages = entries;
 export const routes = entries.map(e => e.route);
 
 function getShots(entry) {
-  if (Array.isArray(rawPhotos)) {
-    if (entry.legacyIndex !== undefined && rawPhotos[entry.legacyIndex]) {
-      return rawPhotos[entry.legacyIndex];
-    }
-    return rawPhotos[0] || [];
-  }
   if (rawPhotos[entry.route] && rawPhotos[entry.route].length) return rawPhotos[entry.route];
-  // Safe fallback for previewing templates before sibling asset files land
   if (entry.kind === 'location' && rawPhotos['/locations/']?.length) return rawPhotos['/locations/'];
   if (entry.kind === 'guide' && rawPhotos['/guides/']?.length) return rawPhotos['/guides/'];
   return rawPhotos['/'] || [];
@@ -197,36 +175,30 @@ function renderPicture(shot, { isHero = false, cls = '', fallbackAlt = '' } = {}
   return `<picture${cls ? ` class="${cls}"` : ''}>${mobileSource}<img src="/assets/${esc(shot.file)}" alt="${alt}" width="${shot.width || 1200}" height="${shot.height || 800}" ${attr}${stylePos}></picture>`;
 }
 
-// Primary header nav strictly matches #12: 6 links + 1 rightmost CTA (Home on logo, /our-team/ in footer)
+// Section 10: Simplified navigation
 const HEADER_NAV = [
-  { href: '/corporate-retreats/', label: 'Corporate retreats' },
-  { href: '/programmes/', label: 'Team days' },
-  { href: '/villa-partners/', label: 'Villa partners' },
-  { href: '/private-wellness-retreats/', label: 'Private retreats' },
-  { href: '/locations/', label: 'Locations' },
-  { href: '/guides/', label: 'Guides' },
+  { href: '/#what-we-do', label: 'What We Do', match: ['/programmes/'] },
+  { href: '/#who-we-work-with', label: 'Who We Work With', match: ['/corporate-retreats/', '/villa-partners/', '/private-wellness-retreats/'] },
+  { href: '/#how-we-work', label: 'How We Work', match: [] },
+  { href: '/locations/', label: 'Locations', match: ['location'] },
+  { href: '/our-team/', label: 'About Us', match: ['/our-team/'] },
+  { href: '/contact/', label: 'Contact', match: ['/contact/'] },
 ];
 
-const contactUrlFor = entry => {
-  if (entry.kind === 'contact') return '#brief';
-  if (['corporate-retreats', 'villa-partners', 'private-wellness-retreats', 'programmes'].includes(entry.slug)) {
-    return `/contact/#${entry.slug}`;
-  }
-  return '/contact/';
-};
+const contactUrlFor = entry => (entry.kind === 'contact' ? '#enquiry' : '/contact/');
 
 const ctaButton = (label, href, cls = '') =>
-  `<a class="button${cls ? ' ' + cls : ''}" href="${href}">${esc(label)}${arrow}</a>`;
+  `<a class="button${cls ? ' ' + cls : ''}" href="${href}">${esc(label)}</a>`;
 
 function renderHeader(entry) {
   const navHtml = HEADER_NAV.map(item => {
     const isCurrent =
       entry.route === item.href ||
-      (item.href === '/locations/' && entry.kind === 'location') ||
-      (item.href === '/guides/' && entry.kind === 'guide');
+      item.match.includes(entry.route) ||
+      item.match.includes(entry.kind);
     return `<a href="${item.href}"${isCurrent ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`;
   }).join('');
-  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}">Get in touch ${arrow}</a></div></header>`;
+  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}">Plan Your Retreat</a></div></header>`;
 }
 
 function breadcrumbsFor(entry) {
@@ -244,71 +216,13 @@ function breadcrumbsFor(entry) {
 function renderBreadcrumb(entry) {
   const trail = breadcrumbsFor(entry);
   if (!trail.length) return '';
-  return `<nav class="crumb-nav" aria-label="Breadcrumb"><ol class="crumb-list">${trail
+  return `<div class="subbar"><div class="wrap"><nav class="crumb-nav" aria-label="Breadcrumb"><ol class="crumb-list">${trail
     .map((item, idx) =>
       idx === trail.length - 1
         ? `<li aria-current="page">${esc(item.name)}</li>`
         : `<li><a href="${item.url}">${esc(item.name)}</a></li>`,
     )
-    .join('')}</ol></nav>`;
-}
-
-function renderStatsBand(items) {
-  if (!Array.isArray(items) || !items.length) return '';
-  return `<div class="stat-band"><div class="wrap"><div class="stat-grid">${items
-    .map(
-      item =>
-        `<div class="stat-item"><span class="stat-val">${esc(item.value)}</span><span class="stat-lbl">${esc(item.label)}</span>${item.note ? `<span class="stat-note">${esc(item.note)}</span>` : ''}</div>`,
-    )
-    .join('')}</div></div></div>`;
-}
-
-function renderTimeline(items) {
-  return (
-    '<ol class="timeline">' +
-    items
-      .map(s => {
-        const match = String(s).match(/^\*\*(.+?) · (.+?)\.\*\* (.+)$/);
-        if (!match) return `<li><span class="time"></span><div><p>${inline(s)}</p></div></li>`;
-        return `<li><span class="time">${esc(match[1])}</span><div><strong>${esc(match[2])}</strong><p>${inline(match[3])}</p></div></li>`;
-      })
-      .join('') +
-    '</ol>'
-  );
-}
-
-function isTimelineList(items) {
-  if (!Array.isArray(items) || !items.length) return false;
-  return items.every(s => /^\*\*.+? · .+?\.\*\* /.test(String(s)));
-}
-
-function renderTable(b) {
-  const caption = b.caption ? `<caption>${esc(b.caption)}</caption>` : '';
-  const head = (b.headers || []).map(h => `<th scope="col">${esc(h)}</th>`).join('');
-  const body = (b.rows || [])
-    .map(
-      row =>
-        '<tr>' +
-        row
-          .map((cell, i) => (i === 0 ? `<th scope="row">${inline(cell)}</th>` : `<td>${inline(cell)}</td>`))
-          .join('') +
-        '</tr>',
-    )
-    .join('');
-  return `<div class="table-wrap" role="region" tabindex="0"${b.caption ? ` aria-label="${esc(b.caption)}"` : ''}><table class="data-table">${caption}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
-}
-
-function renderCallout(b, extraCls = '') {
-  const cls = ['callout', b.tone === 'warn' ? 'warn' : b.tone === 'cta' ? 'cta-box' : '', extraCls]
-    .filter(Boolean)
-    .join(' ');
-  const primary = b.cta || b.primaryCta;
-  const secondary = b.secondaryCta;
-  const actions =
-    primary || secondary
-      ? `<div class="actions">${primary ? ctaButton(primary.label, primary.href) : ''}${secondary ? `<a class="secondary-link" href="${secondary.href}">${esc(secondary.label)}</a>` : ''}</div>`
-      : '';
-  return `<aside class="${cls}">${labelTag(b.label)}${b.title ? `<div class="callout-title">${inline(b.title)}</div>` : ''}<p>${inline(b.text)}</p>${actions}</aside>`;
+    .join('')}</ol></nav></div></div>`;
 }
 
 function renderBlock(b) {
@@ -318,23 +232,11 @@ function renderBlock(b) {
     const idAttr = b.id ? ` id="${esc(b.id)}"` : '';
     return `<h3${idAttr}>${inline(b.text)}</h3>`;
   }
-  if (b.type === 'timeline') return renderTimeline(b.items || []);
   if (b.type === 'ul') {
-    if (isTimelineList(b.items)) return renderTimeline(b.items);
-    return `<ul>${(b.items || []).map(s => `<li>${inline(s)}</li>`).join('')}</ul>`;
+    return `<ul class="editorial-list">${(b.items || []).map(s => `<li>${inline(s)}</li>`).join('')}</ul>`;
   }
   if (b.type === 'ol') {
-    return `<ol>${(b.items || []).map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
-  }
-  if (b.type === 'table') return renderTable(b);
-  if (b.type === 'callout') return renderCallout(b);
-  if (b.type === 'stats') {
-    return `<div class="inline-stats">${(b.items || [])
-      .map(
-        it =>
-          `<div class="inline-stat"><strong>${esc(it.value)}</strong><span>${esc(it.label)}${it.note ? ' · ' + esc(it.note) : ''}</span></div>`,
-      )
-      .join('')}</div>`;
+    return `<ol class="step-list">${(b.items || []).map(s => `<li>${inline(s)}</li>`).join('')}</ol>`;
   }
   return '';
 }
@@ -348,7 +250,7 @@ function groupByH3(blocks) {
   return groups;
 }
 
-function renderOffsiteTabs(blocks, idPrefix = 'day') {
+function renderDayTabs(blocks, idPrefix = 'day') {
   const [lead, ...days] = groupByH3(blocks);
   if (days.length < 2) return (blocks || []).map(renderBlock).join('');
   const tabBtns = days
@@ -366,107 +268,363 @@ function renderOffsiteTabs(blocks, idPrefix = 'day') {
     .join('');
   return (
     (lead || []).map(renderBlock).join('') +
-    `<div class="switch" role="tablist" aria-label="Itinerary days" hidden>${tabBtns}</div>` +
+    `<div class="switch" role="tablist" aria-label="Example schedule" hidden>${tabBtns}</div>` +
     panels
   );
 }
 
-function renderHeadline(entry) {
-  const h = entry.data.headline;
-  if (Array.isArray(h) && h.length === 2) {
-    return `<h1>${esc(h[0])} <em>${esc(h[1])}</em></h1>`;
-  }
-  return `<h1>${esc(entry.data.h1)}</h1>`;
-}
-
-function renderHero(entry) {
+function renderHero(entry, pageWaUrl, opts = {}) {
   const shots = getShots(entry);
   const p = entry.data;
+  const primaryLabel = opts.primaryLabel || p.cta || 'Tell Us About Your Retreat';
   const secondary =
-    entry.kind === 'home'
-      ? '<a class="secondary-link" href="/corporate-retreats/">For companies</a>'
-      : entry.kind === 'locations-hub'
-        ? '<a class="secondary-link" href="/guides/cape-town-retreat-venues-vs-villas/">Venues vs villas</a>'
-        : entry.kind === 'guides-hub'
-          ? '<a class="secondary-link" href="/corporate-retreats/">Corporate retreats</a>'
-          : '';
-  const targetId = entry.kind === 'home' ? '#overview' : '#overview';
-  const cueText = entry.kind === 'home' ? 'Explore retreats' : 'Read on';
+    opts.secondary !== undefined
+      ? opts.secondary
+      : p.secondaryCta
+        ? `<a class="secondary-link" href="${esc(p.secondaryCta.href)}">${esc(p.secondaryCta.label)}</a>`
+        : `<a class="secondary-link" href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">Contact Us</a>`;
+  const metaHtml = opts.metaHtml || '';
+
   return `<section class="hero">${renderPicture(shots[0], { isHero: true, cls: 'cover', fallbackAlt: p.h1 })}
   <div class="wrap first">
-    ${labelTag(entry.eyebrow)}
-    ${renderHeadline(entry)}
+    <h1>${esc(p.h1)}</h1>
     <p class="lead">${inline(p.intro?.[0] || p.description)}</p>
-    <div class="actions">${ctaButton(p.cta || 'Get in touch', contactUrlFor(entry))}${secondary}</div>
-  </div>
-  <div class="wrap edge">
-    <a href="${targetId}" aria-label="${esc(cueText)}">${arrow}<span class="edge-label">${esc(cueText)}</span></a>
-    <span>Cape Town, South Africa &nbsp;·&nbsp; <time id="clock">SAST</time></span>
+    ${metaHtml}
+    <div class="actions">${ctaButton(primaryLabel, contactUrlFor(entry))}${secondary}</div>
   </div>
 </section>`;
-}
-
-function renderSubbar(entry, jumpItems = []) {
-  const crumb = renderBreadcrumb(entry);
-  const jumps = jumpItems.length
-    ? `<nav class="jump-nav" aria-label="On this page">${jumpItems
-        .map(it => `<a href="#${esc(it.id)}">${esc(it.label)}</a>`)
-        .join('')}</nav>`
-    : '';
-  if (!crumb && !jumps) return '';
-  return `<div class="subbar" id="overview"><div class="wrap">${crumb || '<span class="crumb">Retreat Partners · Cape Town</span>'}${jumps}</div></div>`;
 }
 
 function renderFaq(entry) {
   const items = entry.data.faq || [];
   if (!items.length) return '';
-  return `<section id="questions" class="faq surface-mist pad"><div class="wrap split">
-  <div class="side">${labelTag('Frequently asked questions')}<h2>Good to <em>know.</em></h2></div>
+  return `<section id="questions" class="faq surface-linen pad" aria-labelledby="faq-heading"><div class="wrap split">
+  <div class="side"><h2 id="faq-heading">Common questions</h2></div>
   <div>${items.map(f => `<details><summary>${inline(f.q)}</summary><p>${inline(f.a)}</p></details>`).join('')}</div>
 </div></section>`;
 }
 
-function renderClosing(entry) {
+function renderClosing(entry, pageWaUrl) {
   const closing = entry.data.closing;
   if (!closing) return '';
-  return `<section class="closing ink-band pad"><div class="wrap">${mark}<h2>${esc(closing.title)}</h2><p>${inline(closing.text)}</p>${ctaButton(entry.data.cta || 'Plan your retreat', contactUrlFor(entry))}</div></section>`;
+  const primaryLabel = closing.primaryLabel || 'Discuss Your Retreat';
+  const secondaryLabel = closing.secondaryLabel || 'Contact Us';
+  const secondaryHref = entry.kind === 'contact' ? pageWaUrl : pageWaUrl;
+  return `<section class="closing surface-forest pad"><div class="wrap">
+  <h2>${esc(closing.title)}</h2>
+  <p>${inline(closing.text)}</p>
+  <div class="actions">${ctaButton(primaryLabel, contactUrlFor(entry))}<a class="secondary-link light" href="${secondaryHref}" data-wa-direct target="_blank" rel="noopener noreferrer">${esc(secondaryLabel)}</a></div>
+</div></section>`;
 }
 
-function renderRelatedCards(title, headingLabel, items, bandCls = 'surface-mist') {
+function renderRelatedLinks(title, items, bandCls = '') {
   if (!items || !items.length) return '';
-  const colCls = items.length === 2 ? 'two-col' : items.length >= 3 ? 'three-col' : '';
   return `<section class="${bandCls} pad"><div class="wrap">
-  <div class="section-head"><div>${labelTag(headingLabel)}<h2>${esc(title)}</h2></div></div>
-  <div class="card-grid ${colCls}">${items
+  <h2 class="section-title">${esc(title)}</h2>
+  <div class="related-grid">${items
     .map(
-      it => `<a class="related-card" href="${esc(it.href)}"><div class="card-body">
-        ${it.label ? `<span class="badge">${esc(it.label)}</span>` : ''}
+      it => `<a class="related-item" href="${esc(it.href)}">
         <h3>${esc(it.title)}</h3>
         ${it.description ? `<p>${inline(it.description)}</p>` : ''}
-        <span class="card-link">${esc(it.linkText || 'Explore')} ${arrow}</span>
-      </div></a>`,
+        <span class="text-link">Explore</span>
+      </a>`,
     )
     .join('')}</div>
 </div></section>`;
 }
 
+function renderHome(entry, pageWaUrl) {
+  const p = entry.data;
+  const shots = getShots(entry);
+
+  // Section 1: Hero
+  const heroHtml = renderHero(entry, pageWaUrl);
+
+  // Section 2: What we do
+  const whatWeDo = p.whatWeDo;
+  const whatHtml = `<section id="${esc(whatWeDo.id)}" class="surface-paper pad"><div class="wrap split">
+    <div class="side"><h2>${esc(whatWeDo.title)}</h2></div>
+    <div class="prose">${(whatWeDo.paragraphs || []).map(t => `<p>${inline(t)}</p>`).join('')}<p><a class="text-link" href="/programmes/">See how our capabilities connect</a></p></div>
+  </div></section>`;
+
+  // Section 3: One partner. Everything connected. (6 integrated capabilities + photography)
+  const caps = p.capabilities;
+  const capHtml = `<section id="${esc(caps.id)}" class="pad"><div class="wrap">
+    <div class="cap-intro">
+      <h2>${esc(caps.title)}</h2>
+      <p class="section-lead">${esc(caps.lead)}</p>
+    </div>
+    <div class="cap-layout">
+      <div class="cap-media">
+        ${shots[1] ? `<figure class="photo-frame">${renderPicture(shots[1], { isHero: false })}</figure>` : ''}
+        ${shots[2] ? `<figure class="photo-frame secondary-frame">${renderPicture(shots[2], { isHero: false })}</figure>` : ''}
+      </div>
+      <div class="cap-list">
+        ${(caps.items || [])
+          .map(
+            item => `<article class="cap-item">
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.text)}</p>
+            </article>`,
+          )
+          .join('')}
+      </div>
+    </div>
+  </div></section>`;
+
+  // Section 4: Who we work with
+  const who = p.whoWeWorkWith;
+  const whoHtml = `<section id="${esc(who.id)}" class="surface-paper pad"><div class="wrap">
+    <div class="split">
+      <div class="side">
+        <h2>${esc(who.title)}</h2>
+        <p class="side-lead">${esc(who.lead)}</p>
+        ${shots[3] ? `<figure class="side-photo">${renderPicture(shots[3], { isHero: false })}</figure>` : ''}
+      </div>
+      <div class="partner-list">
+        ${(who.groups || [])
+          .map(
+            g => `<div class="partner-row">
+              <h3>${esc(g.title)}</h3>
+              <p>${esc(g.text)}</p>
+            </div>`,
+          )
+          .join('')}
+        <div class="partner-links">
+          <a class="text-link" href="/corporate-retreats/">Corporate operations</a>
+          <a class="text-link" href="/villa-partners/">Agencies &amp; villa partners</a>
+          <a class="text-link" href="/private-wellness-retreats/">Wellness &amp; fitness leaders</a>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+
+  // Section 5: Your concept, your way
+  const concepts = p.concepts;
+  const conceptsHtml = `<section id="${esc(concepts.id)}" class="surface-linen pad"><div class="wrap">
+    <div class="cap-intro">
+      <h2>${esc(concepts.title)}</h2>
+      <p class="section-lead">${esc(concepts.lead)}</p>
+    </div>
+    <div class="concept-grid">
+      ${(concepts.items || [])
+        .map(
+          it => `<div class="concept-item">
+            <h3>${esc(it.title)}</h3>
+            <p>${esc(it.text)}</p>
+          </div>`,
+        )
+        .join('')}
+    </div>
+    <p class="concept-note">${esc(concepts.note)}</p>
+  </div></section>`;
+
+  // Section 6: How we work (4-stage sequence)
+  const how = p.howWeWork;
+  const howHtml = `<section id="${esc(how.id)}" class="surface-paper pad"><div class="wrap">
+    <h2 class="section-title">${esc(how.title)}</h2>
+    <ol class="process-grid">
+      ${(how.steps || [])
+        .map(
+          (st, idx) => `<li class="process-step">
+            <span class="step-num" aria-hidden="true">0${idx + 1}</span>
+            <h3>${esc(st.title)}</h3>
+            <p>${esc(st.text)}</p>
+          </li>`,
+        )
+        .join('')}
+    </ol>
+  </div></section>`;
+
+  // Section 7: Your local partner in Cape Town
+  const ct = p.capeTown;
+  const ctHtml = `<section id="${esc(ct.id)}" class="pad"><div class="wrap split">
+    <div class="side">
+      <h2>${esc(ct.title)}</h2>
+      ${shots[4] ? `<figure class="side-photo">${renderPicture(shots[4], { isHero: false })}</figure>` : ''}
+    </div>
+    <div class="prose">
+      <p class="large-lead">${esc(ct.text)}</p>
+      <div class="inline-links">${(ct.links || []).map(l => `<a class="text-link" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</div>
+    </div>
+  </div></section>`;
+
+  // Section 8: Final contact section
+  const closingHtml = renderClosing(entry, pageWaUrl);
+
+  return heroHtml + whatHtml + capHtml + whoHtml + conceptsHtml + howHtml + ctHtml + closingHtml;
+}
+
+function renderStorySection(sec, idx, shot, anchorId, { isDayTabs = false, band = '' } = {}) {
+  const blocks = sec.blocks || [];
+  const body = isDayTabs ? renderDayTabs(blocks, anchorId) : blocks.map(renderBlock).join('');
+  return `<section id="${esc(anchorId)}" class="${band} pad"><div class="wrap split">
+  <div class="side"><h2>${esc(sec.title)}</h2>${shot ? `<figure class="side-photo">${renderPicture(shot, { isHero: false })}</figure>` : ''}</div>
+  <div class="prose">${body}</div>
+</div></section>`;
+}
+
+function renderCore(entry, pageWaUrl) {
+  const p = entry.data;
+  const shots = getShots(entry);
+  const sections = p.sections || [];
+  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
+
+  return (
+    renderHero(entry, pageWaUrl) +
+    renderBreadcrumb(entry) +
+    (p.intro?.length > 1
+      ? `<section class="surface-paper pad"><div class="wrap split"><div class="side"><h2>Overview</h2></div><div class="prose">${p.intro.slice(1).map(t => `<p class="large-lead">${inline(t)}</p>`).join('')}</div></div></section>`
+      : '') +
+    sections
+      .map((sec, idx) => {
+        const band = idx % 2 === 0 ? '' : 'surface-paper';
+        const shot = shots[idx + 1] || null;
+        const isTabs = entry.slug === 'corporate-retreats' && idx === 1;
+        return renderStorySection(sec, idx, shot, anchors[idx], { isDayTabs: isTabs, band });
+      })
+      .join('') +
+    (p.related?.length ? renderRelatedLinks('Related pages', p.related, 'surface-paper') : '') +
+    renderFaq(entry) +
+    renderClosing(entry, pageWaUrl)
+  );
+}
+
+// Section 11: Simple professional enquiry form
+function renderForm(pageWaUrl) {
+  return `<div class="formbox">
+  <noscript><div class="noscript-box"><strong>JavaScript is off.</strong> Message our Cape Town team on WhatsApp at <a href="${pageWaUrl}" target="_blank" rel="noopener noreferrer">${phone}</a> or call <a href="tel:+${digits}">${phone}</a> with your retreat concept, group size and dates.</div></noscript>
+  <form id="brief-form" data-wa="${digits}" hidden>
+    <div class="fields">
+      <label>Name<input id="name" autocomplete="name" maxlength="80" required pattern=".*\\S.*" placeholder="Your full name"></label>
+      <label>Company or organization<input id="company" autocomplete="organization" maxlength="100" placeholder="Company, agency or brand"></label>
+    </div>
+    <div class="fields">
+      <label>Email<input id="email" type="email" autocomplete="email" maxlength="120" required placeholder="you@company.com"></label>
+      <label>Retreat type<select id="type"><option>Wellness retreat</option><option>Corporate retreat / offsite</option><option>Fitness / performance retreat</option><option>Leadership / strategy gathering</option><option>Agency / hosted group</option><option>Villa / hospitality partnership</option><option>Other customized retreat</option></select></label>
+    </div>
+    <div class="fields">
+      <label>Estimated group size<input id="guests" type="number" inputmode="numeric" min="1" placeholder="e.g. 16"></label>
+      <label>Preferred dates<input id="dates" maxlength="80" placeholder="Dates or target month"></label>
+    </div>
+    <label>Accommodation status<select id="accommodation"><option>Still deciding</option><option>Bringing our own accommodation</option><option>Need venue or villa sourcing</option></select></label>
+    <label>General operational requirements<input id="requirements" maxlength="200" placeholder="e.g. private chefs, coffee bar, transport, trainers, on-site team"></label>
+    <label>Additional information<textarea id="notes" rows="4" maxlength="700" placeholder="Tell us about your retreat concept, schedule and priorities in your own words."></textarea></label>
+    <p class="form-hint">Your enquiry prepares a structured message locally in your browser so you can send it via WhatsApp or copy it to email.</p>
+    <div class="actions"><button class="button dark" type="submit">Prepare Enquiry</button><a class="secondary-link" href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div>
+  </form>
+  <div id="draft" hidden>
+    <strong>Review your enquiry</strong>
+    <p id="message"></p>
+    <div class="actions">
+      <a id="send" class="button dark" rel="noreferrer">Send via WhatsApp</a>
+      <button type="button" id="copy" class="secondary-link">Copy text</button>
+    </div>
+    <span id="copied" role="status"></span>
+  </div>
+  <div class="direct"><span>Direct line:</span><a href="tel:+${digits}">${phone}</a></div>
+</div>`;
+}
+
+function renderContact(entry, pageWaUrl) {
+  const p = entry.data;
+  const shots = getShots(entry);
+  const sections = p.sections || [];
+  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
+
+  return (
+    renderHero(entry, pageWaUrl) +
+    renderBreadcrumb(entry) +
+    `<section class="wrap enquiry" id="enquiry">
+      <div class="welcome">
+        <h2>Share what you are planning</h2>
+        <p>${inline(p.intro?.[1] || p.description)}</p>
+        ${shots[1] ? `<figure class="side-photo">${renderPicture(shots[1], { isHero: false, fallbackAlt: p.h1 })}</figure>` : ''}
+      </div>
+      ${renderForm(pageWaUrl)}
+    </section>` +
+    sections
+      .map((sec, idx) => renderStorySection(sec, idx, null, anchors[idx], { band: 'surface-paper' }))
+      .join('') +
+    renderFaq(entry) +
+    renderClosing(entry, pageWaUrl)
+  );
+}
+
 function renderAreaCard(area) {
   const shots = getShots({ kind: 'location', route: `/locations/${area.slug}/` });
-  const badgeCls = area.isOutsideCoct ? 'badge warn' : 'badge';
-  const badgeTxt = area.isOutsideCoct ? 'Outside CoCT' : 'City of Cape Town';
   return `<a class="area-card" href="/locations/${esc(area.slug)}/">
     ${shots[0] ? `<div class="card-media">${renderPicture(shots[0], { isHero: false, fallbackAlt: area.name })}</div>` : ''}
     <div class="card-body">
-      <div class="card-top"><span class="${badgeCls}">${esc(badgeTxt)}</span><span class="meta-small">${esc(area.airportDrive || '')}</span></div>
       <h3>${esc(area.name)}</h3>
       <p>${inline(area.summary || area.description || '')}</p>
-      <dl class="card-facts">
-        <div><dt>Best season</dt><dd>${esc(area.seasonBest || 'Year-round')}</dd></div>
-        <div><dt>Setting</dt><dd>${esc(area.villaProfile || 'Curated venues')}</dd></div>
-      </dl>
-      <span class="card-link">View area guide ${arrow}</span>
+      <span class="text-link">Explore area</span>
     </div>
   </a>`;
+}
+
+function renderLocationsHub(entry, pageWaUrl) {
+  const p = entry.data;
+  const sections = p.sections || [];
+  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
+
+  return (
+    renderHero(entry, pageWaUrl) +
+    renderBreadcrumb(entry) +
+    `<section id="areas-grid" class="surface-paper pad"><div class="wrap">
+      <h2 class="section-title">Operating areas in Cape Town &amp; the Winelands</h2>
+      <div class="card-grid two-col">${areas.map(renderAreaCard).join('')}</div>
+    </div></section>` +
+    sections
+      .map((sec, idx) => renderStorySection(sec, idx, null, anchors[idx], { band: '' }))
+      .join('') +
+    renderFaq(entry) +
+    renderClosing(entry, pageWaUrl)
+  );
+}
+
+function renderLocationPage(entry, pageWaUrl) {
+  const a = entry.data;
+  const shots = getShots(entry);
+  const sections = a.sections || [];
+  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
+
+  const relatedServices = (a.moneyLinks || []).map(m => ({
+    title: m.label,
+    description: m.text,
+    href: m.href,
+  }));
+
+  const nearbyHtml = a.nearby?.length
+    ? `<section class="surface-linen pad"><div class="wrap">
+        <h2 class="section-title">Other operating areas</h2>
+        <div class="related-grid">${a.nearby
+          .map(n => {
+            const target = areaBySlug.get(n.slug);
+            return `<a class="related-item" href="/locations/${esc(n.slug)}/">
+              <h3>${esc(n.label || target?.name || n.slug)}</h3>
+              <p>${inline(n.note || target?.summary || '')}</p>
+              <span class="text-link">Explore area</span>
+            </a>`;
+          })
+          .join('')}</div>
+      </div></section>`
+    : '';
+
+  return (
+    renderHero(entry, pageWaUrl) +
+    renderBreadcrumb(entry) +
+    (a.intro?.length > 1
+      ? `<section class="surface-paper pad"><div class="wrap split"><div class="side"><h2>Setting &amp; scope</h2></div><div class="prose">${a.intro.slice(1).map(t => `<p class="large-lead">${inline(t)}</p>`).join('')}</div></div></section>`
+      : '') +
+    sections
+      .map((sec, idx) => renderStorySection(sec, idx, idx === 0 ? shots[1] || null : null, anchors[idx], { band: '' }))
+      .join('') +
+    (relatedServices.length ? renderRelatedLinks('Related services', relatedServices, 'surface-paper') : '') +
+    nearbyHtml +
+    renderFaq(entry) +
+    renderClosing(entry, pageWaUrl)
+  );
 }
 
 function renderGuideCard(article) {
@@ -474,426 +632,89 @@ function renderGuideCard(article) {
   return `<a class="guide-card" href="/guides/${esc(article.slug)}/">
     ${shots[0] ? `<div class="card-media">${renderPicture(shots[0], { isHero: false, fallbackAlt: article.h1 })}</div>` : ''}
     <div class="card-body">
-      <div class="card-top"><span class="badge">${esc(article.category || 'Guide')}</span><span class="meta-small">${esc(article.readTime || '6 min read')}</span></div>
       <h3>${esc(article.h1 || article.title)}</h3>
       <p>${inline(article.summary || article.description || '')}</p>
-      <span class="card-link">Read guide ${arrow}</span>
+      <span class="text-link">Read note</span>
     </div>
   </a>`;
 }
 
-function renderForm() {
-  return `<div class="formbox">
-  <noscript><div class="noscript-box"><strong>JavaScript is turned off.</strong> You can message our Cape Town desk directly on WhatsApp at <a href="${WA_DEFAULT}" rel="noreferrer">${phone}</a> or call <a href="tel:+${digits}">${phone}</a>. Share your dates, group size, Cape Town area, and budget range in rand.</div></noscript>
-  <form id="brief-form" data-wa="${digits}" hidden>
-    <label>What are you planning?<select id="type"><option>General enquiry</option><option>Villa partnership</option><option>Corporate offsite</option><option>Private wellness retreat</option><option>Facilitated team day</option></select></label>
-    <label>Your name<input id="name" autocomplete="name" maxlength="75" required pattern=".*\\S.*" placeholder="Your full name"></label>
-    <label><span id="area-label">Venue or Cape Town area</span><input id="place" required maxlength="140" pattern=".*\\S.*" placeholder="e.g. Constantia, City Bowl, or still deciding"></label>
-    <div class="fields">
-      <label>Preferred dates<input id="dates" maxlength="80" placeholder="Dates or month"></label>
-      <label>Expected guests<input type="number" inputmode="numeric" min="1" id="guests" placeholder="If known"></label>
-    </div>
-    <label>Budget range in rand (optional)<input id="budget" maxlength="70" placeholder="Total or per person (ZAR)"></label>
-    <label>What matters most to you?<textarea id="notes" rows="3" maxlength="500" placeholder="Tell us about the space and your plans"></textarea></label>
-    <p class="form-hint">Your draft stays in this browser until you open WhatsApp. You choose when to send it. Under POPIA, keep health conditions, IDs, and sensitive details out of this first brief.</p>
-    <button class="button dark" type="submit">Prepare my message ${arrow}</button>
-  </form>
-  <div id="draft" hidden>
-    <strong>Review your message</strong>
-    <p id="message"></p>
-    <a id="send" class="button dark" rel="noreferrer">Open WhatsApp ${arrow}</a>
-    <button type="button" id="copy">Copy brief</button>
-    <span id="copied" role="status"></span>
-  </div>
-  <div class="direct"><span>${esc(contactLabel)}</span>${directWa}<a href="tel:+${digits}">${phone}</a></div>
-</div>`;
-}
-
-function renderStorySection(sec, idx, shot, anchorId, { isOffsiteDay = false, band = '' } = {}) {
-  const body = isOffsiteDay
-    ? renderOffsiteTabs(sec.blocks, anchorId)
-    : (sec.blocks || []).map(renderBlock).join('');
-  const reverse = idx % 2 === 1 && shot ? ' reverse' : '';
-  return `<section id="${esc(anchorId)}" class="story ${band} pad"><div class="wrap split${reverse}">
-  <div class="side">${labelTag(sec.label || '')}<h2>${esc(sec.title)}</h2>${shot ? renderPicture(shot, { isHero: false }) : ''}</div>
-  <div class="prose">${body}</div>
-</div></section>`;
-}
-
-function renderHome(entry) {
-  const p = entry.data;
-  const shots = getShots(entry);
-  const sections = p.sections || [];
-  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const jumps = [
-    ...sections.map((s, idx) => ({ id: anchors[idx], label: s.label || s.title.split(' ').slice(0, 3).join(' ') })),
-    ...(areas.length ? [{ id: 'areas-preview', label: 'Areas' }] : []),
-    ...(articles.length ? [{ id: 'guides-preview', label: 'Guides' }] : []),
-    ...(p.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-
-  // Home 3-path showcase (from section index 1 per legacy structure, or fallback gracefully)
-  const pathSection = sections[1];
-  let pathHtml = '';
-  if (pathSection) {
-    const [lead, ...choices] = groupByH3(pathSection.blocks);
-    const tileOrder = choices.length >= 3 ? [1, 0, 2] : choices.map((_, i) => i);
-    const routeTargets = ['/villa-partners/', '/corporate-retreats/', '/private-wellness-retreats/'];
-    const tileLabels = ['Villa partners', 'Corporate retreats', 'Private retreats'];
-    pathHtml = `<section id="${esc(anchors[1])}" class="pad"><div class="wrap">
-      <div class="section-head"><div>${labelTag('Choose your route')}<h2>${esc(pathSection.title)}</h2></div>${(lead || []).map(renderBlock).join('')}</div>
-      <div class="tiles">${tileOrder
-        .map((k, pos) => {
-          const grp = choices[k] || [];
-          const [heading, ...rest] = grp;
-          const tileShot = shots[k + 1] || shots[1] || null;
-          return `<article><a href="${routeTargets[k] || '/contact/'}" class="tile">${tileShot ? renderPicture(tileShot, { isHero: false }) : ''}<span class="tilelink">0${pos + 1} &nbsp;/&nbsp; ${esc(tileLabels[k] || 'Explore')}${arrow}</span></a>${heading ? renderBlock(heading) : ''}${rest.map(renderBlock).join('')}</article>`;
-        })
-        .join('')}</div>
-    </div></section>`;
-  }
-
-  const areasPreview = areas.length
-    ? `<section id="areas-preview" class="surface-mist pad"><div class="wrap">
-        <div class="section-head"><div>${labelTag('Where we work')}<h2>Four distinct Cape Town <em>settings.</em></h2></div><p>Compare airport drive times, wind shelter, and municipal boundaries before shortlisting a venue. <a href="/locations/">Compare all areas</a>.</p></div>
-        <div class="card-grid two-col">${areas.map(renderAreaCard).join('')}</div>
-      </div></section>`
-    : '';
-
-  const featuredSlugs = [
-    'corporate-retreat-cost-cape-town',
-    'cape-town-retreat-venues-vs-villas',
-    'small-group-indoor-team-building-cape-town',
-  ];
-  const featuredGuides = featuredSlugs.map(s => articleBySlug.get(s)).filter(Boolean);
-  const guidesToDisplay = featuredGuides.length ? featuredGuides : articles.slice(0, 3);
-  const guidesPreview = guidesToDisplay.length
-    ? `<section id="guides-preview" class="pad"><div class="wrap">
-        <div class="section-head"><div>${labelTag('Planning guides')}<h2>Practical notes before you <em>book.</em></h2></div><p>Illustrative budgets in rand, municipal rules, and indoor winter ideas. <a href="/guides/">Browse all ${articles.length} guides</a>.</p></div>
-        <div class="card-grid three-col">${guidesToDisplay.map(renderGuideCard).join('')}</div>
-      </div></section>`
-    : '';
-
-  return (
-    renderHero(entry) +
-    renderSubbar(entry, jumps) +
-    renderStatsBand(p.quickStats) +
-    pathHtml +
-    (p.intro?.length > 1
-      ? `<section class="surface-mist"><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag('A calm alternative to juggling suppliers')}</div><div class="lede-copy">${p.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    (sections[0] ? renderStorySection(sections[0], 0, shots[4] || null, anchors[0], { band: '' }) : '') +
-    (sections[2] ? renderStorySection(sections[2], 2, null, anchors[2], { band: 'ink-band' }) : '') +
-    areasPreview +
-    (sections[3] ? renderStorySection(sections[3], 3, null, anchors[3], { band: 'surface-paper' }) : '') +
-    guidesPreview +
-    renderFaq(entry) +
-    renderClosing(entry)
-  );
-}
-
-function renderCore(entry) {
-  const p = entry.data;
-  const shots = getShots(entry);
-  const sections = p.sections || [];
-  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const jumps = [
-    ...sections.map((s, idx) => ({ id: anchors[idx], label: s.label || s.title.split(' ').slice(0, 3).join(' ') })),
-    ...(p.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-
-  return (
-    renderHero(entry) +
-    renderSubbar(entry, jumps) +
-    renderStatsBand(p.quickStats) +
-    (p.intro?.length > 1
-      ? `<section><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag('Retreat Partners · Cape Town')}</div><div class="lede-copy">${p.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    sections
-      .map((sec, idx) => {
-        const band = idx === 1 ? 'ink-band' : idx % 2 === 0 ? 'surface-mist' : '';
-        const shotIdx = idx === 0 ? 1 : idx === 2 ? 2 : -1;
-        const shot = shotIdx > 0 && shots[shotIdx] ? shots[shotIdx] : null;
-        const isOffsite = entry.slug === 'corporate-retreats' && idx === 1;
-        return renderStorySection(sec, idx, shot, anchors[idx], { isOffsiteDay: isOffsite, band });
-      })
-      .join('') +
-    (p.related?.length ? renderRelatedCards('Continue planning', 'Related pages', p.related, '') : '') +
-    renderFaq(entry) +
-    renderClosing(entry)
-  );
-}
-
-function renderContact(entry) {
-  const p = entry.data;
-  const shots = getShots(entry);
-  const sections = p.sections || [];
-  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const jumps = [
-    { id: 'brief', label: 'Brief builder' },
-    ...sections.map((s, idx) => ({ id: anchors[idx], label: s.label || s.title.split(' ').slice(0, 3).join(' ') })),
-    ...(p.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-
-  return (
-    renderSubbar(entry, jumps) +
-    `<section class="wrap enquiry" id="brief">
-      <div class="welcome">
-        ${labelTag(entry.eyebrow)}
-        ${renderHeadline(entry)}
-        <p>${inline(p.intro?.[0] || p.description)}</p>
-        ${renderPicture(shots[0], { isHero: true, fallbackAlt: p.h1 })}
-      </div>
-      ${renderForm()}
-    </section>` +
-    (p.intro?.length > 1
-      ? `<section class="surface-mist"><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag('Before you message')}</div><div class="lede-copy">${p.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    sections
-      .map((sec, idx) => {
-        const band = idx === 1 ? 'ink-band' : idx % 2 === 0 ? '' : 'surface-mist';
-        const shot = idx === 1 && shots[1] ? shots[1] : null;
-        return renderStorySection(sec, idx, shot, anchors[idx], { band });
-      })
-      .join('') +
-    renderFaq(entry) +
-    renderClosing(entry)
-  );
-}
-
-function renderLocationsHub(entry) {
-  const p = entry.data;
-  const sections = p.sections || [];
-  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const jumps = [
-    { id: 'areas-grid', label: 'All areas' },
-    ...(p.comparisonTable ? [{ id: 'comparison', label: 'Compare' }] : []),
-    ...sections.map((s, idx) => ({ id: anchors[idx], label: s.label || s.title.split(' ').slice(0, 3).join(' ') })),
-    ...(p.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-
-  return (
-    renderHero(entry) +
-    renderSubbar(entry, jumps) +
-    renderStatsBand(p.quickStats) +
-    (p.intro?.length > 1
-      ? `<section><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag('Regional overview')}</div><div class="lede-copy">${p.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    `<section id="areas-grid" class="surface-mist pad"><div class="wrap">
-      <div class="section-head"><div>${labelTag('Explore by region')}<h2>Cape Town &amp; Winelands <em>areas.</em></h2></div><p>Each region carries distinct drive times, wind shelter, and municipal venue rules.</p></div>
-      <div class="card-grid two-col">${areas.map(renderAreaCard).join('')}</div>
-    </div></section>` +
-    (p.comparisonTable
-      ? `<section id="comparison" class="pad"><div class="wrap"><div class="section-head"><div>${labelTag('Side-by-side comparison')}<h2>Suburb suitability <em>matrix.</em></h2></div><p>Scroll horizontally on smaller screens to compare municipal status, drive times, and fallback options.</p></div>${renderTable(p.comparisonTable)}</div></section>`
-      : '') +
-    sections
-      .map((sec, idx) => renderStorySection(sec, idx, null, anchors[idx], { band: idx % 2 === 0 ? 'ink-band' : 'surface-mist' }))
-      .join('') +
-    renderFaq(entry) +
-    renderClosing(entry)
-  );
-}
-
-function renderLocationPage(entry) {
-  const a = entry.data;
-  const shots = getShots(entry);
-  const sections = a.sections || [];
-  const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const jumps = [
-    ...sections.map((s, idx) => ({ id: anchors[idx], label: s.label || s.title.split(' ').slice(0, 3).join(' ') })),
-    ...(a.nearby?.length ? [{ id: 'nearby-areas', label: 'Nearby areas' }] : []),
-    ...(a.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-
-  const factItems = a.quickStats?.length
-    ? a.quickStats
-    : [
-        { value: a.airportDrive || '—', label: 'From CPT airport' },
-        { value: a.isOutsideCoct ? 'Outside CoCT' : 'City of Cape Town', label: 'Municipality', note: a.municipality },
-        { value: a.seasonBest || 'Year-round', label: 'Best season' },
-        { value: a.villaProfile || 'Curated venues', label: 'Typical profile' },
-      ];
-
-  const municipalityNotice = a.isOutsideCoct
-    ? `<div class="wrap notice-wrap">${renderCallout({
-        tone: 'warn',
-        label: 'Municipal boundary notice',
-        title: `${a.name} sits outside the City of Cape Town`,
-        text: `${a.municipality || 'Stellenbosch and Drakenstein'} municipal rules, transport transfers, and supplier call-out rates apply. We quote Winelands programmes separately from Cape Town city itineraries.`,
-      })}</div>`
-    : '';
-
-  const guideItems = (a.guides || [])
-    .map(g => {
-      const full = articleBySlug.get(g.slug);
-      return {
-        label: full?.category || 'Guide',
-        title: g.title || full?.h1 || g.slug,
-        description: g.note || full?.summary || '',
-        href: `/guides/${g.slug}/`,
-        linkText: 'Read guide',
-      };
-    });
-
-  const serviceItems = (a.moneyLinks || []).map(m => ({
-    label: 'Service',
-    title: m.label,
-    description: m.text,
-    href: m.href,
-    linkText: 'Explore service',
-  }));
-
-  const nearbyHtml = a.nearby?.length
-    ? `<section id="nearby-areas" class="surface-mist pad"><div class="wrap">
-        <div class="section-head"><div>${labelTag('Compare nearby areas')}<h2>Consider these <em>alternatives.</em></h2></div><p><a href="/locations/">View all Cape Town &amp; Winelands areas</a>.</p></div>
-        <div class="card-grid ${a.nearby.length >= 3 ? 'three-col' : 'two-col'}">${a.nearby
-          .map(n => {
-            const target = areaBySlug.get(n.slug);
-            return `<a class="nearby-card" href="/locations/${esc(n.slug)}/"><div class="card-body">
-              <span class="badge${target?.isOutsideCoct ? ' warn' : ''}">${esc(target?.airportDrive || 'Area guide')}</span>
-              <h3>${esc(n.label || target?.name || n.slug)}</h3>
-              <p>${inline(n.note || target?.summary || '')}</p>
-              <span class="card-link">Explore area ${arrow}</span>
-            </div></a>`;
-          })
-          .join('')}</div>
-      </div></section>`
-    : '';
-
-  return (
-    renderHero(entry) +
-    renderSubbar(entry, jumps) +
-    renderStatsBand(factItems) +
-    municipalityNotice +
-    (a.intro?.length > 1
-      ? `<section><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag(a.municipality || 'Area briefing')}</div><div class="lede-copy">${a.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    sections
-      .map((sec, idx) =>
-        renderStorySection(sec, idx, idx === 0 ? shots[1] || null : null, anchors[idx], {
-          band: idx === 1 ? 'ink-band' : idx % 2 === 0 ? 'surface-mist' : '',
-        }),
-      )
-      .join('') +
-    (serviceItems.length ? renderRelatedCards('Plan in ' + (a.name || 'this area'), 'Services', serviceItems, '') : '') +
-    (guideItems.length ? renderRelatedCards('Helpful planning guides', 'Further reading', guideItems, 'surface-paper') : '') +
-    nearbyHtml +
-    renderFaq(entry) +
-    renderClosing(entry)
-  );
-}
-
-function renderGuidesHub(entry) {
+function renderGuidesHub(entry, pageWaUrl) {
   const p = entry.data;
   const groups = p.groups?.length
     ? p.groups
-    : [{ title: 'All Cape Town planning guides', description: '', slugs: articles.map(a => a.slug) }];
-  const jumps = [
-    ...groups.map((g, i) => ({ id: `group-${i}`, label: g.title })),
-    ...(p.faq?.length ? [{ id: 'questions', label: 'FAQ' }] : []),
-  ];
-  const serviceRouting = [
-    { label: 'Commercial', title: 'Corporate retreats', description: 'Turnkey 1–3 day offsites with hybrid AV checks and fallback rooms.', href: '/corporate-retreats/' },
-    { label: 'Weekday', title: 'Team days', description: 'Single-day facilitated programmes for local Cape Town teams.', href: '/programmes/' },
-    { label: 'B2B Partners', title: 'Villa partners', description: 'White-label wellness and guest services for managed properties.', href: '/villa-partners/' },
-    { label: 'Private', title: 'Private wellness retreats', description: 'Private yoga, movement, and shared meals at approved venues.', href: '/private-wellness-retreats/' },
-  ];
+    : [{ title: 'Operational notes', description: '', slugs: articles.map(a => a.slug) }];
 
   return (
-    renderHero(entry) +
-    renderSubbar(entry, jumps) +
-    (p.intro?.length > 1
-      ? `<section><div class="wrap lede pad"><div class="lede-mark">${mark}${labelTag('Editorial library')}</div><div class="lede-copy">${p.intro.slice(1).map(t => `<p>${inline(t)}</p>`).join('')}</div></div></section>`
-      : '') +
-    `<section class="surface-mist pad"><div class="wrap">${groups
-      .map((g, idx) => {
+    renderHero(entry, pageWaUrl) +
+    renderBreadcrumb(entry) +
+    `<section class="surface-paper pad"><div class="wrap">${groups
+      .map(g => {
         const list = (g.slugs || []).map(s => articleBySlug.get(s)).filter(Boolean);
-        return `<div class="guide-group" id="group-${idx}">
-          <div class="guide-group-head">${labelTag(`0${idx + 1} · Stage`)}<h2>${esc(g.title)}</h2>${g.description ? `<p>${inline(g.description)}</p>` : ''}</div>
+        return `<div class="guide-group">
+          <div class="guide-group-head"><h2>${esc(g.title)}</h2>${g.description ? `<p>${inline(g.description)}</p>` : ''}</div>
           <div class="card-grid two-col">${list.map(renderGuideCard).join('')}</div>
         </div>`;
       })
       .join('')}</div></section>` +
-    renderRelatedCards('Turn research into a Cape Town plan', 'Core services', serviceRouting, '') +
     renderFaq(entry) +
-    renderClosing(entry)
+    renderClosing(entry, pageWaUrl)
   );
 }
 
-function renderGuideArticle(entry) {
+function renderGuideArticle(entry, pageWaUrl) {
   const g = entry.data;
-  const shots = getShots(entry);
   const sections = g.sections || [];
   const anchors = sections.map((s, idx) => s.id || slugify(s.title) || `section-${idx}`);
-  const midIdx = Math.max(0, Math.floor(sections.length / 2) - 1);
-  const metaOverride = seoMeta[entry.route] || {};
-  const authorName = metaOverride.author || g.author || 'Retreat Partners Cape Town Planning Desk';
-  const updatedDate = metaOverride.dateModified || g.updated || DEFAULT_MODIFIED;
 
-  const tocHtml = `<nav class="toc" aria-label="On this page"><span class="toc-label">In this guide</span><ol>${sections
-    .map((s, idx) => `<li><a href="#${esc(anchors[idx])}">${esc(s.label || s.title)}</a></li>`)
-    .join('')}${g.faq?.length ? '<li><a href="#questions">Frequently asked questions</a></li>' : ''}</ol></nav>`;
+  const tocHtml = `<nav class="toc" aria-label="On this page"><span class="toc-label">Contents</span><ol>${sections
+    .map((s, idx) => `<li><a href="#${esc(anchors[idx])}">${esc(s.title)}</a></li>`)
+    .join('')}${g.faq?.length ? '<li><a href="#questions">Common questions</a></li>' : ''}</ol></nav>`;
 
   const relatedGuideItems = (g.relatedGuides || [])
     .map(slug => articleBySlug.get(slug))
     .filter(Boolean)
     .map(a => ({
-      label: a.category || 'Guide',
       title: a.h1 || a.title,
       description: a.summary || a.description,
       href: `/guides/${a.slug}/`,
-      linkText: 'Read guide',
     }));
 
   const relatedLocItems = (g.relatedLocations || [])
     .map(slug => areaBySlug.get(slug))
     .filter(Boolean)
     .map(a => ({
-      label: a.isOutsideCoct ? 'Outside CoCT' : 'Cape Town',
       title: a.name,
       description: a.summary || a.description,
       href: `/locations/${a.slug}/`,
-      linkText: 'View area',
     }));
 
   return (
-    renderSubbar(entry, []) +
-    `<article>
-      <header class="article-hero"><div class="wrap article-head">
-        <div>
-          <div class="article-meta"><span class="badge">${esc(g.category || 'Guide')}</span><span class="meta-small">${esc(g.readTime || '7 min read')}</span></div>
-          ${renderHeadline(entry)}
-          <p class="article-lead">${inline(g.intro?.[0] || g.description)}</p>
-          <div class="author-row"><span>By <strong>${esc(authorName)}</strong></span><span>Updated <time datetime="${esc(updatedDate)}">${esc(updatedDate)}</time></span></div>
-        </div>
-        ${shots[0] ? `<div class="article-cover">${renderPicture(shots[0], { isHero: true, fallbackAlt: g.h1 })}</div>` : ''}
-      </div></header>
-      <div class="wrap pad article-layout">
+    renderHero(entry, pageWaUrl, { secondary: '<a class="secondary-link" href="/guides/">All guides</a>' }) +
+    renderBreadcrumb(entry) +
+    `<article class="surface-paper pad">
+      <div class="wrap article-layout">
         ${tocHtml}
         <div class="article-body prose">
-          ${g.keyTakeaway ? renderCallout({ label: 'Key takeaway', text: g.keyTakeaway }, 'takeaway') : ''}
+          ${g.keyTakeaway ? `<aside class="callout"><p>${inline(g.keyTakeaway)}</p></aside>` : ''}
           ${(g.intro || []).slice(1).map(t => `<p>${inline(t)}</p>`).join('')}
           ${sections
             .map(
               (sec, idx) =>
-                `<section id="${esc(anchors[idx])}"><h2>${esc(sec.title)}</h2>${(sec.blocks || []).map(renderBlock).join('')}</section>` +
-                (idx === midIdx && g.midCallout
-                  ? `<div class="mid-cta">${renderCallout({ ...g.midCallout, tone: 'cta' })}</div>`
-                  : ''),
+                `<section id="${esc(anchors[idx])}"><h2>${esc(sec.title)}</h2>${(sec.blocks || []).map(renderBlock).join('')}</section>`,
             )
             .join('')}
         </div>
       </div>
     </article>` +
-    (relatedGuideItems.length ? renderRelatedCards('Related planning guides', 'Keep reading', relatedGuideItems, 'surface-mist') : '') +
-    (relatedLocItems.length ? renderRelatedCards('Explore matching Cape Town areas', 'Areas', relatedLocItems, '') : '') +
+    (relatedGuideItems.length ? renderRelatedLinks('Related operational notes', relatedGuideItems, '') : '') +
+    (relatedLocItems.length ? renderRelatedLinks('Operating areas', relatedLocItems, 'surface-linen') : '') +
     renderFaq(entry) +
-    renderClosing(entry)
+    renderClosing(entry, pageWaUrl)
   );
 }
 
 const cleanTitle = s => plain(s).replace(/\.\s*$/, '').trim();
-
 const countWords = text => plain(text).split(/\s+/).filter(Boolean).length;
 
 function guideWordCount(g) {
@@ -903,7 +724,6 @@ function guideWordCount(g) {
     for (const b of sec.blocks || []) {
       if (b.text) parts.push(b.text);
       if (Array.isArray(b.items)) parts.push(...b.items);
-      if (Array.isArray(b.rows)) parts.push(...b.rows.flat());
     }
   }
   for (const f of g.faq || []) parts.push(f.q || '', f.a || '');
@@ -932,7 +752,7 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
     : { '@type': 'ImageObject', url: heroFile };
   const datePublished = override.datePublished || DEFAULT_PUBLISHED;
   const dateModified = override.dateModified || p.updated || DEFAULT_MODIFIED;
-  const defaultAuthor = override.author || p.author || seoMeta._defaults?.author || 'Retreat Partners Cape Town Planning Desk';
+  const defaultAuthor = override.author || p.author || seoMeta._defaults?.author || 'Retreat Partners Cape Town';
 
   const org = {
     '@type': 'Organization',
@@ -948,7 +768,6 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
       contactType: 'customer service',
       telephone: phone,
       availableLanguage: ['en-ZA', 'en'],
-      description: 'Interim International WhatsApp desk until a local +27 South Africa line is issued.',
     },
     areaServed: [
       {
@@ -958,7 +777,7 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
       },
       {
         '@type': 'AdministrativeArea',
-        name: 'Cape Winelands (Stellenbosch & Drakenstein Municipalities — outside City of Cape Town)',
+        name: 'Cape Winelands (Stellenbosch & Franschhoek)',
         containedInPlace: { '@type': 'AdministrativeArea', name: 'Western Cape, South Africa' },
       },
     ],
@@ -1017,9 +836,7 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
       entry.kind === 'location'
         ? {
             '@type': 'AdministrativeArea',
-            name: entry.data.isOutsideCoct
-              ? `${entry.data.name} (outside City of Cape Town)`
-              : `${entry.data.name}, City of Cape Town`,
+            name: `${entry.data.name}, Western Cape`,
             containedInPlace: {
               '@type': 'AdministrativeArea',
               name: 'Western Cape, South Africa',
@@ -1077,7 +894,7 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
       description,
       image: heroImageObj,
       inLanguage: 'en-ZA',
-      articleSection: override.articleSection || p.category || 'Planning Guides',
+      articleSection: override.articleSection || p.category || 'Operations',
       wordCount: guideWordCount(p),
       datePublished,
       dateModified,
@@ -1100,62 +917,58 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
     });
   }
 
-  if (Array.isArray(override.schemaExtra)) {
-    graph.push(...override.schemaExtra);
-  }
-
   const structured = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
   const fontPreloads = ['newsreader', 'italic', 'dm-sans']
     .map(f => `<link rel="preload" href="/assets/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
     .join('');
 
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c2125">
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161b19">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}">${robots ? `<meta name="robots" content="${esc(robots)}">` : ''}
 <meta property="og:site_name" content="Retreat Partners"><meta property="og:type" content="${entry.kind === 'guide' ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(heroFile)}"><meta property="og:image:alt" content="${esc(heroAlt)}"><meta property="og:url" content="${esc(canonical)}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${structured}</script><link rel="icon" href="/assets/mark.svg">${fontPreloads}<style>${inlineCss}</style><script src="/assets/site.js?v=${versions['site.js']}" defer></script>
-<noscript><style>.mast{position:relative;background:var(--ink)}.bar{flex-wrap:wrap}.bar nav{display:flex;position:static;flex-wrap:wrap;gap:0 16px;background:transparent;color:inherit;padding:0;width:100%}.bar .button.small{display:none}</style></noscript>`;
+<noscript><style>.mast{position:relative;background:var(--forest)}.bar{flex-wrap:wrap}.bar nav{display:flex;position:static;flex-wrap:wrap;gap:0 16px;background:transparent;color:inherit;padding:0;width:100%}.bar .button.small{display:none}</style></noscript>`;
 }
 
-function renderFooter() {
+function renderFooter(pageWaUrl) {
   const locationLinks = areas.length
-    ? `<a href="/locations/">All areas</a>${areas.map(a => `<a href="/locations/${esc(a.slug)}/">${esc(a.name)}</a>`).join('')}`
+    ? `<a href="/locations/">All areas</a>${areas.map(a => `<a href="/locations/${esc(a.slug)}/">${esc(a.navLabel || a.name)}</a>`).join('')}`
     : '';
   const guideLinks = articles.length
-    ? `<a href="/guides/">All planning guides</a>${articles.map(g => `<a href="/guides/${esc(g.slug)}/">${esc(g.navLabel || g.h1)}</a>`).join('')}`
+    ? `<a href="/guides/">All notes</a>${articles.map(g => `<a href="/guides/${esc(g.slug)}/">${esc(g.navLabel || g.h1)}</a>`).join('')}`
     : '';
 
   return `<footer><div class="wrap">
   <div class="foot">
     <div>
       <div class="foot-brand">${logo}</div>
-      <p class="foot-tag">Single-lead corporate offsites, team days, villa wellness &amp; private retreats in Cape Town.</p>
-      <span class="label">Services</span>
+      <p class="foot-tag">Your Retreat. Our Operation. Customized ground operations in Cape Town for retreat organizers, companies, coaches and hospitality partners.</p>
+      <span class="foot-heading">Capabilities &amp; Audiences</span>
       <nav aria-label="Services">
+        <a href="/programmes/">What We Do</a>
         <a href="/corporate-retreats/">Corporate retreats</a>
-        <a href="/programmes/">Team days</a>
-        <a href="/villa-partners/">Villa partners</a>
-        <a href="/private-wellness-retreats/">Private retreats</a>
+        <a href="/villa-partners/">Agencies &amp; villa partners</a>
+        <a href="/private-wellness-retreats/">Wellness &amp; fitness leaders</a>
       </nav>
     </div>
     <div>
-      <span class="label">Locations</span>
+      <span class="foot-heading">Locations</span>
       <nav aria-label="Locations">${locationLinks}</nav>
     </div>
     <div>
-      <span class="label">Planning guides</span>
+      <span class="foot-heading">Operational Notes</span>
       <nav aria-label="Guides">${guideLinks}</nav>
     </div>
     <div>
-      <span class="label">Company &amp; desk</span>
-      <nav aria-label="Company"><a href="/our-team/">How we work</a><a href="/contact/">Contact &amp; enquiry</a></nav>
+      <span class="foot-heading">Company</span>
+      <nav aria-label="Company"><a href="/our-team/">About Us</a><a href="/contact/">Contact</a></nav>
       <address>${DESK}</address>
-      <div class="desk-links"><a href="tel:+${digits}">${phone}</a>${directWa}</div>
+      <div class="desk-links"><a href="tel:+${digits}">${phone}</a><a href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
     </div>
   </div>
   <div class="fine">
     <span>© Retreat Partners</span>
-    <details><summary>Privacy &amp; imagery</summary><p>Our enquiry tool prepares a draft on this device. Opening WhatsApp shares that draft with WhatsApp under its <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. Only messages you choose to send reach us. Under POPIA, keep sensitive or health details out of initial briefs. Our international desk may process messages outside South Africa. Use our enquiry number for access or deletion requests. Editorial visuals are illustrations of settings and activities, separate from any confirmed venue or supplier. Guests arrange accommodation directly unless a written scope states otherwise.</p></details>
-    <a class="top-link" href="#top">Back to top <span class="up">${arrow}</span></a>
+    <details><summary>Privacy &amp; terms</summary><p>Our enquiry form prepares a message locally in your browser. Opening WhatsApp shares that draft with WhatsApp under its <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. Only messages you choose to send reach us. Retreat Partners provides customized operational services; we do not claim ownership of client venues or sell public retreat tickets.</p></details>
+    <a class="top-link" href="#top">Back to top</a>
   </div>
 </div></footer>`;
 }
@@ -1169,25 +982,19 @@ export function renderLlmsTxt(base) {
   const lines = [
     '# Retreat Partners — Cape Town, South Africa',
     '',
-    `> ${custom.summary || 'Single-lead retreat and offsite planning house in Cape Town, South Africa. Coordinates corporate offsites, weekday team days, white-label villa concierge wellness and private group retreats.'}`,
+    `> ${custom.summary || 'Your Retreat. Our Operation. Customized retreat planning, staffing, hospitality and ground operations in Cape Town.'}`,
     '',
-    '## Key Scope & Fact Boundaries',
-    '- Primary locale: en-ZA (British English). Currency: ZAR primary (indicative USD/EUR conversions labeled illustrative). Timezone: SAST (UTC+2).',
-    `- Current enquiry desk: ${contactLabel} ${phone} (interim international desk until a local +27 line is issued).`,
-    '- Municipal split: City of Cape Town (Camps Bay/Atlantic Seaboard, Constantia, City Bowl/Waterfront) vs outside City of Cape Town (Cape Winelands — Stellenbosch & Franschhoek — quoted separately under Stellenbosch/Drakenstein rules).',
-    '- Accommodation & flights: Guests arrange accommodation directly unless a written scope explicitly includes them. Retreat Partners does not claim ownership or exclusive management of Cape Town villas or venues.',
-    '- No public ticketed retreats: Private groups and company teams only.',
-    '- Editorial imagery: Editorial illustrations of settings and activities, not photographs of named client properties or staff.',
+    '## Positioning',
     ...(custom.notes || []).map(n => `- ${n}`),
   ];
 
   if (Array.isArray(custom.facts) && custom.facts.length) {
-    lines.push('', '## Key Quotable Facts', ...custom.facts.map(f => `- ${f}`));
+    lines.push('', '## Key Facts', ...custom.facts.map(f => `- ${f}`));
   }
 
   lines.push(
     '',
-    '## Core Services & Pages',
+    '## Core Pages',
     ...entries
       .filter(e => ['home', 'core', 'contact'].includes(e.kind))
       .map(e => `- [${cleanTitle(e.navName)}](${base}${e.route}): ${plain(e.data.description)}`),
@@ -1195,17 +1002,15 @@ export function renderLlmsTxt(base) {
 
   if (locationsData.hub) {
     lines.push('', '## Locations');
-    lines.push(`- [Cape Town & Winelands Areas](${base}/locations/): ${plain(locationsData.hub.description)}`);
+    lines.push(`- [Cape Town & Winelands](${base}/locations/): ${plain(locationsData.hub.description)}`);
     for (const a of areas) {
-      lines.push(
-        `- [${cleanTitle(a.name)}](${base}/locations/${a.slug}/): ${a.isOutsideCoct ? '(Outside CoCT) ' : ''}${plain(a.summary || a.description)}`,
-      );
+      lines.push(`- [${cleanTitle(a.name)}](${base}/locations/${a.slug}/): ${plain(a.summary || a.description)}`);
     }
   }
 
   if (guidesData.hub) {
-    lines.push('', '## Planning Guides');
-    lines.push(`- [Planning Guides Hub](${base}/guides/): ${plain(guidesData.hub.description)}`);
+    lines.push('', '## Operational Notes');
+    lines.push(`- [Operational Notes Hub](${base}/guides/): ${plain(guidesData.hub.description)}`);
     for (const g of articles) {
       lines.push(`- [${cleanTitle(g.h1 || g.title)}](${base}/guides/${g.slug}/): ${plain(g.summary || g.description)}`);
     }
@@ -1215,7 +1020,7 @@ export function renderLlmsTxt(base) {
     '',
     '## Contact & Technical',
     `- Website: ${base}/`,
-    `- Enquiry builder (local-only, POPIA-aware): ${base}/contact/`,
+    `- Enquiry: ${base}/contact/`,
     `- ${contactLabel}: ${phone}`,
     `- [XML Sitemap](${base}/sitemap.xml)`,
     `- [Robots](${base}/robots.txt)`,
@@ -1226,32 +1031,32 @@ export function renderLlmsTxt(base) {
 export function render(index, origin, versions, live, inlineCss = '') {
   const entry = entries[index];
   if (!entry) throw Error(`Unknown route index ${index}`);
+  const pageWaUrl = waUrlFor(origin + entry.route);
   let body;
   switch (entry.kind) {
     case 'home':
-      body = renderHome(entry);
+      body = renderHome(entry, pageWaUrl);
       break;
     case 'contact':
-      body = renderContact(entry);
+      body = renderContact(entry, pageWaUrl);
       break;
     case 'locations-hub':
-      body = renderLocationsHub(entry);
+      body = renderLocationsHub(entry, pageWaUrl);
       break;
     case 'location':
-      body = renderLocationPage(entry);
+      body = renderLocationPage(entry, pageWaUrl);
       break;
     case 'guides-hub':
-      body = renderGuidesHub(entry);
+      body = renderGuidesHub(entry, pageWaUrl);
       break;
     case 'guide':
-      body = renderGuideArticle(entry);
+      body = renderGuideArticle(entry, pageWaUrl);
       break;
     default:
-      body = renderCore(entry);
+      body = renderCore(entry, pageWaUrl);
   }
   const bodyCls = `page-${entry.kind} slug-${entry.slug || 'home'}`;
-  const floatLabel = entry.kind === 'contact' ? 'Prepare brief' : 'Enquire';
   return `<!doctype html>
 <html lang="en-ZA"><head>${renderMetadata(entry, origin, versions, live, inlineCss)}</head>
-<body id="top" class="${bodyCls}">${renderHeader(entry)}<main id="main">${body}</main>${renderFooter()}<a class="float" href="${contactUrlFor(entry)}" hidden>${floatLabel} ${arrow}</a></body></html>`;
+<body id="top" class="${bodyCls}">${renderHeader(entry)}<main id="main">${body}</main>${renderFooter(pageWaUrl)}<a class="wa-float" href="${pageWaUrl}" data-wa-float data-wa-digits="${digits}" target="_blank" rel="noopener noreferrer" aria-label="Message Retreat Partners on WhatsApp">${waIcon}<span>WhatsApp</span></a></body></html>`;
 }

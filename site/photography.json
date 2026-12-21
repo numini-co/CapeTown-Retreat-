@@ -1,32 +1,32 @@
 {
   "/": [
     {
-      "file": "cape-town-retreat-planner-hero.webp",
-      "alt": "Sheltered terrace with pool and yoga mats overlooking Camps Bay and the Twelve Apostles at sunset",
+      "file": "constantia-valley-estate-pavilion-hero.webp",
+      "alt": "Stone dining pavilion with a long prepared oak table overlooking Cape Town vineyards and mountain peaks",
+      "width": 1344,
+      "height": 756,
+      "mobile": "constantia-valley-estate-pavilion-hero-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "60% 48%"
+    },
+    {
+      "file": "private-chef-farm-to-table-cape-town.webp",
+      "alt": "Private chef plating fresh seasonal dishes onto stoneware beside a prepared retreat dining table",
+      "width": 1344,
+      "height": 756
+    },
+    {
+      "file": "cape-town-retreat-coordinator-hero.webp",
+      "alt": "Retreat coordinator preparing a timber-and-glass venue pavilion facing Cape Town mountains",
       "width": 1088,
-      "height": 612,
-      "mobile": "cape-town-retreat-planner-hero-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 612,
-      "focal": "62% 48%"
+      "height": 612
     },
     {
-      "file": "cape-town-villa-hosts.webp",
-      "alt": "Contemporary timber and stone coastal residence facade framed by indigenous Cape aloes",
-      "width": 512,
-      "height": 640
-    },
-    {
-      "file": "cape-town-offsite-room.webp",
-      "alt": "Long oak meeting table beside tall windows overlooking the Atlantic coastline",
-      "width": 512,
-      "height": 640
-    },
-    {
-      "file": "private-garden-yoga.webp",
-      "alt": "Two linen mats laid beneath an oak tree beside hillside vineyard rows",
-      "width": 512,
-      "height": 640
+      "file": "corporate-retreat-cape-town-hero.webp",
+      "alt": "Prepared oak meeting table beneath tall windows framing Table Mountain",
+      "width": 1088,
+      "height": 612
     },
     {
       "file": "retreat-courtyard.webp",
@@ -85,14 +85,14 @@
   ],
   "/private-wellness-retreats/": [
     {
-      "file": "private-wellness-cape-town-hero.webp",
-      "alt": "Two deck chairs with wool throws on a rocky Atlantic coast terrace at sunset",
-      "width": 1088,
-      "height": 612,
-      "mobile": "private-wellness-cape-town-hero-mobile.webp",
-      "mobileWidth": 510,
-      "mobileHeight": 612,
-      "focal": "58% 52%"
+      "file": "private-chef-farm-to-table-cape-town.webp",
+      "alt": "Private chef plating fresh seasonal dishes onto stoneware on a villa oak island",
+      "width": 1344,
+      "height": 756,
+      "mobile": "private-chef-farm-to-table-cape-town-mobile.webp",
+      "mobileWidth": 560,
+      "mobileHeight": 448,
+      "focal": "52% 46%"
     },
     {
       "file": "constantia-garden-terrace.webp",
