@@ -32,6 +32,18 @@ const WA_DEFAULT = waUrlFor('https://www.retreatpartners.co.za/');
 const mark = readFileSync('web/assets/mark.svg', 'utf8')
   .replace('#173d32', 'currentColor')
   .replace('<svg ', '<svg aria-hidden="true" ');
+
+const loadIcon = (name, cls = 'np-icon') => {
+  const file = `web/assets/icons/${name}.svg`;
+  if (!existsSync(file)) return '';
+  return readFileSync(file, 'utf8')
+    .replace(/<\?xml[^>]*\?>\s*/g, '')
+    .replace(/<svg\b[^>]*>/, `<svg class="${cls}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">`);
+};
+
+const CAP_ICONS = ['food', 'wellness', 'venues', 'transport', 'staffing', 'operations'];
+const PARTNER_ICONS = ['organizers', 'companies', 'agencies', 'coaches', 'villas'];
+const CONCEPT_ICONS = ['concept-wellness', 'concept-corporate', 'concept-fitness'];
 const waIcon =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>';
 const logo = '<a class="brand" href="/">' + mark + '<span>Retreat Partners</span></a>';
@@ -362,8 +374,8 @@ function renderHome(entry, pageWaUrl) {
       <div class="cap-list">
         ${(caps.items || [])
           .map(
-            item => `<article class="cap-item">
-              <h3>${esc(item.title)}</h3>
+            (item, idx) => `<article class="cap-item">
+              <div class="icon-row">${loadIcon(CAP_ICONS[idx] || 'operations')}<h3>${esc(item.title)}</h3></div>
               <p>${esc(item.text)}</p>
             </article>`,
           )
@@ -384,8 +396,8 @@ function renderHome(entry, pageWaUrl) {
       <div class="partner-list">
         ${(who.groups || [])
           .map(
-            g => `<div class="partner-row">
-              <h3>${esc(g.title)}</h3>
+            (g, idx) => `<div class="partner-row">
+              <div class="icon-row">${loadIcon(PARTNER_ICONS[idx] || 'organizers')}<h3>${esc(g.title)}</h3></div>
               <p>${esc(g.text)}</p>
             </div>`,
           )
@@ -409,7 +421,8 @@ function renderHome(entry, pageWaUrl) {
     <div class="concept-grid">
       ${(concepts.items || [])
         .map(
-          it => `<div class="concept-item">
+          (it, idx) => `<div class="concept-item">
+            <div class="icon-row">${loadIcon(CONCEPT_ICONS[idx] || 'wellness', 'np-icon lg')}</div>
             <h3>${esc(it.title)}</h3>
             <p>${esc(it.text)}</p>
           </div>`,
@@ -445,7 +458,7 @@ function renderHome(entry, pageWaUrl) {
     </div>
     <div class="prose">
       <p class="large-lead">${esc(ct.text)}</p>
-      <div class="inline-links">${(ct.links || []).map(l => `<a class="text-link" href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</div>
+      <div class="inline-links">${(ct.links || []).map((l, idx) => `<a class="text-link icon-link" href="${esc(l.href)}">${loadIcon(idx === 0 ? 'location' : 'operations', 'np-icon sm')}<span>${esc(l.label)}</span></a>`).join('')}</div>
     </div>
   </div></section>`;
 
@@ -522,7 +535,7 @@ function renderForm(pageWaUrl) {
     </div>
     <span id="copied" role="status"></span>
   </div>
-  <div class="direct"><span>Direct line:</span><a href="tel:+${digits}">${phone}</a></div>
+  <div class="direct"><span>Direct line:</span><a class="icon-link" href="tel:+${digits}">${loadIcon('phone', 'np-icon sm')}<span>${phone}</span></a></div>
 </div>`;
 }
 
@@ -556,7 +569,7 @@ function renderAreaCard(area) {
   return `<a class="area-card" href="/locations/${esc(area.slug)}/">
     ${shots[0] ? `<div class="card-media">${renderPicture(shots[0], { isHero: false, fallbackAlt: area.name })}</div>` : ''}
     <div class="card-body">
-      <h3>${esc(area.name)}</h3>
+      <div class="icon-row">${loadIcon('location', 'np-icon sm')}<h3>${esc(area.name)}</h3></div>
       <p>${inline(area.summary || area.description || '')}</p>
       <span class="text-link">Explore area</span>
     </div>
@@ -961,8 +974,8 @@ function renderFooter(pageWaUrl) {
     <div>
       <span class="foot-heading">Company</span>
       <nav aria-label="Company"><a href="/our-team/">About Us</a><a href="/contact/">Contact</a></nav>
-      <address>${DESK}</address>
-      <div class="desk-links"><a href="tel:+${digits}">${phone}</a><a href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+      <address class="icon-link">${loadIcon('location', 'np-icon sm')}<span>${DESK}</span></address>
+      <div class="desk-links"><a class="icon-link" href="tel:+${digits}">${loadIcon('phone', 'np-icon sm')}<span>${phone}</span></a><a href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
     </div>
   </div>
   <div class="fine">

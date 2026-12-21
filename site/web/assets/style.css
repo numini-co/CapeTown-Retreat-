@@ -253,6 +253,15 @@ a:hover{text-decoration-thickness:2px}
 .step-list li::before{content:counter(step,decimal-leading-zero);position:absolute;top:17px;left:0;font:400 20px/1.2 var(--serif);color:var(--bronze);font-variant-numeric:tabular-nums}
 .inline-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}
 
+/* Noun Project public-domain line icons (uniform editorial currentColor) */
+.np-icon{width:24px;height:24px;flex:none;color:var(--forest);display:inline-block}
+.np-icon.sm{width:17px;height:17px;opacity:.88}
+.np-icon.lg{width:28px;height:28px;margin-bottom:10px}
+.icon-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.icon-row h3{margin:0!important}
+.icon-link{display:inline-flex;align-items:center;gap:7px}
+footer .np-icon{color:var(--sand)}
+
 /* Section 3: Integrated Capabilities + Hospitality Photography */
 .cap-intro{max-width:66ch;margin-bottom:clamp(34px,4vw,52px)}
 .cap-intro h2{margin-bottom:14px}
