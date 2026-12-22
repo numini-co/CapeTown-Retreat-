@@ -316,6 +316,15 @@ function setupNavigation(nav) {
   ) {
     audience.value = suggested;
   }
+  // Deep links select fixed prompts. No text or guest details come from the URL.
+  const plan = params.get("plan");
+  if (plan === "series" && audience.value === "agencies") {
+    field("frequency").value = "Several departures";
+  }
+  if (plan === "access" && params.get("from") === "locations" && !field("goals").value) {
+    field("goals").value = "Please compare the step-free routes, vehicle stops and open access questions for two venues.";
+    field("goals").closest("label").hidden = false;
+  }
   if (params.get("from") === "chef") {
     form.querySelector('input[value="Chefs and catering"]').checked = true;
   }
@@ -366,7 +375,10 @@ function setupNavigation(nav) {
     copyStatus.textContent = "";
     open.removeAttribute("href");
     const agency = audience.value === "agencies";
-    const prompt = Object.hasOwn(guidance, audience.value)
+    const series = agency && ["Several departures", "Seasonal programme"].includes(field("frequency").value);
+    const prompt = series
+      ? "List each date or window and guest count. The draft will ask for the status, quote expiry, lead and backup for each departure. Leave out passenger names."
+      : Object.hasOwn(guidance, audience.value)
       ? guidance[audience.value]
       : "";
     if (hint.textContent !== prompt) hint.textContent = prompt;
@@ -418,6 +430,10 @@ function setupNavigation(nav) {
       notes: "Notes",
     }))
       add(label, values.get(key));
+    if (values.get("audience") === "agencies" &&
+        ["Several departures", "Seasonal programme"].includes(values.get("frequency"))) {
+      lines.push("Please show supplier holds, rate validity, release dates, proposed lead and backup for each departure.");
+    }
     lines.push(scopeSummary());
     message.textContent = lines.join("\n");
     const url = new URL(source);
@@ -774,7 +790,7 @@ function startHeroFilm(hero, control) {
     !/2g|3g/.test(connection?.effectiveType || "");
   function sync() {
     const use = allowed() && !failed;
-    hero.classList.toggle("still", !allowed());
+    hero.classList.toggle("still", !use);
     const stopped =
       control.getAttribute("aria-pressed") === "true" ||
       document.hidden ||
@@ -823,8 +839,10 @@ function startHeroFilm(hero, control) {
       hero.classList.add("has-film");
     }
   });
-  if (!("IntersectionObserver" in window) || !movie.canPlayType("video/mp4"))
+  if (!("IntersectionObserver" in window) || !movie.canPlayType("video/mp4")) {
+    hero.classList.add("still");
     return;
+  }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

@@ -110,6 +110,7 @@ button,summary,a {-webkit-tap-highlight-color:transparent}
   .hero .rc-motion[aria-pressed="true"] .rc-pause,.hero .rc-motion[aria-pressed="false"] .rc-play {display:none}
   .hero .rc-motion svg {width:18px;height:18px}
   .hero:not(.has-film) .rc-motion {display:none}
+  .hero.rc-film picture img {animation:none}
 }
 
 @media screen and (max-width:1080px) {
@@ -458,9 +459,11 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
   .team-images {gap:.72rem}
   .team-images figcaption {font-size:.83rem}
   .team-images strong {font-size:1.57rem}
+  .other-clients a {padding-block:1.25rem}
+}
+@media screen and (max-width:940px) {
   #run-sheet .day-photo {position:relative;top:auto;aspect-ratio:16/8}
   #run-sheet .day-mode {margin-bottom:.25rem}
-  .other-clients a {padding-block:1.25rem}
 }
 @media screen and (max-width:480px) {
   .team-images {gap:.5rem}
@@ -516,4 +519,15 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
   .source-check p,.source-check h3,.source-check h2 {color:#111!important}
   .source-layout,.comparison-pair {display:block}
   .source-check section{break-inside:avoid}
+}
+.rc-services .trade-jump {display:flex;width:fit-content;min-height:44px;align-items:center;gap:.65rem;margin-top:.9rem;font:550 1rem/1.35 var(--sans);color:inherit;text-underline-offset:.28em}
+.rc-services .trade-jump:focus-visible {outline-color:currentColor}
+.trade-series {margin-top:2.3rem;padding-top:1.5rem;border-top:1px solid #204a4066}
+.trade-series dl {margin:1.4rem 0}
+.trade-series dt {font-size:1rem;font-weight:650}
+.trade-series dd {margin:.4rem 0 0;font-size:1rem;line-height:1.55}
+.trade-series dl>div {display:block;padding:1rem 0}
+.trade-series .text-link {white-space:normal;line-height:1.55}
+@media screen and (max-width:680px) {
+  .rc-services .trade-jump {margin-top:.46rem;font-size:.94rem}
 }

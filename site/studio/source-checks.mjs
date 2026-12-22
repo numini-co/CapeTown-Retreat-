@@ -79,7 +79,7 @@ function accessComparison() {
     </div>
     <p class="venue-verdict"><strong>Recommendation for this brief</strong> Keep the meeting in one building. Add the garden visit only if the lower route and both vehicle stops work for the group. Otherwise keep the break on site.</p>
     <p class="source-note">Source check on ${date}. No availability, affiliation or access for a specific visit is implied.</p>
-    <a class="decision-link" href="/contact/?from=locations&amp;items=13#brief">Request a comparison for my group${icon('upRight',18)}</a>
+    <a class="decision-link" href="/contact/?from=locations&amp;plan=access#brief">Request a comparison for my group${icon('upRight',18)}</a>
     </div></section>`;
 }
 
