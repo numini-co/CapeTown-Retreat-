@@ -102,7 +102,7 @@ for (let i = 0; i < pages.length; i++) {
   descriptions.add(description);
   fragments.set(route, new Set([...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])));
   links.set(route, [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => new URL(match[1], base + route)).filter(link => link.origin === base));
-  if (route === '/contact/' && !html.includes('href="https://wa.me/' + digits + '"')) throw Error('Missing public chat link');
+  if (route === '/contact/' && !html.includes('id="direct-chat" href="https://wa.me/' + digits + '?text=Hello%20Retreat%20Partners%20Cape%20Town')) throw Error('Missing public chat link');
   if (html.includes('INSERT VERIFIED')) throw Error(`Unresolved placeholder on ${route}`);
   if (/>undefined</.test(html) || /"undefined"/.test(html)) throw Error(`Undefined value rendered on ${route}`);
   const h1Count = (html.match(/<h1[ >]/g) || []).length;
