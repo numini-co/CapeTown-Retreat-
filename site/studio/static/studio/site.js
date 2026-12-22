@@ -338,6 +338,17 @@ function setupNavigation(nav) {
   first.hidden = false;
 })();
 
+// Open the linked service before scrolling, including direct and history visits.
+function openServiceAnchor() {
+  if (!["#transport", "#experiences"].includes(location.hash)) return;
+  const section = document.getElementById(location.hash.slice(1));
+  if (!section?.matches(".directory details")) return;
+  section.open = true;
+  section.scrollIntoView({ block: "start", behavior: "instant" });
+}
+openServiceAnchor();
+window.addEventListener("hashchange", openServiceAnchor);
+
 (() => {
   const film = document.querySelector(".hero, .rc-commercial");
   if (film) {
@@ -385,7 +396,7 @@ function setupNavigation(nav) {
   } catch {
     invite = false;
   }
-  let collapsed = false;
+
   function seen() {
     if (invite) {
       try {
@@ -397,7 +408,7 @@ function setupNavigation(nav) {
     }
   }
 
-  // Shrink before covering reading or navigation controls. The drawer always wins.
+  // Keep the round launcher clear of navigation and actions. The drawer always wins.
   launch.hidden = false;
   const protectedItems = [
     ...document.querySelectorAll(
@@ -415,22 +426,13 @@ function setupNavigation(nav) {
     });
     for (const item of protectedItems) observer.observe(item);
   }
-  const label = launch.querySelector(".rc-invite>span");
-  const portrait = launch.querySelector(".rc-photo");
+
   let scheduled = false;
   function layout() {
     scheduled = false;
     if (dialog.open) return;
-    const rect = portrait.getBoundingClientRect();
+    const rect = launch.getBoundingClientRect();
     const focused = document.activeElement;
-    const right = launch.getBoundingClientRect().right;
-    const compactLeft = right - rect.width - 10;
-    const width = Math.ceil(
-      label.scrollWidth +
-        2.6 * parseFloat(getComputedStyle(document.documentElement).fontSize),
-    );
-    let small =
-      collapsed || invite || window.scrollY > 36 || compactLeft - width < 12;
     let away = Boolean(
       focused?.closest("form input,form textarea,form select"),
     );
@@ -443,11 +445,12 @@ function setupNavigation(nav) {
         r.top > rect.bottom + 11
       )
         continue;
-      if (r.right > compactLeft - width - 7) small = true;
-      if (r.right > compactLeft - 7 && r.left < right + 7) away = true;
+      if (r.right > rect.left - 7 && r.left < rect.right + 7) {
+        away = true;
+        break;
+      }
     }
     launch.toggleAttribute("data-away", away && focused !== launch);
-    launch.toggleAttribute("data-small", small);
   }
   function schedule() {
     if (!scheduled) {
@@ -475,8 +478,8 @@ function setupNavigation(nav) {
       seen();
       if (!reduce.matches) launch.setAttribute("data-inviting", "");
       layout();
-      setTimeout(() => launch.removeAttribute("data-inviting"), 4400);
-    }, 5200);
+      setTimeout(() => launch.removeAttribute("data-inviting"), 2900);
+    }, 3200);
 
   function url() {
     const link = new URL("https://wa.me/" + dialog.dataset.digits);
@@ -501,6 +504,7 @@ function setupNavigation(nav) {
   }
   launch.addEventListener("click", () => {
     seen();
+    launch.removeAttribute("data-inviting");
     restoreChoices();
     document.documentElement.classList.add("rc-lock");
     dialog.showModal();
@@ -511,7 +515,7 @@ function setupNavigation(nav) {
   launch.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       seen();
-      collapsed = true;
+      launch.removeAttribute("data-inviting");
       layout();
     }
   });
@@ -596,13 +600,6 @@ function setupNavigation(nav) {
 function startHeroFilm(hero, control) {
   const service = hero.matches(".rc-services");
   const frame = service ? hero.querySelector("figure") : hero;
-  if (service) {
-    const fullBleed = matchMedia("(max-width:680px)");
-    const placeControl = () =>
-      (fullBleed.matches ? hero : frame).append(control);
-    placeControl();
-    fullBleed.addEventListener("change", placeControl);
-  }
   const portrait = matchMedia("(max-aspect-ratio: 4/5)");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const savings = matchMedia("(prefers-reduced-data: reduce)");
@@ -649,6 +646,7 @@ function startHeroFilm(hero, control) {
     if (!warm || !movie.paused) return;
     if (!movie.hasAttribute("src")) {
       frame.querySelector(service ? "img" : "picture").after(movie);
+      movie.poster = frame.querySelector("img").currentSrc;
       movie.autoplay = true;
       movie.src = service
         ? "/media/cape-terrace-loop.mp4"
