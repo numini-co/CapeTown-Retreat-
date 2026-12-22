@@ -916,7 +916,8 @@ html.rc-lock {
     background: #12241eb0;
     border-radius: 50%;
   }
-  .hero.rc-film .credit {
+  /* Reserve the motion control space before the script starts. */
+  .hero .credit {
     left: calc(var(--pad) + 3.6rem);
     bottom: 1.65rem;
   }
@@ -1224,5 +1225,18 @@ html.rc-lock {
       opacity: 1;
       transform: rotate(-9deg);
     }
+  }
+}
+
+/* Keep the film typography fixed as the poster gives way to motion. */
+.hero .display,
+.mast.rc-services h1 {
+  animation: none;
+}
+/* Allow room for the portrait when the first band or last footer line meets the lower edge. */
+@media screen and (min-width: 621px) {
+  .network-heading,
+  footer .foot .foot-note {
+    padding-inline-end: max(0px, calc(7rem - var(--pad)));
   }
 }
