@@ -379,7 +379,20 @@ function renderHome(entry, pageWaUrl) {
   const whatWeDo = p.whatWeDo;
   const whatHtml = `<section id="${esc(whatWeDo.id)}" class="surface-paper pad"><div class="wrap split">
     <div class="side"><h2>${esc(whatWeDo.title)}</h2></div>
-    <div class="prose">${(whatWeDo.paragraphs || []).map(t => `<p>${inline(t)}</p>`).join('')}<p><a class="text-link icon-link" href="/programmes/">${loadIcon('operations', 'np-icon sm')}<span>See how our capabilities connect</span></a></p></div>
+    <div class="prose">
+      ${(whatWeDo.paragraphs || []).map(t => `<p>${inline(t)}</p>`).join('')}
+      <div class="distinction-grid" aria-label="Operational partnership model">
+        <div class="distinction-col">
+          <span class="distinction-label">You bring</span>
+          <p>Your retreat concept, audience, schedule, brand and customer relationships.</p>
+        </div>
+        <div class="distinction-col is-ours">
+          <span class="distinction-label">We operate</span>
+          <p>The local team, hospitality, food, venue sourcing, transport and daily ground execution.</p>
+        </div>
+      </div>
+      <p><a class="text-link icon-link" href="/programmes/">${loadIcon('operations', 'np-icon sm')}<span>See how our capabilities connect</span></a></p>
+    </div>
   </div></section>`;
 
   // Section 3: One partner. Everything connected. (6 integrated capabilities + photography)
@@ -391,8 +404,8 @@ function renderHome(entry, pageWaUrl) {
     </div>
     <div class="cap-layout">
       <div class="cap-media">
-        ${shots[1] ? `<figure class="photo-frame">${renderPicture(shots[1], { isHero: false })}</figure>` : ''}
-        ${shots[2] ? `<figure class="photo-frame secondary-frame">${renderPicture(shots[2], { isHero: false })}</figure>` : ''}
+        ${shots[1] ? `<figure class="photo-frame">${renderPicture(shots[1], { isHero: false })}<figcaption class="photo-caption">Private chef preparation and daily dining service</figcaption></figure>` : ''}
+        ${shots[2] ? `<figure class="photo-frame secondary-frame">${renderPicture(shots[2], { isHero: false })}<figcaption class="photo-caption">Venue readiness and coordinated guest spaces</figcaption></figure>` : ''}
       </div>
       <div class="cap-list">
         ${(caps.items || [])
@@ -418,12 +431,18 @@ function renderHome(entry, pageWaUrl) {
       </div>
       <div class="partner-list">
         ${(who.groups || [])
-          .map(
-            (g, idx) => `<div class="partner-row">
-              <div class="icon-row">${loadIcon(PARTNER_ICONS[idx] || 'organizers')}<h3>${esc(g.title)}</h3></div>
+          .map((g, idx) => {
+            const href =
+              idx === 1
+                ? '/corporate-retreats/'
+                : idx === 2 || idx === 4
+                  ? '/villa-partners/'
+                  : '/private-wellness-retreats/';
+            return `<a class="partner-row partner-row-link" href="${href}">
+              <div class="icon-row">${loadIcon(PARTNER_ICONS[idx] || 'organizers')}<h3>${esc(g.title)}</h3>${loadIcon('arrow-right', 'np-icon sm partner-arrow')}</div>
               <p>${esc(g.text)}</p>
-            </div>`,
-          )
+            </a>`;
+          })
           .join('')}
         <div class="partner-links">
           <a class="text-link" href="/corporate-retreats/">Corporate operations</a>
@@ -474,6 +493,11 @@ function renderHome(entry, pageWaUrl) {
 
   // Section 7: Your local partner in Cape Town
   const ct = p.capeTown;
+  const areaChips = areas.length
+    ? `<div class="area-links" aria-label="Operating areas">${areas
+        .map(a => `<a class="area-chip" href="/locations/${esc(a.slug)}/">${loadIcon('location', 'np-icon sm')}<span>${esc(a.navLabel || a.name)}</span></a>`)
+        .join('')}</div>`
+    : '';
   const ctHtml = `<section id="${esc(ct.id)}" class="pad"><div class="wrap split">
     <div class="side">
       <h2>${esc(ct.title)}</h2>
@@ -481,7 +505,8 @@ function renderHome(entry, pageWaUrl) {
     </div>
     <div class="prose">
       <p class="large-lead">${esc(ct.text)}</p>
-      <div class="inline-links">${(ct.links || []).map((l, idx) => `<a class="text-link icon-link" href="${esc(l.href)}">${loadIcon(idx === 0 ? 'location' : 'operations', 'np-icon sm')}<span>${esc(l.label)}</span></a>`).join('')}</div>
+      ${areaChips}
+      <div class="inline-links">${(ct.links || []).map((l, idx) => `<a class="text-link icon-link" href="${esc(l.href)}">${loadIcon(idx === 0 ? 'location' : 'book', 'np-icon sm')}<span>${esc(l.label)}</span></a>`).join('')}</div>
     </div>
   </div></section>`;
 
@@ -959,7 +984,7 @@ function renderMetadata(entry, base, versions, live, inlineCss) {
     .map(f => `<link rel="preload" href="/assets/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
     .join('');
 
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161b19">
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13251f">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(canonical)}">${robots ? `<meta name="robots" content="${esc(robots)}">` : ''}
 <meta property="og:site_name" content="Retreat Partners"><meta property="og:type" content="${entry.kind === 'guide' ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(heroFile)}"><meta property="og:image:alt" content="${esc(heroAlt)}"><meta property="og:url" content="${esc(canonical)}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${structured}</script><link rel="icon" href="/assets/mark.svg">${fontPreloads}<style>${inlineCss}</style><script src="/assets/site.js?v=${versions['site.js']}" defer></script>

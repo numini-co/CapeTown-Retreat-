@@ -3,7 +3,7 @@
     "slug": "",
     "navLabel": "Home",
     "title": "Retreat Partners | Cape Town Retreat Operations",
-    "description": "Your Retreat. Our Operation. Customized retreat planning, staffing, hospitality and ground operations in Cape Town for organizers, companies, coaches and partners.",
+    "description": "Your Retreat. Our Operation. Customized retreat planning, staffing, hospitality and ground operations in Cape Town for organizers, companies and partners.",
     "h1": "Your Retreat. Our Operation.",
     "cta": "Tell Us About Your Retreat",
     "secondaryCta": {
@@ -141,7 +141,7 @@
     "slug": "corporate-retreats",
     "navLabel": "Corporate retreats",
     "title": "Corporate Retreat Planning Cape Town | Retreat Partners",
-    "description": "Customized corporate retreat operations in Cape Town for leadership offsites, strategy meetings and team gatherings. One local partner for venues, catering and logistics.",
+    "description": "Corporate retreat operations in Cape Town for leadership offsites, strategy meetings and team gatherings. One local partner for venues, catering and logistics.",
     "h1": "Corporate Retreat Operations in Cape Town",
     "cta": "Discuss Your Retreat",
     "intro": [
@@ -181,7 +181,7 @@
           },
           {
             "type": "h3",
-            "text": "Day 1 · Arrival & alignment"
+            "text": "Day 1: Arrival & alignment"
           },
           {
             "type": "ul",
@@ -193,7 +193,7 @@
           },
           {
             "type": "h3",
-            "text": "Day 2 · Deep work & local experience"
+            "text": "Day 2: Deep work & local experience"
           },
           {
             "type": "ul",
@@ -205,7 +205,7 @@
           },
           {
             "type": "h3",
-            "text": "Day 3 · Synthesis & departure"
+            "text": "Day 3: Synthesis & departure"
           },
           {
             "type": "ul",
@@ -352,7 +352,7 @@
     "slug": "villa-partners",
     "navLabel": "Villa & agency partners",
     "title": "Agency & Hospitality Operations Partner | Retreat Partners",
-    "description": "Local Cape Town operational infrastructure for travel agencies, retreat organizers, coaches and villa owners. Deliver your own retreat concepts without building a local company.",
+    "description": "Cape Town operational infrastructure for travel agencies, retreat organizers, coaches and villa owners delivering custom retreats without a local entity.",
     "h1": "Your Vision. Your Guests. Our Operation.",
     "cta": "Discuss Your Retreat",
     "intro": [
@@ -431,7 +431,7 @@
     "slug": "private-wellness-retreats",
     "navLabel": "Wellness & fitness operations",
     "title": "Wellness & Fitness Retreat Operations | Retreat Partners",
-    "description": "Local Cape Town operations for yoga, fitness, breathwork and personal development retreat organizers. Bring your community and program; we run the ground operation.",
+    "description": "Cape Town ground operations for yoga, fitness, breathwork and wellness retreat organizers. Bring your community and program; we run the local operation.",
     "h1": "Operational Support for Wellness & Fitness Leaders",
     "cta": "Tell Us About Your Retreat",
     "intro": [
