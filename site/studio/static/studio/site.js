@@ -1,6 +1,5 @@
 function setupNavigation(nav) {
   const desktop = window.matchMedia("(min-width:1081px)");
-  const reduce = window.matchMedia("(prefers-reduced-motion:reduce)");
   const controls = new AbortController();
   const config = { signal: controls.signal };
   const mobile = nav.querySelector(".mobile-links");
@@ -136,11 +135,7 @@ function setupNavigation(nav) {
       document
         .querySelector("header .bar > .brand")
         ?.focus({ preventScroll: true });
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: reduce.matches ? "instant" : "smooth",
-      });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     },
     config,
   );
