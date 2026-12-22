@@ -4,13 +4,6 @@ import { icon } from './icons.mjs';
 import { notes } from './planning-notes.mjs';
 import { renderFooter } from './footer.mjs';
 
-const places = [
-  ['Camps Bay', 'camps-bay-atlantic-seaboard', '', ''],
-  ['Constantia', 'constantia', 'constantia-valley-estate-pavilion-hero', 'A garden pavilion in the Constantia valley'],
-  ['Cape Winelands', 'cape-winelands', 'cape-winelands-vineyard-courtyard-hero', 'Vineyards and the open courtyard of a Cape Winelands estate'],
-  ['City Bowl', 'city-bowl-waterfront', 'city-bowl-waterfront-lounge-hero', 'A lounge overlooking the Cape Town waterfront'],
-];
-
 const pages = {
   '/': ['courtyard', 'A quiet courtyard beneath the mountain', 'sunrise'],
   '/corporate-retreats/': ['cape-city-1024', 'A speaker leading a small workshop', 'case'],
@@ -54,20 +47,98 @@ function planningNotes(route) {
   </section>`;
 }
 
+// Keep the heading, photograph and two routes for each service together.
+const slides = [
+  {
+    label: 'Planning', icon: 'coast', audience: 'For teams, hosts, agencies &amp; villas',
+    title: 'Retreat planning', emphasis: 'in Cape Town.',
+    lead: 'From a private villa dinner to a team offsite, we arrange venues, chefs and transfers. You keep your programme and your brand.',
+    action: ['Start my brief', '/contact/?from=home#brief'], more: ['Sample day', '#run-sheet'],
+    image: 'arrival', alt: 'Bali retreat concept with a host setting the welcome table beside a pool overlooking the valley.',
+  },
+  {
+    label: 'Design', icon: 'plan', audience: 'Retreat design for hosts',
+    title: 'Your practice', emphasis: 'sets the pace.',
+    lead: 'A quiet room before sunrise. Breakfast when practice ends. We plan the space, equipment and meals around the way you teach.',
+    action: ['Design a retreat', '/private-wellness-retreats/'], more: ['Find a setting', '/locations/'],
+    image: 'practice',
+    alt: 'Bali yoga retreat design concept with mats and bolsters set out in an open bamboo pavilion.',
+  },
+  {
+    label: 'Operations', icon: 'route', audience: 'Turnkey retreat management',
+    title: 'Global arrivals.', emphasis: 'One local team.',
+    lead: 'A guest lands late as dinner begins. We coordinate the airport pickup and a meal on arrival, so you can stay at the table.',
+    action: ['See our services', '/programmes/'], more: ['Start a brief', '/contact/?from=home#brief'],
+    image: 'kitchen',
+    alt: 'A retreat coordinator and private chef checking the first course in a Bali dining pavilion concept.',
+  },
+  {
+    label: 'Brand growth', icon: 'sunrise', audience: 'Hospitality brand strategy',
+    title: 'More retreats.', emphasis: 'Still your brand.',
+    lead: 'Turn one retreat into a series. From the first welcome to the closing dinner, local suppliers work to your brief under your name.',
+    action: ['Plan a series', '/contact/?from=services&audience=agencies&plan=series#brief'], more: ['How it works', '/programmes/#agency-handover'],
+    image: 'table',
+    alt: 'Bali hospitality concept with guests gathering beside a candlelit retreat dinner under woven lanterns.',
+  },
+];
+
+function scenePhoto({ image, alt }, first) {
+  // The initial portrait and landscape candidates match the preloads in the page head.
+  const src = '/media/bali-' + image;
+  return `<picture class="scene-photo">
+    <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="${src}-portrait.webp" width="728" height="940">
+    <img alt="${esc(alt)}" src="${src}.webp" width="1672" height="941"
+      ${first ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" decoding="async" loading="lazy"'}>
+  </picture>`;
+}
+
 function scenes() {
-  return `<div class="cape-scenes" aria-label="Cape Town locations" role="group">
-    <div class="scene-label">${icon('pin', 20)}
-      <span aria-live="polite" aria-atomic="true">${places.map(([name, slug], i) =>
-        `<a href="/locations/${slug}/"${i ? ' hidden' : ''}>${name}${icon('upRight', 16)}</a>`).join('')}</span>
+  const panels = slides.map((slide, i) => {
+    const tag = i === 0 ? 'h1' : 'h2';
+    const [action, href] = slide.action;
+    const [more, next] = slide.more;
+    return `<div class="showcase-slide" role="group" aria-roledescription="slide"
+        aria-label="${i + 1} of ${slides.length}, ${slide.label}" ${i === 0 ? 'data-active' : 'inert aria-hidden="true"'}>
+      ${scenePhoto(slide, i === 0)}
+      <div class="intro">
+        <p class="hero-audience">${icon(slide.icon, 24)}${slide.audience}</p>
+        <${tag} class="display"><span>${slide.title}</span> <em>${slide.emphasis}</em></${tag}>
+        <p class="lead">${slide.lead}</p>
+        <div class="actions">
+          <a href="${esc(href)}" class="button">${action}${icon('upRight', 19)}</a>
+          <a href="${esc(next)}" class="day-link">${more}${icon(next.startsWith('#') ? 'down' : 'upRight', 18)}</a>
+        </div>
+      </div>
+    </div>`;
+  });
+  return `<section class="hero showcase" aria-label="Retreat services in Cape Town" aria-roledescription="carousel">
+    <div class="showcase-stage">
+      ${panels.join('\n')}
+      <div class="showcase-proof">
+        <a href="/locations/#area-comparison">${icon('map', 19)}Compare 4 areas</a>
+        <a href="/our-team/#source-check">${icon('check', 19)}myCHEF vetting</a>
+      </div>
     </div>
-    <span class="scene-feedback" role="status"></span>
-    <div class="scene-controls" hidden>
-      <button type="button" data-step="-1" aria-label="Previous location">${icon('prev')}</button>
-      <div class="scene-steps">${places.map(([name, , source, alt], i) =>
-        `<button type="button" aria-label="Show ${name}" data-source="${source}" data-alt="${alt}" aria-pressed="${!i}"><span></span></button>`).join('')}</div>
-      <button type="button" data-step="1" aria-label="Next location">${icon('next')}</button>
+    <span class="showcase-credit">Bali design study</span>
+    <div class="cape-scenes" hidden>
+      <button class="rotation" type="button" aria-label="Pause automatic slides">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+          <path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play" d="M5 2l12 8-12 8Z"/>
+        </svg>
+      </button>
+      <div class="scene-steps" role="group" aria-label="Choose a retreat service">
+        ${slides.map(({label}, i) => `<button type="button" aria-pressed="${i === 0}">
+          <span class="sr">Show </span><span class="step-caption"><span>0${i + 1}</span> ${label}</span>
+          <span class="step-track"><span></span></span>
+        </button>`).join('\n')}
+      </div>
+      <div class="scene-controls">
+        <button type="button" data-step="-1" aria-label="Previous slide">${icon('prev')}</button>
+        <button type="button" data-step="1" aria-label="Next slide">${icon('next')}</button>
+      </div>
+      <span class="sr" role="status" aria-atomic="true"></span>
     </div>
-  </div>`;
+  </section>`;
 }
 
 const timeline = [

@@ -45,13 +45,13 @@ const links = new Map();
 await cp('studio/static', folder, {recursive: true});
 await cp('web/assets/icons', folder + '/assets/icons', {recursive: true});
 const revision = createHash('sha256');
-for (const asset of ['site.css', 'site.js', 'edition.css', 'edition.js', 'footer.css', 'scroll.js']) {
+for (const asset of ['site.css', 'site.js', 'edition.css', 'edition.js', 'hero.css', 'collection.css', 'reading.css', 'footer.css', 'scroll.js']) {
   revision.update(await readFile('studio/static/studio/' + asset));
 }
 const version = revision.digest('hex').slice(0, 12);
 // Serve one stylesheet and one deferred script per page while keeping sources modular.
 for (const [target, parts] of [
-  ['site.css', ['site.css', 'edition.css', 'footer.css']],
+  ['site.css', ['site.css', 'edition.css', 'hero.css', 'collection.css', 'reading.css', 'footer.css']],
   ['site.js', ['scroll.js', 'site.js', 'edition.js']],
 ]) {
   const files = await Promise.all(parts.map(file => readFile('studio/static/studio/' + file, 'utf8')));

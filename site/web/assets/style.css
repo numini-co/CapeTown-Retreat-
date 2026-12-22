@@ -57,14 +57,6 @@
   --z-skip:60;
 }
 
-@media(prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:200ms var(--ease-out) both vtOut}
-  ::view-transition-new(root){animation:240ms var(--ease-out) both vtIn}
-}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0}}
-
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}
@@ -580,3 +572,16 @@ textarea{resize:vertical;min-height:104px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* The recovery page stays light enough to work without the main site bundle. */
+.page-error {background: #f1eee5; color: #102c25;}
+.page-error .big {min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: clamp(2.5rem,8vh,7rem);}
+.page-error .error-home {display: inline-flex; gap: .8rem; align-items: center; color: inherit; font: 500 1.4rem/1.1 Georgia,serif; text-decoration: none; margin-bottom: clamp(2rem,7vh,6rem);}
+.page-error .error-home img {width:44px;height:44px;flex:0 0 44px;object-fit:contain;}
+.error-home span {border-left: 1px solid #204a4066; padding: .2rem 0 .2rem .8rem; font: 500 .9rem/1.25 sans-serif;}
+.page-error .big h1 {font-size: clamp(3.6rem,9vw,9.75rem); line-height: .97; color: inherit; text-wrap: balance;}
+.page-error .big p {max-width: 43ch; color: inherit; margin-block: 1.6rem;}
+.page-error .actions {display: flex; gap: 1rem 2rem; align-items: center; flex-wrap: wrap;}
+.page-error .secondary-link {color: inherit; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .26em;}
+.page-error .button.dark {background: #102c25; color: #fbfaf5;}
+@media(max-width: 430px) {.page-error .actions {align-items: flex-start; flex-direction: column; gap: .5rem;}.page-error .error-home {font-size: 1.12rem;gap:.55rem;}.error-home span {font-size:.8rem;}}

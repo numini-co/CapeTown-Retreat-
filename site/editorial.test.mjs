@@ -62,7 +62,7 @@ test('Every route hands off three distinct decisions to the editable brief', () 
   assert.equal(Object.keys(available).length, ids.size);
 });
 
-test('The launch stays within the 25-page cap, with video confined to two heroes', () => {
+test('The launch stays within the 25-page cap and scripts control film loading', () => {
   assert.equal(routes.length, 19);
   assert.ok(routes.length <= 25);
   for (const route of routes) {
@@ -104,13 +104,24 @@ test('The guide, the worksheet and the contact draft work without external scrip
 
 test('All photo transitions have a local image and there is an itinerary without JavaScript', () => {
   const home = readFileSync('dist/index.html', 'utf8');
-  const scenes = [...home.matchAll(/data-source="([^"]*)"/g)];
-  assert.equal(scenes.length, 4);
-  for (const [, base] of scenes.slice(1)) {
-    for (const suffix of ['.webp','-mobile.webp']) {
-      assert.ok(existsSync('dist/assets/' + base + suffix));
+  const hero = home.match(/<section class="hero showcase"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(hero);
+  const slides = hero.split('class="showcase-slide"').slice(1);
+  assert.equal(slides.length, 4);
+  assert.equal((home.match(/<h1\b/g) || []).length, 1);
+  for (const [i, slide] of slides.entries()) {
+    assert.match(slide, i === 0 ? /<h1 class="display">/ : /<h2 class="display">/);
+    assert.match(slide, i === 0 ? /fetchpriority="high" loading="eager"/ : /fetchpriority="low" decoding="async" loading="lazy"/);
+    assert.match(slide, /<img alt="[^"]{15,}"/);
+    assert.match(slide, /<p class="lead">[^<]+<\/p>/);
+    assert.match(slide, /<a href="[^"]+" class="button">/);
+    for (const [, path] of slide.matchAll(/(\/media\/[\w-]+\.webp)/g)) {
+      assert.ok(existsSync('dist' + path), path);
+      if (!i) assert.ok(home.includes('rel="preload" href="' + path + '" as="image"'));
     }
   }
+  assert.equal((hero.match(/data-active/g) || []).length, 1);
+  assert.equal((hero.match(/inert aria-hidden="true"/g) || []).length, 3);
   const timeline = [...home.matchAll(/<li data-photo="([^"]+)" data-alt="[^"]+">([\s\S]*?)<\/li>/g)];
   assert.equal(timeline.length, 6);
   for (const [, photo, body] of timeline) {

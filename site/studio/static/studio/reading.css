@@ -1,0 +1,125 @@
+/* Reading, deciding and preparing the enquiry share one set of type and space scales. */
+@media screen {
+  main {
+    --chapter-space: clamp(3rem, 5.25vw, 6rem);
+    --aside-space: clamp(2.5rem, 4.25vw, 4.6rem);
+    --aside-title: clamp(2.2rem, 3.3vw, 3.65rem);
+  }
+  main > :is(.planner-note,.work-note,.decision-brief,.source-check) {
+    padding-block: var(--aside-space);
+  }
+  main > :is(.planner-note,.work-note,.decision-brief,.source-check) h2 {
+    font-size: var(--aside-title);
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  main :is(.field-columns,.note-grid,.chapter-body,.budget-lab,.source-layout,.choice-layout,.fold) p {
+    max-inline-size: 64ch;
+    text-wrap: pretty;
+  }
+  main :is(#page-content,#compare-budgets,#area-comparison,#agency-handover,#plan-list,#brief,#people,#run-sheet) {
+    scroll-margin-block-start: 1rem;
+  }
+  /* Leave room for the expanded plus sign and keep the section mark upright. */
+  main .fold summary {padding-inline-end: .4rem;}
+  main .fold[open] > summary .mark {transform: none;}
+  main .waypoints a {line-height: 1.35; text-wrap: balance;}
+  main .waypoints a svg {flex-shrink: 0;}
+  main :is(.more,.faq,.note-list,.priority-next) :is(a,summary):focus-visible,
+  main .priority-paper li:focus-within {outline: 2px solid var(--clay); outline-offset: 3px;}
+  main .more a {min-height: 46px; text-wrap: pretty;}
+  main .more a svg {flex-shrink: 0; color: var(--clay);}
+  main .faq .fold summary {padding-block: 1.25rem; line-height: 1.14;}
+  main .faq .fold[open] {border-color: var(--clay);}
+  main .priority-paper li:has(input:checked) {background: var(--dune);}
+  main .priority-next {align-items: center; row-gap: .65rem;}
+  main .priority-status {font-variant-numeric: tabular-nums;}
+  main .priority-next .button {min-height: 3.15rem;}
+  main .priority-focus h2 {text-wrap: balance;}
+  main > .local-notes {padding-block: var(--chapter-space);}
+  main .note-spread .note-copy > p:not(.section-tag) {max-width: 56ch; text-wrap: pretty;}
+  main .note-list summary {line-height: 1.25;}
+  main .day-heading > p {text-wrap: pretty;}
+  #run-sheet .run-links .button {
+    color: var(--forest-deep);
+    background: var(--ivory);
+    min-height: 3.25rem;
+    padding: .8rem 1.55rem;
+  }
+  #run-sheet .run-links .button:is(:hover,:focus-visible) {background: var(--shell);}
+  main .assurances > div a {border-top: 1px solid var(--rule); padding-block-start: 1.65rem;}
+  main .assurances a p {max-width: 40ch; text-wrap: pretty;}
+  main .audience .rows > a {min-height: 5.5rem;}
+  main .audience .rows > a:last-child {border-bottom: var(--line);}
+  main .audience .other-clients {margin-top: .55rem;}
+  main:has(> .mast.rc-commercial) .body-copy dt {
+    font-size: clamp(1.8rem, 2.2vw, 2.65rem);
+    letter-spacing: -.028em;
+    text-wrap: balance;
+  }
+  main:has(> .mast.rc-commercial) .body-copy dd {margin-top: .62rem; line-height: 1.58; max-width: 60ch;}
+  main .body-copy .context p:not(.eyebrow) {max-width: 52ch; text-wrap: pretty;}
+  main .contact #enquiry {min-width: 0;}
+  main .contact #brief > h2 {line-height: 1.05; margin: 0 0 .95rem;}
+  main .contact #brief > p {max-width: 58ch; line-height: 1.56; text-wrap: pretty;}
+  main .contact #brief > .direct-links {gap: .35rem 1.4rem; margin-block: .9rem .2rem;}
+  main .contact #brief > .direct-links a {min-height: 44px; display: inline-flex; align-items: center;}
+  main .contact #brief > .hint {margin-top: 0; line-height: 1.55;}
+  main .contact #brief > fieldset {margin-top: 1.45rem;}
+  main .contact #brief :where(input,select,textarea):focus-visible {outline: 2px solid var(--clay); outline-offset: 3px;}
+  main .contact #brief :is(input,select,textarea):not([type=checkbox]) {font-size: max(1rem, 16px);}
+  main .contact #brief :is(textarea,select) {line-height: 1.45;}
+  main .contact #draft:focus-within {border-color: var(--tide);}
+  main .contact .shared-contact {line-height: 1.6;}
+}
+@media screen and (min-width: 961px) {
+  main .contact > section {padding-top: .5rem;}
+  main .contact #enquiry {border-left: var(--line); padding-left: clamp(2rem, 4vw, 4.8rem);}
+  main > .working-choice .choice-layout {padding-block: var(--chapter-space);}
+  main .day-photo {align-self: stretch;}
+}
+@media screen and (max-width: 680px) {
+  main {
+    --chapter-space: clamp(2.65rem, 11vw, 3.65rem);
+    --aside-space: clamp(2.15rem, 9vw, 3.15rem);
+    --aside-title: clamp(2rem, 8vw, 2.7rem);
+  }
+  main .note-spread figure {aspect-ratio: 2 / 1;}
+  main .note-spread {gap: 1.4rem;}
+  main .note-copy h2 {text-wrap: balance; font-size: var(--aside-title);}
+  main .note-list summary {padding-block: .94rem;}
+  main .work-note .note-grid,main .choice-layout,main .source-layout {gap: 1.35rem;}
+  main .waypoints .wrap {padding: .5rem 0;}
+  main .waypoints a {font-size: .9rem; min-height: 48px; padding-block: .5rem;}
+  main .waypoints a:nth-child(2n) {padding-inline-start: .8rem;}
+  main .waypoints a:nth-child(n+3) {border-top: var(--line);}
+  main .priority-grid {gap: 1.25rem;}
+  main .priorities .priority-photo {display: none;}
+  main .priority-focus .text-link {margin-top: .75rem; min-height: 44px;}
+  main .priority-paper ol > li {padding-block: 1rem;}
+  main .faq .fold summary {font-size: clamp(1.4rem, 5.9vw, 1.72rem);}
+  main .assurances > div a {padding-block-start: 1.2rem;}
+  main .team-images figcaption {line-height: 1.35;}
+  main .team-images strong {margin-bottom: .24rem;}
+  main .audience .rows > a {padding-block: 1.05rem;}
+  main .other-clients a {padding-block: 1.15rem;}
+  #run-sheet .run-links .button {justify-self: start; margin-block: .6rem .75rem;}
+  main .contact {gap: 2.75rem;}
+  main .contact #brief > .direct-links a {font-size: .98rem;}
+  main .contact > section h2 {margin-top: 0;}
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  main .more a svg, main .decision-links a svg {transition: transform .28s var(--coast-ease);}
+  main .more a:is(:hover,:focus-visible) svg, main .decision-links a:is(:hover,:focus-visible) svg {transform: translate(2px,-2px);}
+  main .priority-paper li {transition: background-color .25s var(--coast-ease);}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto;}
+  :where(main,header,footer) *, :where(main,header,footer) *::before, :where(main,header,footer) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  main :is(a,button,summary):is(:hover,:focus-visible,:active) :is(img,svg,.rp-icon),
+  main .audience .rows a:is(:hover,:focus-visible) > div, main .button:active {transform: none !important;}
+}

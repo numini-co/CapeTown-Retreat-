@@ -317,7 +317,18 @@ function setupNavigation(nav) {
     field("frequency").value = "Several departures";
   }
   if (plan === "access" && params.get("from") === "locations" && !field("goals").value) {
-    field("goals").value = "Please compare the step-free routes, vehicle stops and open access questions for two venues.";
+    field("goals").value = "Please compare step-free access from the vehicle to the meeting room and toilet. Flag any unconfirmed parts of the route.\nFirst venue link (optional):\nSecond venue link (optional):";
+    field("goals").closest("label").hidden = false;
+  }
+  const locationPrompts = {
+    coast: "I’m considering a villa in Camps Bay or on the Atlantic Seaboard. Can we check access and a sheltered alternative?",
+    valley: "I’m considering a retreat in Constantia. Could we compare garden privacy and an indoor option?",
+    winelands: "I’m planning a day in the Cape Winelands. Can we check estate access and the return transfer?",
+    city: "I’m planning a City Bowl or Waterfront offsite. Can we check meeting space and pickup points?",
+  };
+  const origin = params.get("from");
+  if (Object.hasOwn(locationPrompts, origin) && !field("goals").value) {
+    field("goals").value = locationPrompts[origin];
     field("goals").closest("label").hidden = false;
   }
   if (params.get("from") === "chef") {
@@ -474,7 +485,7 @@ openServiceAnchor();
 window.addEventListener("hashchange", openServiceAnchor);
 
 (() => {
-  const film = document.querySelector(".hero, .rc-commercial");
+  const film = document.querySelector(".rc-commercial");
   if (film) {
     const control = film.querySelector(".rc-motion");
     control.addEventListener("click", () => {
@@ -557,7 +568,7 @@ window.addEventListener("hashchange", openServiceAnchor);
   launch.hidden = false;
   const protectedItems = [
     ...document.querySelectorAll(
-      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main figcaption,main label,main address,.lead,.display,footer a,footer p,footer [data-address],footer [data-cape-clock],footer h2,footer h3,footer small",
+      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main dt,main th,main td,main figcaption,main label,main address,.lead,.display,footer a,footer p,footer [data-address],footer [data-cape-clock],footer h2,footer h3,footer small",
     ),
   ];
   const visible = new Set(protectedItems);

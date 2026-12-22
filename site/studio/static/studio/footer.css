@@ -1,117 +1,149 @@
-/* The final terrace and the directory share a single dark horizon. */
+/* The arch frames the last view of the coast. Its curve follows the rising sun in the wordmark. */
 .cape-footer {
-  --forest: #102c25;
+  --forest: #0c2a22;
   --limestone: #faf7ed;
-  --shell: #e8cfab;
-  --mist: #c0cec4;
-  --hairline: 1px solid rgb(225 236 222 / 21%);
+  --shell: #eed6af;
+  --mist: #c5d1c6;
+  --hairline: 1px solid rgb(225 236 222 / 24%);
   color: var(--limestone);
   background: var(--forest);
 }
-
+.cape-footer > .wrap, .cape-footer .closing > .wrap {
+  width: min(calc(100% - 2 * var(--pad)), 88rem);
+}
 .cape-footer .closing {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  position: relative;
-  isolation: isolate;
-  min-height: clamp(31rem, 41vw, 44rem);
-  padding-block: clamp(4.25rem, 7vw, 8rem);
+  display: block;
+  padding: clamp(5rem, 8vw, 9rem) 0 0;
   background: var(--forest);
 }
-
-.cape-footer .cape-terrace,
-.cape-footer .closing::after {
+.cape-footer .closing > .wrap {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  gap: clamp(2.5rem, 6vw, 7.5rem);
+  align-items: center;
+  border-bottom: var(--hairline);
+}
+.cape-footer .terrace-view {
+  --rim: clamp(.6rem, 1.05vw, 1.1rem);
+  position: relative;
+  align-self: end;
+  margin-inline: var(--rim);
+  aspect-ratio: .96;
+  border-radius: 50% 50% 0 0 / 48% 48% 0 0;
+}
+.cape-footer .terrace-view::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--rim)) calc(-1 * var(--rim)) 0;
+  border: 1px solid rgb(230 203 160 / 58%);
+  border-bottom: none;
+  border-radius: inherit;
+}
+.cape-footer .cape-terrace {
+  border-radius: inherit;
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-
-.cape-footer .cape-terrace {
-  z-index: -2;
-  overflow: hidden;
-}
-
-.cape-footer .cape-terrace img {
   display: block;
+  overflow: hidden;
+  background: #365446;
+}
+.cape-footer .cape-terrace img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% 54%;
+  object-position: 84% center;
+  display: block;
 }
-
-.cape-footer .closing::after {
-  content: "";
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(8 27 21 / 85%), rgb(8 27 21 / 63%) 37%, rgb(8 27 21 / 8%) 76%),
-    linear-gradient(0deg, rgb(10 33 26 / 56%), transparent 42%);
-}
-
-.cape-footer .closing > .wrap {
-  max-width: none;
-}
-
+.cape-footer .invitation-copy {padding: 1rem 0 clamp(4rem, 6vw, 7rem);}
 .cape-footer .closing h2 {
   margin: 0;
   color: inherit;
-  font-size: clamp(3.25rem, 6.5vw, 6.8rem);
-  line-height: .99;
-  font-weight: 475;
-  letter-spacing: -.045em;
-  max-width: min(14.5ch, 55%);
+  font-size: clamp(3.25rem, 6.55vw, 7.4rem);
+  line-height: .97;
+  font-weight: 460;
+  letter-spacing: -.055em;
   text-wrap: balance;
 }
-
-.cape-footer .closing p {
-  max-width: min(43ch, 51%);
-  margin: 1.35rem 0 1.85rem;
-  color: inherit;
-  font-size: clamp(1rem, 1.22vw, 1.2rem);
-  line-height: 1.58;
+.cape-footer .closing h2 em {
+  display: block;
+  font-weight: 425;
+  color: var(--shell);
+  letter-spacing: -.05em;
 }
-
+.cape-footer .closing p {
+  max-width: 40ch;
+  margin: clamp(1.4rem, 2vw, 2rem) 0 clamp(1.8rem, 2.65vw, 3rem);
+  color: var(--limestone);
+  font-size: clamp(1.03rem, 1.25vw, 1.35rem);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
 .cape-footer .closing .button {
-  gap: 1.35rem;
-  min-height: 3.4rem;
+  gap: 1.4rem;
+  min-height: 3.6rem;
   padding-inline: 1.65rem;
   background: var(--limestone);
   color: var(--forest);
 }
-
-.cape-footer .closing .button:is(:hover, :focus-visible) {
-  background: var(--shell);
-}
-
+.cape-footer .closing .button:is(:hover, :focus-visible) {background: var(--shell);}
 .cape-footer .foot {
   border-top: 0;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.08fr);
-  gap: 2rem clamp(1.35rem, 3.8vw, 4rem);
-  padding-block: clamp(3.5rem, 5.5vw, 6rem) 2.1rem;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  gap: 2rem clamp(1.35rem, 3.6vw, 4rem);
+  padding-block: clamp(3.5rem, 5.2vw, 6rem) 2.1rem;
 }
-
 .cape-footer .foot .foot-brand {
   align-self: start;
   justify-items: start;
-  gap: 1.25rem;
+  gap: 1.3rem;
 }
-
-.cape-footer .foot-brand .brand {
-  grid-column: auto;
-  font-size: clamp(1.55rem, 2.05vw, 2.1rem);
+.cape-footer .foot .cape-signature {
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  display: block;
+  padding-block: clamp(1.6rem, 3.5vw, 4rem) .75rem;
+}
+.cape-footer .cape-signature .brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-inline: auto;
   text-decoration: none;
-}
-
-.cape-footer .foot-brand .brand svg {
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-size: 12.65vw;
+  font-size: 13.65cqw;
+  font-weight: 425;
+  gap: .18em;
   color: var(--shell);
+}
+.cape-footer .cape-signature .brand svg {
+  width: 1.05em;
   flex: none;
-  width: 1.9em;
+  stroke-width: 1.18;
+  margin-bottom: .12em;
 }
+.cape-footer .cape-signature .brand small {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  font: 500 clamp(.72rem, 1.12cqw, 1.02rem)/1.5 var(--sans);
+  letter-spacing: .53em;
+  color: inherit;
+  margin: .85em 0 0;
+}
+.cape-footer .cape-signature .brand small::before, .cape-footer .cape-signature .brand small::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .5;
+}
+.cape-footer .cape-signature .brand:is(:hover,:focus-visible) {color: var(--limestone);}
 
-.cape-footer .foot-brand .brand small {
-  color: var(--limestone);
-  line-height: 1.25;
-}
 
 .cape-footer .foot .foot-brand p,
 .cape-footer .foot .foot-contact p,
@@ -122,10 +154,11 @@
 }
 
 .cape-footer .foot .foot-brand p {
-  max-width: 28ch;
+  max-width: 19ch;
   margin: 0;
-  font-size: .94rem;
-  line-height: 1.6;
+  font: 460 clamp(1.35rem, 2vw, 2.1rem)/1.15 var(--serif);
+  letter-spacing: -.026em;
+  color: var(--limestone);
 }
 
 .cape-footer .cape-time {
@@ -223,30 +256,19 @@
 }
 
 @media (max-width: 42.5rem) {
-  .cape-footer .closing {
-    min-height: 33rem;
-    align-content: end;
-    padding-block: clamp(10rem, 45vw, 17rem) 3rem;
-  }
-  .cape-footer .cape-terrace img {
-    object-position: 65% 23%;
-  }
-  .cape-footer .closing::after {
-    background: linear-gradient(0deg, var(--forest) 0%, rgb(9 29 24 / 87%) 25%, rgb(8 24 19 / 63%) 55%, transparent 89%);
-  }
-  .cape-footer .closing h2 {
-    max-width: 14.5ch;
-    font-size: clamp(2.8rem, 11.9vw, 4.2rem);
-  }
-  .cape-footer .closing p {
-    max-width: 39ch;
-    margin-block: 1rem 1.5rem;
-  }
-  .cape-footer .closing .button {
-    gap: .75rem;
-    padding-inline: 1.25rem;
-    min-height: 3.25rem;
-  }
+  .cape-footer .closing {padding-top: 3.9rem;}
+  .cape-footer .closing > .wrap {grid-template-columns: minmax(0, 1fr); gap: 2.9rem;}
+  .cape-footer .invitation-copy {padding: 0;}
+  .cape-footer .closing h2 {font-size: clamp(2.9rem, 12.3vw, 5.1rem);}
+  .cape-footer .closing p {max-width: 36ch; margin-block: 1.2rem 1.6rem;}
+  .cape-footer .closing .button {gap: .9rem; padding-inline: 1.25rem; min-height: 3.25rem;}
+  .cape-footer .terrace-view {aspect-ratio: 1.22; border-radius: 50% 50% 0 0 / 61% 61% 0 0;}
+  .cape-footer .cape-terrace img {object-position: 60% 48%;}
+  .cape-footer .cape-signature .brand {gap: .14em; flex-direction: column; font-size: 15.1cqw;}
+  .cape-footer .cape-signature .brand small {font-size: .65rem; letter-spacing: .42em; margin-top: 1rem;}
+  .cape-footer .cape-signature .brand svg {width: 1.14em; margin: 0 0 .17em;}
+  .cape-footer .foot .cape-signature {padding-block: .85rem .3rem;}
+
   .cape-footer .foot {
     padding-block: 2rem max(6rem, calc(5rem + env(safe-area-inset-bottom)));
     gap: 1.85rem clamp(.7rem, 4vw, 1.4rem);
@@ -326,6 +348,10 @@
   .cape-footer .foot a:not(.brand):is(:hover, :focus-visible) svg {
     transform: translateY(-2px);
   }
+  .cape-footer .cape-signature .brand:is(:hover, :focus-visible) svg {transform: translateY(-.036em);}
+  .cape-footer .foot nav a:is(:hover,:focus-visible) svg {transform: translateX(2px);}
+  .cape-footer .closing .button svg {transition: transform .32s var(--coast-ease);}
+  .cape-footer .closing .button:is(:hover, :focus-visible) svg {transform: translate(3px,-2px);}
   @supports (animation-timeline: view()) {
     .cape-footer .closing {
       view-timeline-name: --terrace;

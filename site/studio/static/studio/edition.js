@@ -10,84 +10,164 @@
     setInterval(update, 30000);
   }
 
-  const gallery = document.querySelector('.cape-scenes');
-  if (gallery) {
-    const hero = gallery.closest('.hero');
-    const toolbar = gallery.querySelector('.scene-controls');
-    const labels = gallery.querySelectorAll('.scene-label a');
-    const frames = [...toolbar.querySelectorAll('[data-source]')];
-    const film = hero.querySelector('.rc-motion');
-    const cover = hero.querySelector('picture');
-    let current = 0;
-    let requested = 0;
+  const hero = document.querySelector('.showcase');
+  if (hero) {
+    const controls = hero.querySelector('.cape-scenes');
+    const slides = [...hero.querySelectorAll('.showcase-slide')];
+    const steps = [...controls.querySelectorAll('.scene-steps button')];
+    const rotation = controls.querySelector('.rotation');
+    const status = controls.querySelector('[role="status"]');
+    const duration = 6000;
+    let index = 0;
+    let paused = false;
+    let hovering = false;
+    let resumed = false;
+    let visible = true;
+    let progress;
     let revision = 0;
-    const message = gallery.querySelector('.scene-feedback');
-    let previous;
-    const choose = async (index, keyboard) => {
-      const request = ++revision;
-      index = (index + frames.length) % frames.length;
-      requested = index;
-      message.textContent = '';
-      const { source, alt } = frames[index].dataset;
-      let picture;
-      if (source) {
-        picture = document.createElement('picture');
-        picture.className = 'location-layer';
-        const mobile = document.createElement('source');
-        mobile.media = '(max-aspect-ratio: 4/5)';
-        mobile.srcset = '/assets/' + source + '-mobile.webp';
-        const img = new Image();
-        img.alt = alt;
-        picture.append(mobile, img);
-        img.src = '/assets/' + source + '.webp';
-        try { await img.decode(); } catch {
-          if (request === revision) {
-            requested = current;
-            message.textContent = 'Photo unavailable. ';
-            const link = labels[index].cloneNode(true);
-            link.hidden = false;
-            link.textContent = 'Explore ' + labels[index].textContent.trim();
-            message.append(link);
-          }
-          return;
-        }
+
+    function blocked() {
+      const reading = hovering || hero.matches(':focus-within');
+      return paused || (!resumed && reading) || reduced.matches || document.hidden || !visible ||
+        document.documentElement.classList.contains('drawer-visible') ||
+        !!document.querySelector('#retreat-concierge[open]');
+    }
+
+    // The progress line is the clock. Pausing preserves the time left on the current slide.
+    function sync() {
+      const hold = blocked();
+      hero.toggleAttribute('data-paused', hold);
+      rotation.hidden = reduced.matches;
+      if (reduced.matches) {
+        progress?.cancel();
+        progress = undefined;
+        return;
       }
-      if (request !== revision || index === current) return;
-      const old = previous;
-      previous = picture;
-      current = index;
-      if (picture) hero.insertBefore(picture, hero.querySelector('.intro'));
-      hero.toggleAttribute('data-area', !!index);
-      film.hidden = !!index;
-      cover.setAttribute('aria-hidden', String(!!index));
-      frames.forEach((frame, i) => {
-        frame.setAttribute('aria-pressed', String(index === i));
-        labels[i].hidden = index !== i;
-      });
-      hero.dispatchEvent(new Event('scenechange'));
-      if (!reduced.matches && !keyboard) {
-        const fade = {duration: 680, easing: 'cubic-bezier(.22,.68,.24,1)'};
-        picture?.animate([{opacity: 0, transform: 'scale(1.04)'}, {opacity: 1, transform: 'scale(1)'}], fade);
-        if (old) {
-          old.setAttribute('aria-hidden','true');
-          old.animate([{opacity: 1},{opacity: 0}], fade).onfinish = () => old.remove();
+      if (!progress) {
+        progress = steps[index].querySelector('.step-track span').animate(
+          [{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}],
+          {duration, fill: 'both'},
+        );
+        progress.onfinish = () => {
+          if (!blocked()) show(index + 1, false);
+        };
+      }
+      if (hold && progress.playState !== 'paused') progress.pause();
+      else if (!hold && progress.playState !== 'running') progress.play();
+    }
+
+    // Leave the first paint to the cover. A manual selection can bring loading forward.
+    const prepare = () => hero.setAttribute('data-ready', '');
+    setTimeout(prepare, 2100);
+
+    async function show(next, manual, moveFocus = false) {
+      prepare();
+      const request = ++revision;
+      const direction = next < index ? -1 : 1;
+      for (let tried = 0; tried < slides.length; tried++, next += direction) {
+        next = (next + slides.length) % slides.length;
+        if (next === index) break;
+        const image = slides[next].querySelector('img');
+        try {
+          await image.decode();
+        } catch {
+          if (request !== revision) return;
+          // A failed photograph must never strand the Previous and Next controls.
+          if (manual) status.textContent = 'Photo unavailable. Advancing to the next service.';
+          continue;
         }
-      } else old?.remove();
-    };
-    toolbar.hidden = false;
-    toolbar.addEventListener('click', e => {
+        if (request !== revision || (!manual && blocked())) return;
+        // Hold the outgoing crop in place during the crossfade.
+        hero.querySelector('[data-leaving]')?.removeAttribute('data-leaving');
+        slides[index].setAttribute('data-leaving', '');
+        index = next;
+        slides.forEach((panel, i) => {
+          const active = i === index;
+          panel.toggleAttribute('data-active', active);
+          if (i === 0) {
+            // Retain the one page heading for assistive technology throughout the cycle.
+            panel.querySelectorAll('picture, .intro > :not(h1)').forEach(el => {
+              el.toggleAttribute('inert', !active);
+            });
+          } else {
+            panel.toggleAttribute('inert', !active);
+            if (active) panel.removeAttribute('aria-hidden');
+            else panel.setAttribute('aria-hidden', 'true');
+          }
+          steps[i].setAttribute('aria-pressed', String(active));
+        });
+        if (manual) status.textContent = slides[index].getAttribute('aria-label') + '. ' +
+          slides[index].querySelector('.display').textContent;
+        break;
+      }
+      if (moveFocus) steps[index].focus({preventScroll: true});
+      progress?.cancel();
+      progress = undefined;
+      sync();
+    }
+
+    hero.addEventListener('transitionend', e => {
+      if (e.propertyName === 'opacity' && e.target.matches('.scene-photo')) {
+        e.target.closest('[data-leaving]')?.removeAttribute('data-leaving');
+      }
+    });
+    controls.hidden = false;
+    controls.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button) return;
-      const step = Number(button.dataset.step);
-      choose(step ? requested + step : frames.indexOf(button), e.detail === 0);
+      if (button === rotation) {
+        paused = !paused;
+        // A deliberate Resume takes priority over the button's own hover/focus hold.
+        resumed = !paused;
+        rotation.toggleAttribute('data-stopped', paused);
+        rotation.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides');
+        status.textContent = paused ? 'Automatic slides paused.' : 'Automatic slides resumed.';
+        sync();
+        return;
+      }
+      show(button.hasAttribute('data-step') ? index + Number(button.dataset.step) : steps.indexOf(button), true);
     });
-    toolbar.addEventListener('keydown', e => {
+    controls.addEventListener('keydown', e => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      const i = (requested + (e.key === 'ArrowRight' ? 1 : -1) + frames.length) % frames.length;
-      frames[i].focus({preventScroll: true});
-      choose(i, true);
+      show(index + (e.key === 'ArrowRight' ? 1 : -1), true, true);
     });
+    hero.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      hovering = true;
+      resumed = false;
+      sync();
+    });
+    hero.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      hovering = false;
+      sync();
+    });
+    hero.addEventListener('focusin', () => {
+      resumed = false;
+      sync();
+    });
+    hero.addEventListener('pointerover', e => {
+      if (resumed && e.pointerType !== 'touch' && !rotation.contains(e.target)) {
+        resumed = false;
+        sync();
+      }
+    });
+    hero.addEventListener('focusout', () => queueMicrotask(sync));
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pageshow', sync);
+    const overlays = new MutationObserver(sync);
+    overlays.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+    const chat = document.getElementById('retreat-concierge');
+    if (chat) overlays.observe(chat, {attributes:true, attributeFilter:['open']});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(hero);
+    }
+    sync();
   }
 
   const day = document.querySelector('.day-layout');

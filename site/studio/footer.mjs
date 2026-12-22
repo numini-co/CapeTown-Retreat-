@@ -1,79 +1,79 @@
 // The final invitation picks up the decision the reader has just been weighing.
 const invitations = {
   '/': [
-    'Who’s coming to Cape Town?',
+    'Who’s coming to <em>Cape Town?</em>',
     'Send your dates, group size and any bookings you’ve made. We’ll help you decide what to arrange locally.',
   ],
   '/corporate-retreats/': [
-    'What’s on the agenda?',
+    'What’s on <em>the agenda?</em>',
     'Share the meeting that matters most, how many people are flying in and where they’ll stay. We’ll plan the day around it.',
   ],
   '/private-wellness-retreats/': [
-    'Make room for your practice.',
+    'Make room for <em>your practice.</em>',
     'Tell us when you teach and what each session needs. We’ll plan room changes, meals and arrivals around your timetable.',
   ],
   '/villa-partners/': [
-    'What could your villa host?',
+    'What could <em>your villa host?</em>',
     'Send the property details, guest limits and house rules. We’ll look at which retreat formats could work in the space.',
   ],
   '/programmes/': [
-    'Where could we lend a hand?',
+    'Where could we <em>lend a hand?</em>',
     'Tell us what you’ve booked and which parts you’d like us to run, from a single dinner to the whole stay.',
   ],
   '/our-team/': [
-    'Introduce us to your group.',
+    'Introduce us to <em>your group.</em>',
     'Share your programme and tell us who’s leading it. We’ll agree who handles each part of the stay on the ground.',
   ],
   '/locations/': [
-    'Where will your days unfold?',
+    'Where will your <em>days unfold?</em>',
     'Tell us where your group needs to be each day. We’ll compare settings, travel times and space for your sessions.',
   ],
   '/locations/camps-bay-atlantic-seaboard/': [
-    'Planning a stay by the sea?',
+    'Planning a stay <em>by the sea?</em>',
     'Share your villa shortlist and the sessions you’d like to hold outside. We’ll check access, shelter and indoor alternatives.',
   ],
   '/locations/cape-winelands/': [
-    'A day on the estate.',
+    'A day <em>on the estate.</em>',
     'Tell us where guests will sleep and when you’d like to gather. We’ll check the journey out and the last transfer home.',
   ],
   '/locations/city-bowl-waterfront/': [
-    'Bring the team into town.',
+    'Bring the team <em>into town.</em>',
     'Send the meeting address, arrival times and dinner plans. We’ll check how everyone moves between them.',
   ],
   '/locations/constantia/': [
-    'Gather in the gardens.',
+    'Gather in <em>the gardens.</em>',
     'Tell us how you’d like to use the grounds. We’ll check seating, privacy and a sheltered space for the same group.',
   ],
   '/guides/': [
-    'What’s still undecided?',
+    'What’s still <em>undecided?</em>',
     'Bring the questions left on your list. We’ll work through the venue, timetable or budget with you.',
   ],
   '/guides/cape-town-offsite-itinerary/': [
-    'Make these three days yours.',
+    'Make these three <em>days yours.</em>',
     'Send the arrival window, the one session everyone must attend and the earliest flight home. We’ll map out the time in between.',
   ],
   '/guides/cape-town-retreat-venues-vs-villas/': [
-    'Down to two venues?',
+    'Down to <em>two venues?</em>',
     'Share both options and a typical day’s programme. We’ll compare how each space would work for your group.',
   ],
   '/guides/corporate-retreat-cost-cape-town/': [
-    'Put a figure to your plans.',
+    'Put a figure to <em>your plans.</em>',
     'Share two likely headcounts and what the budget needs to cover. We’ll separate fixed costs from the cost of each extra guest.',
   ],
   '/guides/private-chef-in-villa-wellness-cape-town/': [
-    'Who’s at the table?',
+    'Who’s at <em>the table?</em>',
     'Tell us how many people are eating, when sessions end and what the kitchen offers. We’ll help you brief the chef.',
   ],
   '/guides/small-group-indoor-team-building-cape-town/': [
-    'How will you use the room?',
+    'How will you use <em>the room?</em>',
     'Share the room layout, group size and what you want the team to practise. We’ll help you choose a format that fits.',
   ],
   '/guides/villa-retreat-compliance-checklist-cape-town/': [
-    'Still waiting on a few answers?',
+    'Still waiting on <em>a few answers?</em>',
     'Send the villa details and the checks you’ve marked. We’ll help you identify what to confirm with the property manager.',
   ],
   '/contact/': [
-    'Ready to share your plans?',
+    'Ready to share <em>your plans?</em>',
     'Review your details and open WhatsApp when you’re ready. You choose when to send the message.',
   ],
 };
@@ -82,7 +82,7 @@ const terrace = `<picture class="cape-terrace">
   <source media="(max-width: 680px)" type="image/avif" srcset="/media/mobile.avif" width="820" height="795">
   <source media="(max-width: 680px)" srcset="/media/mobile.webp" width="820" height="795">
   <img src="/media/terrace-1440.webp" srcset="/media/terrace-1080.webp 1080w, /media/terrace-1440.webp 1440w, /media/terrace-1774.webp 1774w"
-    sizes="100vw" alt="" width="1440" height="720" loading="lazy" decoding="async" fetchpriority="low">
+    sizes="(max-width:680px) 86vw, (max-width:1600px) 39vw, 590px" alt="" width="1440" height="720" loading="lazy" decoding="async" fetchpriority="low">
 </picture>`;
 
 const localTime = `<div class="cape-time">
@@ -107,16 +107,23 @@ export function renderFooter(footer, route) {
   if (!action || !directory?.includes('<div class="foot-brand">')) {
     throw Error('Missing footer navigation or enquiry link on ' + route);
   }
+  // Let the existing home link sign the directory, in the same order as keyboard focus.
+  const signature = directory.match(/<a [^>]*class="brand"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  if (!signature) throw Error('Missing footer signature on ' + route);
   const links = directory
+    .replace(signature, '')
+    .replace('<div class="foot-meta">', '<div class="cape-signature">' + signature + '</div><div class="foot-meta">')
     .replace(/(<div class="foot-brand">[\s\S]*?<\/p>)/, '$1' + localTime)
     .replaceAll(`<a class="" href="${route}">`, `<a aria-current="page" href="${route}">`);
   return `<footer class="cape-footer">
     <section class="closing" aria-labelledby="cape-invitation">
-      ${terrace}
       <div class="wrap">
-        <h2 id="cape-invitation">${title}</h2>
-        <p>${body}</p>
-        ${action}
+        <div class="invitation-copy">
+          <h2 id="cape-invitation">${title}</h2>
+          <p>${body}</p>
+          ${action.replace(/href="(\/contact\/\?[^"#]+)"/, 'href="$1#brief"')}
+        </div>
+        <div class="terrace-view">${terrace}</div>
       </div>
     </section>
     <div class="wrap">${links}</div>

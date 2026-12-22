@@ -18,18 +18,18 @@ const briefs = {
   ],
   '/private-wellness-retreats/': [
     'yoga', 'While you teach', 'Who takes the call during class?',
-    'Greg helps shape host-led programmes. David works on delivery. If a driver calls while guests are arriving, one person may need to stay at the gate. Ask for the names, hours and cost of a second person before you promise an uninterrupted session.',
+    'Say a driver arrives at 11:45 while you teach until noon. One person meets the car. A second person cues the kitchen when you finish. Ask us to quote those 15 minutes of overlap, check any minimum shift and agree who can approve extra time.',
     ['Meet Greg and David', team[1]], shiftSheet,
   ],
   '/villa-partners/': [
     'hotel', 'Protect the next check-in', 'The keys are back. The chairs are still here.',
-    'Put a collection deadline and a named contact in the house instructions. If the van misses its slot, the manager decides whether storage is possible. Agree who waits, who approves another vehicle and who pays before the first delivery.',
+    'For example, the hire van is due by 10:00. At 10:15 the named hire contact calls the backup driver. Before delivery, agree who may approve that cost, who pays for waiting and where chairs can go. Record the outstanding items separately when the manager accepts the keys.',
     shiftSheet, ['Meet the operations team', team[1]],
   ],
   '/programmes/': [
     'chef', 'Private groups', 'Just dinner, or help with the whole stay?',
-    'For a meal alone, check myCHEF’s published dining fees, minimums and grocery terms. If you also need help with the house, arrivals or staff, send us one brief. We can coordinate those bookings and show the hospitality and planning costs separately.',
-    priceList, request('Discuss a private stay', 'chef', 'private'),
+    'For dinner alone, ask myCHEF for a quote covering food, service and clearing. If guests also need transfers, extra staff or help with the villa, send Retreat Partners one brief. Ask for our coordination fee and the chef’s costs on separate lines.',
+    ['Dinner only · myCHEF prices', priceList[1]], request('Help with the stay', 'chef', 'private'),
   ],
   '/our-team/': [
     'team', 'First conversation', 'Check the team for your dates',
@@ -92,9 +92,9 @@ const briefs = {
     venueSheet, ['Discuss a villa partnership', '/villa-partners/'],
   ],
   '/guides/private-chef-in-villa-wellness-cape-town/': [
-    'chef', 'Before you choose a menu', 'Check the dinner minimum first',
-    'Compare your table size with myCHEF’s published dinner minimums. For several days, check the villa chef schedule instead. Ask which groceries, servers, travel and clearing hours are extra. These are the partner’s food service terms. Ask us separately for the cost of coordinating your stay.',
-    priceList, checks,
+    'chef', 'Choosing a supplier', 'One dinner or a managed stay?',
+    'For a single dinner, ask myCHEF to confirm the minimum, groceries, staff and clearing time. Already have a chef? We can arrange arrivals, table hire and the villa handover around that booking. Ask us to quote just those tasks so you can compare the extra cost.',
+    ['Dinner only · myCHEF prices', priceList[1]], request('Plan the rest of the stay', 'chef', 'private'), checks,
   ],
 };
 
@@ -119,17 +119,17 @@ function clientRoutes() {
 }
 
 function peopleIndex() {
-  const people = [['David','Operations'],['Greg','Wellness programmes'],['Theo','Menus and service']];
+  const people = [['David','Operations'],['Greg','Retreat design'],['Theo','Brand strategy']];
   return `<section class="team-intro wrap" aria-labelledby="local-team">
     <div><p class="section-tag">${icon('team',25)}Retreat Partners</p><h2 id="local-team">Who’s behind the plan?</h2>
-    <p>Start with the people who plan the work. For your dates, ask who will be on site and who takes over when a shift ends.</p>
+    <p>Meet the people who design your retreat and coordinate the stay. For your dates, ask who will be on site and who takes over at each handover.</p>
     ${link(['Meet the team and our hospitality partner', team[1]])}</div>
     <div class="team-images">${people.map(([name,role]) => `<figure><img alt="" width="360" height="450" src="/media/portrait-${name.toLowerCase()}-360.webp" loading="lazy" decoding="async"><figcaption><strong>${name}</strong>${role}</figcaption></figure>`).join('')}</div>
   </section>`;
 }
 
 function contactCheck() {
-  return `<div class="shared-contact"><p>Ask for Retreat Partners on the shared line. David works on operations, Greg on wellness programmes and Theo on menus. Before you book, check the name of the contracting party, each supplier’s terms and who is assigned to your dates.</p>
+  return `<div class="shared-contact"><p>Ask for Retreat Partners on the shared line. David leads operations, Greg designs the retreat and Theo shapes the brand and guest experience. Before you book, check the name of the contracting party, each supplier’s terms and who is assigned to your dates.</p>
     ${link(['Check the shared line on myCHEF’s site', 'https://mychefs.co.za/contact/'])}
     ${link(shiftSheet)}</div>`;
 }
