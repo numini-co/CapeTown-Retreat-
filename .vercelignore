@@ -8,3 +8,4 @@ seo/
 *.zip
 .env*
 site/dist/
+!site/studio/static/media/cape-town-retreat-brief.pdf
