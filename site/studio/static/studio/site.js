@@ -270,3 +270,257 @@ function setupNavigation(nav) {
   first.disabled = false;
   first.hidden = false;
 })();
+
+(() => {
+  const film = document.querySelector(".hero, .rc-commercial");
+  if (film) {
+    const control = film.querySelector(".rc-motion");
+    control.addEventListener("click", () => {
+      control.setAttribute(
+        "aria-pressed",
+        String(control.getAttribute("aria-pressed") !== "true"),
+      );
+    });
+    film.classList.add("rc-film");
+  }
+  const launch = document.getElementById("retreat-chat");
+  const dialog = document.getElementById("retreat-concierge");
+  if (!dialog || !dialog.showModal) return;
+  const choose = dialog.querySelector("#rc-choose");
+  const write = dialog.querySelector("#rc-write");
+  const close = dialog.querySelector(".rc-close");
+  const back = dialog.querySelector(".rc-back");
+  const message = dialog.querySelector("#rc-message");
+  const send = dialog.querySelector(".rc-send");
+  const error = dialog.querySelector("#rc-error");
+  const viewport = dialog.querySelector(".rc-scroll");
+  const introductions = {
+    host: "I’m hosting a retreat and would like local support while I lead the programme. Can we discuss the arrangements?",
+    company:
+      "We’re planning a corporate retreat or team offsite. Could we discuss venues, meeting setup and the schedule?",
+    agency:
+      "I’m planning a group retreat for a travel client. Can we discuss white-label support and who will manage guest communication?",
+    private:
+      "I’m exploring a private group retreat in Cape Town. Could we discuss the dates, group size and what’s possible?",
+    villa:
+      "I’d like to discuss hosting a retreat at our property. Can we review guest services, supplier access and venue requirements?",
+    other:
+      "I have a question about planning a retreat in Cape Town. Could you help me with the details?",
+  };
+  const drafts = new Map();
+  let current;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const compact = matchMedia("(max-width: 680px), (max-height: 520px)");
+  const invitationKey = "rp-concierge-invited";
+  let invite = compact.matches && !reduce.matches && Boolean(film);
+  try {
+    if (sessionStorage.getItem(invitationKey)) invite = false;
+  } catch {
+    invite = false;
+  }
+  let collapsed = false;
+  function seen() {
+    if (invite) {
+      try {
+        sessionStorage.setItem(invitationKey, "1");
+      } catch {
+        /* Private browsing. */
+      }
+      invite = false;
+    }
+  }
+
+  // Shrink before covering reading or navigation controls. The drawer always wins.
+  launch.hidden = false;
+  const protectedItems = [
+    ...document.querySelectorAll(
+      "header,main a,main button,main summary,main input,main select,main textarea,main h1,.lead,.display,footer a",
+    ),
+  ];
+  const visible = new Set(protectedItems);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      schedule();
+    });
+    for (const item of protectedItems) observer.observe(item);
+  }
+  const label = launch.querySelector(".rc-invite>span");
+  const portrait = launch.querySelector(".rc-photo");
+  let scheduled = false;
+  function layout() {
+    scheduled = false;
+    if (dialog.open) return;
+    const rect = portrait.getBoundingClientRect();
+    const focused = document.activeElement;
+    const right = launch.getBoundingClientRect().right;
+    const compactLeft = right - rect.width - 10;
+    const width = label.scrollWidth;
+    let small =
+      collapsed ||
+      invite ||
+      (compact.matches && window.scrollY > 36) ||
+      compactLeft - width < 12;
+    let away = Boolean(
+      focused?.closest("form input,form textarea,form select"),
+    );
+    for (const item of visible) {
+      const r = item.getBoundingClientRect();
+      if (
+        !r.width ||
+        !r.height ||
+        r.bottom < rect.top - 11 ||
+        r.top > rect.bottom + 11
+      )
+        continue;
+      if (r.right > compactLeft - width - 7) small = true;
+      if (r.right > compactLeft - 7 && r.left < right + 7) away = true;
+    }
+    launch.toggleAttribute("data-away", away && focused !== launch);
+    launch.toggleAttribute("data-small", small);
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(layout);
+    }
+  }
+  layout();
+  document.fonts.ready.then(schedule);
+  for (const type of ["scroll", "resize", "pageshow"])
+    addEventListener(type, schedule, { passive: true });
+  for (const type of ["focusin", "focusout", "toggle"])
+    document.addEventListener(type, schedule, true);
+  if (invite)
+    setTimeout(() => {
+      if (
+        !invite ||
+        dialog.open ||
+        document.hidden ||
+        scrollY > 36 ||
+        launch.hasAttribute("data-away") ||
+        document.querySelector("nav details[open]")
+      )
+        return;
+      seen();
+      if (!reduce.matches) launch.setAttribute("data-inviting", "");
+      layout();
+      setTimeout(() => launch.removeAttribute("data-inviting"), 400);
+    }, 5200);
+
+  function url() {
+    const link = new URL("https://wa.me/" + dialog.dataset.digits);
+    link.searchParams.set("text", message.value.trim());
+    return link.href;
+  }
+  function validateDraft() {
+    const invalid = !message.value.trim()
+      ? "Enter your question to continue."
+      : url().length > 2000
+        ? "Please shorten the message for WhatsApp."
+        : "";
+    error.textContent = invalid;
+    message.setAttribute("aria-invalid", String(Boolean(invalid)));
+    send.disabled = Boolean(invalid);
+    return !invalid;
+  }
+  function restoreChoices() {
+    write.hidden = true;
+    choose.hidden = false;
+    viewport.scrollTop = 0;
+  }
+  launch.addEventListener("click", () => {
+    seen();
+    restoreChoices();
+    document.documentElement.classList.add("rc-lock");
+    dialog.showModal();
+    launch.setAttribute("aria-expanded", "true");
+    close.focus({ preventScroll: true });
+    resizeForKeyboard();
+  });
+  launch.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      seen();
+      collapsed = true;
+      layout();
+    }
+  });
+  function dismiss() {
+    if (dialog.open) dialog.close();
+  }
+  close.addEventListener("click", dismiss);
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("rc-lock");
+    launch.setAttribute("aria-expanded", "false");
+    dialog.style.removeProperty("--rc-max");
+    dialog.style.removeProperty("bottom");
+    launch.focus({ preventScroll: true });
+    schedule();
+  });
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dismiss();
+  });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const last = choose.hidden
+      ? send.disabled
+        ? message
+        : send
+      : choose.querySelector("button:last-child");
+    if (e.shiftKey && document.activeElement === close) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      close.focus();
+    }
+  });
+  choose.addEventListener("click", (e) => {
+    const option = e.target.closest("button[data-topic]");
+    if (!option) return;
+    current = option;
+    const topic = option.dataset.topic;
+    dialog.querySelector("#rc-topic").textContent = option.textContent.trim();
+    message.value =
+      drafts.get(topic) ??
+      "Hello Retreat Partners Cape Town, " + introductions[topic];
+    validateDraft();
+    choose.hidden = true;
+    write.hidden = false;
+    viewport.scrollTop = 0;
+    back.focus({ preventScroll: true });
+  });
+  message.addEventListener("input", () => {
+    drafts.set(current.dataset.topic, message.value);
+    validateDraft();
+  });
+  back.addEventListener("click", () => {
+    restoreChoices();
+    current.focus();
+  });
+  send.addEventListener("click", () => {
+    if (validateDraft()) window.open(url(), "_blank", "noopener,noreferrer");
+  });
+  // Keep the dialog in the visual viewport when an on-screen keyboard reduces it.
+  function resizeForKeyboard() {
+    const vv = window.visualViewport;
+    if (!dialog.open || !vv || vv.scale !== 1) return;
+    const occluded = window.innerHeight - vv.height;
+    if (occluded > 80) {
+      dialog.style.bottom = Math.max(0, occluded - vv.offsetTop) + 8 + "px";
+      dialog.style.setProperty(
+        "--rc-max",
+        Math.max(100, vv.height - 16) + "px",
+      );
+    } else {
+      dialog.style.removeProperty("--rc-max");
+      dialog.style.removeProperty("bottom");
+    }
+  }
+  window.visualViewport?.addEventListener("resize", resizeForKeyboard);
+  window.visualViewport?.addEventListener("scroll", resizeForKeyboard);
+  addEventListener("pagehide", dismiss);
+})();

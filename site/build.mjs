@@ -102,6 +102,10 @@ for (let i = 0; i < pages.length; i++) {
   descriptions.add(description);
   fragments.set(route, new Set([...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])));
   links.set(route, [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => new URL(match[1], base + route)).filter(link => link.origin === base));
+  if ((html.match(/id="retreat-chat"/g) || []).length !== 1 ||
+      (html.match(/id="retreat-concierge"/g) || []).length !== 1 ||
+      (html.match(/data-topic="/g) || []).length !== 6 ||
+      !html.includes('data-digits="' + digits + '"')) throw Error('Check shared line and chat options on ' + route);
   if (route === '/contact/' && !html.includes('id="direct-chat" href="https://wa.me/' + digits + '?text=Hello%20Retreat%20Partners%20Cape%20Town')) throw Error('Missing public chat link');
   if (html.includes('INSERT VERIFIED')) throw Error(`Unresolved placeholder on ${route}`);
   if (/>undefined</.test(html) || /"undefined"/.test(html)) throw Error(`Undefined value rendered on ${route}`);
