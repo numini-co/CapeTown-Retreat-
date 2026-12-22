@@ -224,6 +224,53 @@ function setupNavigation(nav) {
   window.addEventListener("afterprint", () => {
     for (const el of document.querySelectorAll(".paper-value")) el.remove();
   });
+  // Only the numbers of checked options travel between pages. The contact
+  // page maps them to authored requests. Do not echo text from the URL.
+  const panel = document.querySelector("[data-choice-page]");
+  if (panel) {
+    const checks = Array.from(panel.querySelectorAll("input[type=checkbox]"));
+    const cta = panel.querySelector(".priority-next a");
+    const base = new URL(cta.href);
+    const source = panel.dataset.choicePage;
+    const selected = () =>
+      checks
+        .filter((c) => c.checked)
+        .map((c) => c.value)
+        .join("");
+    function update() {
+      const codes = selected();
+      const url = new URL(base);
+      if (codes && source !== "contact") url.searchParams.set("items", codes);
+      cta.href = url.pathname + url.search + url.hash;
+      cta.querySelector("span").textContent = codes
+        ? "Add to my brief"
+        : "Start my brief";
+      panel.querySelector(".priority-status").textContent = codes.length
+        ? codes.length +
+          (codes.length === 1 ? " priority selected" : " priorities selected")
+        : "";
+    }
+    for (const input of checks) input.hidden = false;
+    panel.querySelector(".priority-help").hidden = false;
+    panel.classList.add("is-interactive");
+    panel.addEventListener("change", update);
+    window.addEventListener("pageshow", update);
+    update();
+    if (source === "contact")
+      cta.addEventListener("click", (event) => {
+        const codes = selected();
+        if (
+          !codes ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        seedGoals("contact", codes, true);
+      });
+  }
   const form = document.querySelector("#brief");
   if (!form) return;
   const field = (name) => form.elements.namedItem(name);
@@ -235,6 +282,33 @@ function setupNavigation(nav) {
   const source = document.querySelector("#direct-chat").href;
   const audience = field("audience");
   const params = new URLSearchParams(location.search);
+  function seedGoals(id, codes, local = false) {
+    if (!id || !codes || !/^(?:1|2|3|12|13|23|123)$/.test(codes)) return;
+    const target = field("goals");
+    const data = JSON.parse(target.dataset.options);
+    if (!Object.hasOwn(data, id) || !Array.isArray(data[id])) return;
+    const selected = Array.from(codes, (n) => data[id][Number(n) - 1]);
+    const prior = target.value.trim();
+    const text = [prior, ...selected.filter((item) => !prior.includes(item))]
+      .filter(Boolean)
+      .join("\n");
+    target.closest("label").hidden = false;
+    if (text.length <= target.maxLength) target.value = text;
+    else
+      target.setCustomValidity(
+        "Please shorten your priorities to add more, or keep the current ones.",
+      );
+    if (local) {
+      invalidate();
+      target.focus();
+      target.scrollIntoView({ block: "center" });
+      if (!target.validity.valid) {
+        target.reportValidity();
+        target.setCustomValidity("");
+      }
+    }
+  }
+  seedGoals(params.get("from"), params.get("items"));
   const suggested = params.get("audience");
   if (
     suggested &&
@@ -258,7 +332,10 @@ function setupNavigation(nav) {
     );
     const request = selection.hidden
       ? field("scope").selectedOptions[0].textContent
-      : tasks.join(", ") || "Still to decide";
+      : tasks.join(", ") ||
+        (field("goals").value.trim()
+          ? "As described in my priorities"
+          : "Still to decide");
     return (
       "Already arranged: " +
       (ready.join(", ") || "Open for discussion") +
@@ -302,6 +379,7 @@ function setupNavigation(nav) {
       dates: "Dates",
       brand: "Guest communications",
       budget: "Budget",
+      goals: "Priorities",
       notes: "Notes",
     }))
       add(label, values.get(key));
@@ -387,16 +465,25 @@ window.addEventListener("hashchange", openServiceAnchor);
       "I have a question about planning a retreat in Cape Town. Could you help me with the details?",
   };
   const enquiryContext = {
-    "/locations/camps-bay-atlantic-seaboard/": "We’re considering Camps Bay or the Atlantic Seaboard.",
+    "/locations/camps-bay-atlantic-seaboard/":
+      "We’re considering Camps Bay or the Atlantic Seaboard.",
     "/locations/constantia/": "We’re looking at a retreat in Constantia.",
-    "/locations/cape-winelands/": "We’re interested in a Cape Winelands retreat.",
-    "/locations/city-bowl-waterfront/": "We’re considering the City Bowl or Waterfront.",
-    "/guides/private-chef-in-villa-wellness-cape-town/": "I’d like to include private chef service.",
-    "/guides/corporate-retreat-cost-cape-town/": "I’d like help comparing costs.",
-    "/guides/cape-town-retreat-venues-vs-villas/": "I’d like help choosing between a venue and a villa.",
-    "/guides/cape-town-offsite-itinerary/": "I’d like help with an offsite itinerary.",
-    "/guides/small-group-indoor-team-building-cape-town/": "I’m interested in indoor workshops.",
-    "/guides/villa-retreat-compliance-checklist-cape-town/": "I’d like to discuss villa readiness.",
+    "/locations/cape-winelands/":
+      "We’re interested in a Cape Winelands retreat.",
+    "/locations/city-bowl-waterfront/":
+      "We’re considering the City Bowl or Waterfront.",
+    "/guides/private-chef-in-villa-wellness-cape-town/":
+      "I’d like to include private chef service.",
+    "/guides/corporate-retreat-cost-cape-town/":
+      "I’d like help comparing costs.",
+    "/guides/cape-town-retreat-venues-vs-villas/":
+      "I’d like help choosing between a venue and a villa.",
+    "/guides/cape-town-offsite-itinerary/":
+      "I’d like help with an offsite itinerary.",
+    "/guides/small-group-indoor-team-building-cape-town/":
+      "I’m interested in indoor workshops.",
+    "/guides/villa-retreat-compliance-checklist-cape-town/":
+      "I’d like to discuss villa readiness.",
   }[location.pathname];
   const drafts = new Map();
   let current;
@@ -424,7 +511,7 @@ window.addEventListener("hashchange", openServiceAnchor);
   launch.hidden = false;
   const protectedItems = [
     ...document.querySelectorAll(
-      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main label,main address,.lead,.display,footer a,footer p",
+      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main figcaption,main label,main address,.lead,.display,footer a,footer p",
     ),
   ];
   const visible = new Set(protectedItems);
@@ -447,8 +534,15 @@ window.addEventListener("hashchange", openServiceAnchor);
     if (focused === launch) return;
     const rect = launch.getBoundingClientRect();
     const top = rect.top + Number(launch.dataset.lift || 0);
-    const obstacles = Array.from(visible, (item) => item.getBoundingClientRect())
-      .filter((r) => r.width && r.height && r.right > rect.left - 8 && r.left < rect.right + 8);
+    const obstacles = Array.from(visible, (item) =>
+      item.getBoundingClientRect(),
+    ).filter(
+      (r) =>
+        r.width &&
+        r.height &&
+        r.right > rect.left - 8 &&
+        r.left < rect.right + 8,
+    );
     // Move above a control in the first view. Keep the button steady while reading.
     const offsets = [0];
     if (!scrollY) {
@@ -458,9 +552,13 @@ window.addEventListener("hashchange", openServiceAnchor);
       }
       offsets.sort((a, b) => a - b);
     }
-    const lift = offsets.find((n) => top - n > 72 && obstacles.every(
-      (r) => r.bottom < top - n - 11 || r.top > top - n + rect.height + 11,
-    ));
+    const lift = offsets.find(
+      (n) =>
+        top - n > 72 &&
+        obstacles.every(
+          (r) => r.bottom < top - n - 11 || r.top > top - n + rect.height + 11,
+        ),
+    );
     if (lift !== undefined && lift !== Number(launch.dataset.lift || 0)) {
       launch.dataset.lift = String(lift);
       launch.style.setProperty("--lift", lift + "px");
@@ -573,7 +671,8 @@ window.addEventListener("hashchange", openServiceAnchor);
     dialog.querySelector("#rc-topic").textContent = option.textContent.trim();
     message.value =
       drafts.get(topic) ??
-      "Hello Retreat Partners Cape Town, " + introductions[topic] +
+      "Hello Retreat Partners Cape Town, " +
+        introductions[topic] +
         (enquiryContext ? " " + enquiryContext : "");
     validateDraft();
     choose.hidden = true;
@@ -666,7 +765,9 @@ function startHeroFilm(hero, control) {
       movie.poster = frame.querySelector("img").currentSrc;
       movie.autoplay = true;
       movie.src = service
-        ? portrait.matches ? "/media/terrace-mobile.mp4" : "/media/cape-terrace-loop.mp4"
+        ? portrait.matches
+          ? "/media/terrace-mobile.mp4"
+          : "/media/cape-terrace-loop.mp4"
         : portrait.matches
           ? "/media/reveal-mobile.mp4"
           : "/media/reveal-desktop.mp4";
