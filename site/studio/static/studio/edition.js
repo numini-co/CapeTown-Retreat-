@@ -69,7 +69,8 @@
         if (next === index) break;
         const image = slides[next].querySelector('img');
         try {
-          await image.decode();
+          // Forced colours hide the pictures, so a lazy image may never load.
+          if (!matchMedia('(forced-colors: active)').matches) await image.decode();
         } catch {
           if (request !== revision) return;
           // A failed photograph must never strand the Previous and Next controls.
