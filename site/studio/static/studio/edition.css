@@ -531,3 +531,7 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
 @media screen and (max-width:680px) {
   .rc-services .trade-jump {margin-top:.46rem;font-size:.94rem}
 }
+/* Reserve room while the local draft fields initialise. The no-script contact stays compact. */
+@media screen and (scripting:enabled) {
+  #brief:has(> fieldset[hidden][disabled]) {min-height:min(65rem,100svh)}
+}
