@@ -228,7 +228,7 @@ function renderHeader(entry) {
       item.match.includes(entry.kind);
     return `<a href="${item.href}"${isCurrent ? ' aria-current="page"' : ''}>${loadIcon(item.icon, 'np-icon nav-icon')}<span>${esc(item.label)}</span></a>`;
   }).join('');
-  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}"><span>Plan Your Retreat</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</a></div></header>`;
+  return `<a class="skip" href="#main">Skip to content</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav aria-label="Main" id="menu">${navHtml}</nav><a class="button small" href="${contactUrlFor(entry)}"><span>Plan Your Retreat</span>${loadIcon('arrow-right', 'np-icon btn-icon')}</a></div><span class="scroll-progress" aria-hidden="true"></span></header>`;
 }
 
 function breadcrumbsFor(entry) {
@@ -314,6 +314,10 @@ function renderHero(entry, pageWaUrl, opts = {}) {
         ? `<a class="secondary-link" href="${esc(p.secondaryCta.href)}">${esc(p.secondaryCta.label)}</a>`
         : `<a class="secondary-link" href="${pageWaUrl}" data-wa-direct target="_blank" rel="noopener noreferrer">Contact Us</a>`;
   const metaHtml = opts.metaHtml || '';
+  const scrollCue =
+    entry.kind === 'home'
+      ? '<a class="hero-scroll" href="#what-we-do" aria-label="Scroll to overview"><span>Scroll</span><span class="hero-scroll-line" aria-hidden="true"></span></a>'
+      : '';
 
   return `<section class="hero">${renderPicture(shots[0], { isHero: true, cls: 'cover', fallbackAlt: p.h1 })}
   <div class="wrap first">
@@ -322,6 +326,7 @@ function renderHero(entry, pageWaUrl, opts = {}) {
     ${metaHtml}
     <div class="actions">${ctaButton(primaryLabel, contactUrlFor(entry))}${secondary}</div>
   </div>
+  ${scrollCue}
 </section>`;
 }
 
