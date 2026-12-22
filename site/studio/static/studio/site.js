@@ -157,6 +157,73 @@ function setupNavigation(nav) {
     printSheet.hidden = false;
     printSheet.addEventListener("click", () => window.print());
   }
+  const budget = document.querySelector("[data-comparison]");
+  if (budget) {
+    const counts = [...budget.querySelectorAll(".headcounts input")];
+    const quotes = [...budget.querySelectorAll(".offers fieldset")];
+    const results = budget.querySelector(".totals");
+    const format = new Intl.NumberFormat("en-ZA", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    function calculate() {
+      const entries = [];
+      const valid = (input) =>
+        input.validity.valid && Number.isFinite(input.valueAsNumber);
+      for (const [index, quote] of quotes.entries()) {
+        const fields = [...quote.querySelectorAll("input")];
+        if (!fields.every(valid)) continue;
+        const [fixed, rate, separate] = fields.map((input) =>
+          Math.round(input.valueAsNumber * 100),
+        );
+        for (const count of counts) {
+          if (!valid(count)) continue;
+          const people = count.valueAsNumber;
+          const total = (fixed + separate + rate * people) / 100;
+          const row = document.createElement("p");
+          row.textContent =
+            "Quote " +
+            (index === 0 ? "A" : "B") +
+            " · " +
+            people +
+            (people === 1 ? " guest" : " guests") +
+            " · Total " +
+            format.format(total) +
+            " · Per guest " +
+            format.format(total / people);
+          entries.push(row);
+        }
+      }
+      if (budget.querySelector("input:invalid")) {
+        const hint = document.createElement("p");
+        hint.textContent =
+          "Use whole guest counts from 1 to 10,000 and non-negative amounts with up to two decimal places. Check the highlighted fields.";
+        entries.push(hint);
+      }
+      results.replaceChildren(...entries);
+    }
+    budget.addEventListener("input", calculate);
+    window.addEventListener("pageshow", calculate);
+    calculate();
+  }
+  // Use text nodes for paper copies so long notes cannot be clipped by a text box.
+  const localNotes = document.querySelectorAll(".print-guide textarea");
+  window.addEventListener("beforeprint", () => {
+    for (const field of localNotes) {
+      if (
+        !field.value ||
+        field.nextElementSibling?.classList.contains("paper-value")
+      )
+        continue;
+      const value = document.createElement("span");
+      value.className = "paper-value";
+      value.textContent = field.value;
+      field.after(value);
+    }
+  });
+  window.addEventListener("afterprint", () => {
+    for (const el of document.querySelectorAll(".paper-value")) el.remove();
+  });
   const form = document.querySelector("#brief");
   if (!form) return;
   const field = (name) => form.elements.namedItem(name);
@@ -527,7 +594,7 @@ function setupNavigation(nav) {
 
 // The responsive picture is always present and paints before any movie request.
 function startTerrace(hero, control) {
-  const wide = matchMedia("(min-width: 681px) and (min-aspect-ratio: 6/5)");
+  const portrait = matchMedia("(max-aspect-ratio: 4/5)");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const savings = matchMedia("(prefers-reduced-data: reduce)");
   const connection = navigator.connection;
@@ -544,17 +611,18 @@ function startTerrace(hero, control) {
     visible = false,
     failed = false;
   const allowed = () =>
-    wide.matches &&
     motion.matches &&
     !savings.matches &&
     !connection?.saveData &&
     !/2g|3g/.test(connection?.effectiveType || "");
   function sync() {
     const use = allowed() && !failed;
+    hero.classList.toggle("still", !allowed());
     const stopped =
       control.getAttribute("aria-pressed") === "true" ||
       document.hidden ||
       !visible ||
+      document.querySelector(".terrace-toggle.playing") ||
       document.querySelector("html.drawer-visible,#retreat-concierge[open]");
     if (!use || stopped) {
       movie.pause();
@@ -572,7 +640,9 @@ function startTerrace(hero, control) {
     if (!warm || !movie.paused) return;
     if (!movie.hasAttribute("src")) {
       hero.querySelector("picture").after(movie);
-      movie.src = "/media/cape-terrace-loop.mp4";
+      movie.src = portrait.matches
+        ? "/media/reveal-mobile.mp4"
+        : "/media/reveal-desktop.mp4";
     }
     movie.play().catch((e) => {
       if (e.name !== "AbortError") fail();
@@ -603,8 +673,18 @@ function startTerrace(hero, control) {
     attributes: true,
     attributeFilter: ["class"],
   });
-  for (const item of [motion, savings, wide, connection])
+  portrait.addEventListener("change", () => {
+    failed = false;
+    movie.pause();
+    hero.classList.remove("has-film");
+    movie.classList.remove("is-playing");
+    movie.removeAttribute("src");
+    movie.load();
+    sync();
+  });
+  for (const item of [motion, savings, connection])
     item?.addEventListener?.("change", sync);
+  document.addEventListener("terrace-state", sync);
   control.addEventListener("click", sync);
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("pagehide", () => movie.pause());
@@ -626,3 +706,80 @@ function startTerrace(hero, control) {
   if (document.readyState === "complete") ready();
   else addEventListener("load", ready, { once: true });
 }
+
+// The second, silent setup clip only loads on a deliberate request.
+(() => {
+  const feature = document.querySelector(".terrace-feature");
+  if (!feature || !("IntersectionObserver" in window)) return;
+  const video = document.createElement("video");
+  if (!video.canPlayType("video/mp4")) return;
+  const button = feature.querySelector(".terrace-toggle");
+  const status = feature.querySelector('[role="status"]');
+  video.defaultMuted = video.muted = video.playsInline = true;
+  video.disablePictureInPicture = true;
+  video.setAttribute("aria-hidden", "true");
+  video.preload = "none";
+  function update(playing) {
+    button.classList.toggle("playing", playing);
+    button.querySelector("span").textContent = playing
+      ? "Pause terrace setup"
+      : video.ended
+        ? "Replay terrace setup · 10s"
+        : video.currentTime
+          ? "Resume terrace setup"
+          : "Watch terrace setup · 10s";
+    document.dispatchEvent(new Event("terrace-state"));
+  }
+  function stop() {
+    if (!video.paused) video.pause();
+  }
+  function unavailable() {
+    video.remove();
+    update(false);
+    status.classList.remove("sr");
+    status.textContent = "The terrace film is unavailable.";
+    button.hidden = true;
+  }
+  function background() {
+    if (
+      document.hidden ||
+      document.querySelector("html.drawer-visible,#retreat-concierge[open]")
+    )
+      stop();
+  }
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    if (!video.paused) {
+      stop();
+      return;
+    }
+    if (!video.src) video.src = "/media/cape-terrace-loop.mp4";
+    update(true);
+    video.play().catch((e) => {
+      if (e.name !== "AbortError") unavailable();
+    });
+  });
+  video.addEventListener("playing", () => {
+    if (!video.paused) {
+      feature.querySelector("img").after(video);
+      update(true);
+    }
+  });
+  video.addEventListener("pause", () => update(false));
+  video.addEventListener("ended", () => update(false));
+  video.addEventListener("error", unavailable);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+  }).observe(feature);
+  document.addEventListener("visibilitychange", background);
+  window.addEventListener("pagehide", stop);
+  for (const target of [
+    document.documentElement,
+    document.getElementById("retreat-concierge"),
+  ])
+    if (target)
+      new MutationObserver(background).observe(target, {
+        attributes: true,
+        attributeFilter: ["class", "open"],
+      });
+})();
