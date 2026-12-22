@@ -1185,56 +1185,45 @@ html.rc-lock {
     height: 15px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+#retreat-chat .rc-orbit path:first-of-type {
+  stroke: #ffe4b6;
+}
+#retreat-chat:focus-visible .rc-photo > span {
+  border-color: var(--shell);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A single glint between the portrait and the rim. Neither the hit area nor the photo moves. */
+  #retreat-chat::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from 240deg, transparent, #eaca9277 38deg, #fff0d3 57deg, transparent 76deg);
+    opacity: 0;
+    animation: rc-glint 2.55s 1.6s ease-in-out;
+  }
+  @keyframes rc-glint {
+    from { transform: rotate(-100deg); opacity: 0; }
+    32%, 66% { opacity: .92; }
+    to { transform: rotate(108deg); opacity: 0; }
+  }
   #retreat-chat .rc-orbit {
-    transition: transform 0.6s cubic-bezier(0.2, 0.74, 0.14, 1);
+    transition: transform .65s var(--coast-ease);
   }
   #retreat-chat .rc-photo > span {
-    transition: transform 0.24s var(--ease);
+    transition: transform .24s var(--ease), border-color .24s var(--ease);
   }
-  #retreat-chat:focus-visible .rc-orbit {
-    transform: rotate(102deg);
-  }
-  #retreat-chat[data-inviting] .rc-orbit {
-    animation: ring-sweep 2.15s cubic-bezier(0.3, 0.74, 0.16, 1);
-  }
-  #retreat-chat[data-inviting] .rc-wave {
-    animation: team-hello 2.65s ease-in-out both;
-  }
-  @media (hover: hover) {
-    #retreat-chat:hover .rc-orbit {
-      transform: rotate(112deg);
-    }
+  @media (hover: hover) and (pointer: fine) {
+    #retreat-chat:hover .rc-orbit { transform: rotate(38deg); }
     #retreat-chat:hover .rc-photo > span {
-      transform: translateY(-2px) scale(1.075);
+      transform: translate(-1px, -1px) scale(1.045);
+      border-color: var(--shell);
     }
   }
-  @keyframes ring-sweep {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes team-hello {
-    0%,
-    100% {
-      opacity: 0;
-      transform: scale(0.75) rotate(-14deg);
-    }
-    12%,
-    86% {
-      opacity: 1;
-      transform: scale(1) rotate(0);
-    }
-    28%,
-    52% {
-      opacity: 1;
-      transform: rotate(14deg);
-    }
-    40%,
-    64% {
-      opacity: 1;
-      transform: rotate(-9deg);
-    }
+  #retreat-chat:active .rc-photo > span {
+    transform: scale(.92);
+    transition-duration: .1s;
   }
 }
 
@@ -1290,13 +1279,11 @@ html.rc-lock {
   opacity: 0;
   pointer-events: none;
 }
-#retreat-chat:is(:focus-visible, [data-inviting]) .rc-help { opacity: 1; }
-@media (hover: hover) {
-  #retreat-chat:hover .rc-help { opacity: 1; }
+@media (hover: hover) and (pointer: fine) and (min-width: 681px) {
+  #retreat-chat:is(:hover, :focus-visible) .rc-help { opacity: 1; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .rc-help { transition: opacity .18s ease-out, transform .18s ease-out; transform: translateX(6px); }
-  #retreat-chat:is(:focus-visible, :hover, [data-inviting]) .rc-help { transform: none; }
+  .rc-help { transition: opacity .18s ease-out; }
   .credential svg { transition: transform .18s ease-out; }
   .credential:is(:hover, :focus-visible) svg { transform: translate(2px,-2px); }
   @supports (animation-timeline: view()) {
