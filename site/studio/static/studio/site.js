@@ -282,6 +282,7 @@ function setupNavigation(nav) {
       );
     });
     film.classList.add("rc-film");
+    if (film.matches(".hero")) startTerrace(film, control);
   }
   const launch = document.getElementById("retreat-chat");
   const dialog = document.getElementById("retreat-concierge");
@@ -310,9 +311,8 @@ function setupNavigation(nav) {
   const drafts = new Map();
   let current;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const compact = matchMedia("(max-width: 680px), (max-height: 520px)");
   const invitationKey = "rp-concierge-invited";
-  let invite = compact.matches && !reduce.matches && Boolean(film);
+  let invite = !reduce.matches && Boolean(film);
   try {
     if (sessionStorage.getItem(invitationKey)) invite = false;
   } catch {
@@ -358,12 +358,12 @@ function setupNavigation(nav) {
     const focused = document.activeElement;
     const right = launch.getBoundingClientRect().right;
     const compactLeft = right - rect.width - 10;
-    const width = label.scrollWidth;
+    const width = Math.ceil(
+      label.scrollWidth +
+        2.6 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+    );
     let small =
-      collapsed ||
-      invite ||
-      (compact.matches && window.scrollY > 36) ||
-      compactLeft - width < 12;
+      collapsed || invite || window.scrollY > 36 || compactLeft - width < 12;
     let away = Boolean(
       focused?.closest("form input,form textarea,form select"),
     );
@@ -408,7 +408,7 @@ function setupNavigation(nav) {
       seen();
       if (!reduce.matches) launch.setAttribute("data-inviting", "");
       layout();
-      setTimeout(() => launch.removeAttribute("data-inviting"), 400);
+      setTimeout(() => launch.removeAttribute("data-inviting"), 4400);
     }, 5200);
 
   function url() {
@@ -524,3 +524,105 @@ function setupNavigation(nav) {
   window.visualViewport?.addEventListener("scroll", resizeForKeyboard);
   addEventListener("pagehide", dismiss);
 })();
+
+// The responsive picture is always present and paints before any movie request.
+function startTerrace(hero, control) {
+  const wide = matchMedia("(min-width: 681px) and (min-aspect-ratio: 6/5)");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const savings = matchMedia("(prefers-reduced-data: reduce)");
+  const connection = navigator.connection;
+  const movie = document.createElement("video");
+  movie.muted = true;
+  movie.defaultMuted = true;
+  movie.playsInline = true;
+  movie.loop = true;
+  movie.disablePictureInPicture = true;
+  movie.setAttribute("aria-hidden", "true");
+  movie.preload = "none";
+  movie.className = "terrace-film";
+  let warm = false,
+    visible = false,
+    failed = false;
+  const allowed = () =>
+    wide.matches &&
+    motion.matches &&
+    !savings.matches &&
+    !connection?.saveData &&
+    !/2g|3g/.test(connection?.effectiveType || "");
+  function sync() {
+    const use = allowed() && !failed;
+    const stopped =
+      control.getAttribute("aria-pressed") === "true" ||
+      document.hidden ||
+      !visible ||
+      document.querySelector("html.drawer-visible,#retreat-concierge[open]");
+    if (!use || stopped) {
+      movie.pause();
+      if (!use) {
+        hero.classList.remove("has-film");
+        movie.classList.remove("is-playing");
+        if (movie.hasAttribute("src")) {
+          movie.removeAttribute("src");
+          movie.load();
+          movie.remove();
+        }
+      }
+      return;
+    }
+    if (!warm || !movie.paused) return;
+    if (!movie.hasAttribute("src")) {
+      hero.querySelector("picture").after(movie);
+      movie.src = "/media/cape-terrace-loop.mp4";
+    }
+    movie.play().catch((e) => {
+      if (e.name !== "AbortError") fail();
+    });
+  }
+  function fail() {
+    failed = true;
+    sync();
+  }
+  movie.addEventListener("error", fail);
+  movie.addEventListener("playing", () => {
+    if (!movie.paused && allowed()) {
+      movie.classList.add("is-playing");
+      hero.classList.add("has-film");
+    }
+  });
+  if (!("IntersectionObserver" in window) || !movie.canPlayType("video/mp4"))
+    return;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(hero);
+  new MutationObserver(sync).observe(
+    document.getElementById("retreat-concierge"),
+    { attributes: true, attributeFilter: ["open"] },
+  );
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  for (const item of [motion, savings, wide, connection])
+    item?.addEventListener?.("change", sync);
+  control.addEventListener("click", sync);
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("pagehide", () => movie.pause());
+  window.addEventListener("pageshow", sync);
+  async function ready() {
+    await hero
+      .querySelector("img")
+      .decode()
+      .catch(() => {});
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        setTimeout(() => {
+          warm = true;
+          sync();
+        }, 1400),
+      ),
+    );
+  }
+  if (document.readyState === "complete") ready();
+  else addEventListener("load", ready, { once: true });
+}
