@@ -1,6 +1,6 @@
 # Retreat Partners • Cape Town
 
-A seven-page static site for corporate offsites, villa partners and private wellness groups in Cape Town. The production hostname is `www.retreatpartners.co.za`.
+A 19-page static site for corporate teams, retreat hosts, travel partners and villas in Cape Town. The production hostname is `www.retreatpartners.co.za`.
 
 ## Website
 
@@ -14,6 +14,12 @@ npm run build
 Serve `site/dist` with a static server. The standard build sets noindex. For an indexable production build, use `VERCEL_ENV=production npm run build` from the site directory.
 
 Vercel can build from the repository root using [vercel.json](vercel.json), or from [site](site/) using its own configuration. Publish only the resulting dist directory. Keep the headers in both configurations aligned when editing them. Use a separate Vercel project for South Africa.
+
+## Release source
+
+The [public templates](site/studio/pages/) and [static assets](site/studio/static/) are a curated export of the design system. The build reads the established route list from the existing renderer and the public phone number from site/contact.json. It validates metadata, link reachability and the route count before publication. Private planning data is excluded. Assets in site/web are retained for old URLs and the error page.
+
+Only the production build serves the sitemap and machine-readable catalogue. The contact page prepares a draft entirely in the browser. Test the generated link without sending it. The site accepts no contact form submissions.
 
 ## Project files
 

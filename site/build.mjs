@@ -1,8 +1,7 @@
 // Static rendering only. Zero third-party runtime dependencies or external network requests.
-import { readFile, writeFile, mkdir, copyFile, rm, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile, cp, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { render, routes, pages, getReferencedAssets, getLastMod, renderLlmsTxt } from './render.mjs';
+import { routes, pages, getReferencedAssets } from './render.mjs';
 
 const { VERCEL_ENV, SITE_URL } = process.env;
 const live = VERCEL_ENV === 'production';
@@ -28,7 +27,19 @@ function minifyCss(css) {
 await rm(folder, { recursive: true, force: true });
 await mkdir(folder + '/assets', { recursive: true });
 
-const versions = {};
+const {phone, address} = JSON.parse(await readFile('contact.json', 'utf8'));
+if (!/^\+[0-9 ]+$/.test(phone)) throw Error('Invalid public contact number');
+const digits = phone.replace(/\D/g, '');
+const addressLines = [address.streetAddress, address.addressLocality, address.postalCode];
+if (address.addressCountry !== 'ZA' || ![...addressLines, address.addressRegion].every(v => typeof v === 'string' && /^[a-zA-Z0-9 -]+$/.test(v))) {
+  throw Error('Review the Cape Town contact address');
+}
+const addressLabel = [...addressLines, 'South Africa'].join(', ');
+const titles = new Map();
+const descriptions = new Set();
+const fragments = new Map();
+const links = new Map();
+await cp('studio/static', folder, {recursive: true});
 let inlineCss = '';
 
 for (const name of [
@@ -43,11 +54,12 @@ for (const name of [
 ]) {
   const data = await readFile('web/assets/' + name);
   await writeFile(folder + '/assets/' + name, data);
-  versions[name] = createHash('sha256').update(data).digest('hex').slice(0, 10);
   if (name === 'style.css') inlineCss = minifyCss(data.toString('utf8'));
 }
 
-// Dynamic validation across all loaded routes (zero hardcoded 7/22 lock)
+// This release preserves the established route set. Expansion requires editorial approval.
+if (routes.length > 25) throw Error('Maximum 25 indexable pages');
+if (routes.length !== 19) throw Error('Review changes to the 19-page baseline');
 if (pages.length < 1 || new Set(routes).size !== routes.length) {
   throw Error(`Duplicate or empty route registry (${pages.length} routes, ${new Set(routes).size} unique)`);
 }
@@ -75,7 +87,22 @@ for (const [file, meta] of referencedAssets.entries()) {
 
 for (let i = 0; i < pages.length; i++) {
   const route = routes[i];
-  const html = render(i, base, versions, live, inlineCss);
+  const html = (await readFile('studio/pages' + route + 'index.html', 'utf8'))
+    .replaceAll('{{robots}}', live ? 'index, follow' : 'noindex, nofollow')
+    .replaceAll('{{phone}}', phone)
+    .replaceAll('{{digits}}', digits)
+    .replaceAll('{{address}}', addressLabel)
+    .replaceAll('"{{postalAddress}}"', JSON.stringify({'@type':'PostalAddress', ...address}));
+  if (/\{\{|mock|preview|_next|localhost|review pending/i.test(html)) throw Error('Review release content on ' + route);
+  if (!html.includes('<link rel="canonical" href="https://www.retreatpartners.co.za' + route + '">') ||
+      (html.match(/rel="canonical"/g) || []).length !== 1) throw Error('Canonical mismatch on ' + route);
+  if (!html.includes('<meta name="robots" content="' + (live ? 'index, follow' : 'noindex, nofollow') + '">')) throw Error('Robots mismatch on ' + route);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if (!description || descriptions.has(description)) throw Error('Missing or duplicate description on ' + route);
+  descriptions.add(description);
+  fragments.set(route, new Set([...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])));
+  links.set(route, [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => new URL(match[1], base + route)).filter(link => link.origin === base));
+  if (route === '/contact/' && !html.includes('href="https://wa.me/' + digits + '"')) throw Error('Missing public chat link');
   if (html.includes('INSERT VERIFIED')) throw Error(`Unresolved placeholder on ${route}`);
   if (/>undefined</.test(html) || /"undefined"/.test(html)) throw Error(`Undefined value rendered on ${route}`);
   const h1Count = (html.match(/<h1[ >]/g) || []).length;
@@ -87,6 +114,8 @@ for (let i = 0; i < pages.length; i++) {
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"');
+  if ([...titles.values()].includes(titleText)) throw Error('Duplicate title on ' + route);
+  titles.set(route, titleText);
   if (titleText.length > 60) {
     warnings.push(`Title length (${titleText.length} > 60) on ${route}: ${titleText}`);
   }
@@ -94,6 +123,16 @@ for (let i = 0; i < pages.length; i++) {
   await writeFile(folder + route + 'index.html', html);
 }
 
+const seen = new Set(['/']);
+for (const route of seen) {
+  for (const {pathname, hash} of links.get(route)) {
+    if (!links.has(pathname) || (hash && !fragments.get(pathname).has(hash.slice(1)))) {
+      throw Error('Invalid link from ' + route + ' to ' + pathname + hash);
+    }
+    seen.add(pathname);
+  }
+}
+if (seen.size !== routes.length) throw Error('Unreachable release page');
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
@@ -119,18 +158,22 @@ const robotsTxt = [
   'Sitemap: ' + base + '/sitemap.xml',
   '',
 ].join('\n');
-await writeFile(folder + '/robots.txt', robotsTxt);
+await writeFile(folder + '/robots.txt', live ? robotsTxt : 'User-agent: *\nDisallow: /\n');
 
-const sitemapXml =
-  '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  routes
-    .map(path => `<url><loc>${base}${path}</loc><lastmod>${getLastMod(path)}</lastmod></url>`)
-    .join('') +
-  '</urlset>\n';
-await writeFile(folder + '/sitemap.xml', sitemapXml);
+if (live) {
 
-await writeFile(folder + '/llms.txt', renderLlmsTxt(base));
+  const sitemapXml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    routes
+      .map(path => `<url><loc>${base}${path}</loc></url>`)
+      .join('') +
+    '</urlset>\n';
+  await writeFile(folder + '/sitemap.xml', sitemapXml);
+
+  const catalogue = routes.map(path => '- [' + titles.get(path) + '](' + base + path + ')');
+  await writeFile(folder + '/llms.txt', ['# Retreat Partners Cape Town', '', ...catalogue, ''].join('\n'));
+}
 
 const errorPage = await readFile('web/404.html', 'utf8');
 const errorHtml = errorPage.replace(
@@ -140,7 +183,7 @@ const errorHtml = errorPage.replace(
 await writeFile(folder + '/404.html', errorHtml);
 
 console.log(
-  `Built ${pages.length} static routes + robots.txt + sitemap.xml + llms.txt + 404.html for ${base} ${live ? '(production)' : '(noindex)'}`,
+  `Built ${pages.length} static routes + robots.txt + 404.html for ${base} ${live ? '(production, sitemap.xml and llms.txt)' : '(noindex)'}`,
 );
 if (warnings.length) {
   console.log('Warnings:\n' + warnings.map(w => '  - ' + w).join('\n'));

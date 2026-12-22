@@ -1,4 +1,11 @@
 {
   "phone": "+971 55 174 4849",
-  "label": "WhatsApp"
+  "label": "WhatsApp",
+  "address": {
+    "streetAddress": "43 Dock Road",
+    "addressLocality": "Cape Town",
+    "addressRegion": "Western Cape",
+    "postalCode": "8002",
+    "addressCountry": "ZA"
+  }
 }
