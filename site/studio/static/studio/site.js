@@ -349,7 +349,7 @@ function setupNavigation(nav) {
       );
     });
     film.classList.add("rc-film");
-    if (film.matches(".hero")) startTerrace(film, control);
+    if (film.matches(".hero, .rc-services")) startHeroFilm(film, control);
   }
   const launch = document.getElementById("retreat-chat");
   const dialog = document.getElementById("retreat-concierge");
@@ -593,7 +593,16 @@ function setupNavigation(nav) {
 })();
 
 // The responsive picture is always present and paints before any movie request.
-function startTerrace(hero, control) {
+function startHeroFilm(hero, control) {
+  const service = hero.matches(".rc-services");
+  const frame = service ? hero.querySelector("figure") : hero;
+  if (service) {
+    const fullBleed = matchMedia("(max-width:680px)");
+    const placeControl = () =>
+      (fullBleed.matches ? hero : frame).append(control);
+    placeControl();
+    fullBleed.addEventListener("change", placeControl);
+  }
   const portrait = matchMedia("(max-aspect-ratio: 4/5)");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const savings = matchMedia("(prefers-reduced-data: reduce)");
@@ -605,7 +614,7 @@ function startTerrace(hero, control) {
   movie.loop = true;
   movie.disablePictureInPicture = true;
   movie.setAttribute("aria-hidden", "true");
-  movie.preload = "none";
+  movie.preload = "auto";
   movie.className = "terrace-film";
   let warm = false,
     visible = false,
@@ -622,9 +631,9 @@ function startTerrace(hero, control) {
       control.getAttribute("aria-pressed") === "true" ||
       document.hidden ||
       !visible ||
-      document.querySelector(".terrace-toggle.playing") ||
       document.querySelector("html.drawer-visible,#retreat-concierge[open]");
     if (!use || stopped) {
+      movie.autoplay = false;
       movie.pause();
       if (!use) {
         hero.classList.remove("has-film");
@@ -639,10 +648,13 @@ function startTerrace(hero, control) {
     }
     if (!warm || !movie.paused) return;
     if (!movie.hasAttribute("src")) {
-      hero.querySelector("picture").after(movie);
-      movie.src = portrait.matches
-        ? "/media/reveal-mobile.mp4"
-        : "/media/reveal-desktop.mp4";
+      frame.querySelector(service ? "img" : "picture").after(movie);
+      movie.autoplay = true;
+      movie.src = service
+        ? "/media/cape-terrace-loop.mp4"
+        : portrait.matches
+          ? "/media/reveal-mobile.mp4"
+          : "/media/reveal-desktop.mp4";
     }
     movie.play().catch((e) => {
       if (e.name !== "AbortError") fail();
@@ -673,113 +685,31 @@ function startTerrace(hero, control) {
     attributes: true,
     attributeFilter: ["class"],
   });
-  portrait.addEventListener("change", () => {
-    failed = false;
-    movie.pause();
-    hero.classList.remove("has-film");
-    movie.classList.remove("is-playing");
-    movie.removeAttribute("src");
-    movie.load();
-    sync();
-  });
+  if (!service)
+    portrait.addEventListener("change", () => {
+      failed = false;
+      movie.pause();
+      hero.classList.remove("has-film");
+      movie.classList.remove("is-playing");
+      movie.removeAttribute("src");
+      movie.load();
+      sync();
+    });
   for (const item of [motion, savings, connection])
     item?.addEventListener?.("change", sync);
-  document.addEventListener("terrace-state", sync);
   control.addEventListener("click", sync);
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("pagehide", () => movie.pause());
   window.addEventListener("pageshow", sync);
-  async function ready() {
-    await hero
-      .querySelector("img")
-      .decode()
-      .catch(() => {});
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
-        setTimeout(() => {
-          warm = true;
-          sync();
-        }, 1400),
-      ),
-    );
-  }
-  if (document.readyState === "complete") ready();
-  else addEventListener("load", ready, { once: true });
-}
-
-// The second, silent setup clip only loads on a deliberate request.
-(() => {
-  const feature = document.querySelector(".terrace-feature");
-  if (!feature || !("IntersectionObserver" in window)) return;
-  const video = document.createElement("video");
-  if (!video.canPlayType("video/mp4")) return;
-  const button = feature.querySelector(".terrace-toggle");
-  const status = feature.querySelector('[role="status"]');
-  video.defaultMuted = video.muted = video.playsInline = true;
-  video.disablePictureInPicture = true;
-  video.setAttribute("aria-hidden", "true");
-  video.preload = "none";
-  function update(playing) {
-    button.classList.toggle("playing", playing);
-    button.querySelector("span").textContent = playing
-      ? "Pause terrace setup"
-      : video.ended
-        ? "Replay terrace setup · 10s"
-        : video.currentTime
-          ? "Resume terrace setup"
-          : "Watch terrace setup · 10s";
-    document.dispatchEvent(new Event("terrace-state"));
-  }
-  function stop() {
-    if (!video.paused) video.pause();
-  }
-  function unavailable() {
-    video.remove();
-    update(false);
-    status.classList.remove("sr");
-    status.textContent = "The terrace film is unavailable.";
-    button.hidden = true;
-  }
-  function background() {
-    if (
-      document.hidden ||
-      document.querySelector("html.drawer-visible,#retreat-concierge[open]")
-    )
-      stop();
-  }
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    if (!video.paused) {
-      stop();
-      return;
-    }
-    if (!video.src) video.src = "/media/cape-terrace-loop.mp4";
-    update(true);
-    video.play().catch((e) => {
-      if (e.name !== "AbortError") unavailable();
-    });
-  });
-  video.addEventListener("playing", () => {
-    if (!video.paused) {
-      feature.querySelector("img").after(video);
-      update(true);
-    }
-  });
-  video.addEventListener("pause", () => update(false));
-  video.addEventListener("ended", () => update(false));
-  video.addEventListener("error", unavailable);
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) stop();
-  }).observe(feature);
-  document.addEventListener("visibilitychange", background);
-  window.addEventListener("pagehide", stop);
-  for (const target of [
-    document.documentElement,
-    document.getElementById("retreat-concierge"),
-  ])
-    if (target)
-      new MutationObserver(background).observe(target, {
-        attributes: true,
-        attributeFilter: ["class", "open"],
+  // Give the priority poster the first paint, without holding playback for the rest of the page.
+  frame
+    .querySelector("img")
+    .decode()
+    .catch(() => {})
+    .then(() => {
+      requestAnimationFrame(() => {
+        warm = true;
+        sync();
       });
-})();
+    });
+}
