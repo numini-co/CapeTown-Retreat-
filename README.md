@@ -31,3 +31,9 @@ Only the production build serves the sitemap and machine-readable catalogue. The
 - [Offline preview](preview/index.html) from the original handover. Download the repository and open the file locally. Rebuild from source for later revisions.
 
 The research files are visible to anyone who can read this repository. Keep credentials, raw guest reviews, booking details and private business records outside Git. Change the temporary international enquiry line in [contact.json](site/contact.json) when the local number is ready.
+
+### Planning content and quality checks
+
+Edit the page-specific examples in [fieldwork.mjs](site/studio/fieldwork.mjs) and printable chapters in [guide-chapters.mjs](site/studio/guide-chapters.mjs). The build renders each at its template’s `{{fieldwork}}` slot and derives the asset version from the stylesheet and script. Run `npm test` from `site/` after building. The tests check the route inventory, guide schema, checklist markup and local images.
+
+The department portraits are based on the individuals’ photographs. The group, planning, kitchen and lunch scenes are illustrative. The two home films and the terrace film use existing Kling footage. The portrait exports reduce transfer size on small screens. Keep the original paths for older links. The chat prepares drafts on the visitor’s device.

@@ -1,6 +1,8 @@
 // Static rendering only. Zero third-party runtime dependencies or external network requests.
 import { readFile, writeFile, mkdir, copyFile, cp, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { renderFieldwork, articleSchema } from './studio/sections.mjs';
 import { routes, pages, getReferencedAssets } from './render.mjs';
 
 const { VERCEL_ENV, SITE_URL } = process.env;
@@ -40,6 +42,12 @@ const descriptions = new Set();
 const fragments = new Map();
 const links = new Map();
 await cp('studio/static', folder, {recursive: true});
+await cp('web/assets/icons', folder + '/assets/icons', {recursive: true});
+const revision = createHash('sha256');
+for (const asset of ['site.css', 'site.js']) {
+  revision.update(await readFile('studio/static/studio/' + asset));
+}
+const version = revision.digest('hex').slice(0, 12);
 let inlineCss = '';
 
 for (const name of [
@@ -87,12 +95,17 @@ for (const [file, meta] of referencedAssets.entries()) {
 
 for (let i = 0; i < pages.length; i++) {
   const route = routes[i];
-  const html = (await readFile('studio/pages' + route + 'index.html', 'utf8'))
+  const template = await readFile('studio/pages' + route + 'index.html', 'utf8');
+  if (template.split('{{fieldwork}}').length !== 2) throw Error('Missing or repeated article slot on ' + route);
+  let html = template
+    .replace('{{fieldwork}}', renderFieldwork(route))
+    .replace(/(\/studio\/site\.(?:js|css)\?v=)[a-z0-9]+/g, (_, asset) => asset + version)
     .replaceAll('{{robots}}', live ? 'index, follow' : 'noindex, nofollow')
     .replaceAll('{{phone}}', phone)
     .replaceAll('{{digits}}', digits)
     .replaceAll('{{address}}', addressLabel)
     .replaceAll('"{{postalAddress}}"', JSON.stringify({'@type':'PostalAddress', ...address}));
+  html = articleSchema(route, html, base);
   if (/\{\{|mock|preview|_next|localhost|review pending/i.test(html)) throw Error('Review release content on ' + route);
   if (!html.includes('<link rel="canonical" href="https://www.retreatpartners.co.za' + route + '">') ||
       (html.match(/rel="canonical"/g) || []).length !== 1) throw Error('Canonical mismatch on ' + route);

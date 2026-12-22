@@ -2,5 +2,5 @@
   "name": "retreat-partners-cape-town",
   "private": true,
   "type": "module",
-  "scripts": {"build": "node build.mjs"}
+  "scripts": {"build": "node build.mjs", "test": "node --test editorial.test.mjs"}
 }

@@ -386,6 +386,18 @@ window.addEventListener("hashchange", openServiceAnchor);
     other:
       "I have a question about planning a retreat in Cape Town. Could you help me with the details?",
   };
+  const enquiryContext = {
+    "/locations/camps-bay-atlantic-seaboard/": "We’re considering Camps Bay or the Atlantic Seaboard.",
+    "/locations/constantia/": "We’re looking at a retreat in Constantia.",
+    "/locations/cape-winelands/": "We’re interested in a Cape Winelands retreat.",
+    "/locations/city-bowl-waterfront/": "We’re considering the City Bowl or Waterfront.",
+    "/guides/private-chef-in-villa-wellness-cape-town/": "I’d like to include private chef service.",
+    "/guides/corporate-retreat-cost-cape-town/": "I’d like help comparing costs.",
+    "/guides/cape-town-retreat-venues-vs-villas/": "I’d like help choosing between a venue and a villa.",
+    "/guides/cape-town-offsite-itinerary/": "I’d like help with an offsite itinerary.",
+    "/guides/small-group-indoor-team-building-cape-town/": "I’m interested in indoor workshops.",
+    "/guides/villa-retreat-compliance-checklist-cape-town/": "I’d like to discuss villa readiness.",
+  }[location.pathname];
   const drafts = new Map();
   let current;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -412,7 +424,7 @@ window.addEventListener("hashchange", openServiceAnchor);
   launch.hidden = false;
   const protectedItems = [
     ...document.querySelectorAll(
-      "header,main a,main button,main summary,main input,main select,main textarea,main h1,.lead,.display,footer a",
+      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main label,main address,.lead,.display,footer a,footer p",
     ),
   ];
   const visible = new Set(protectedItems);
@@ -431,26 +443,30 @@ window.addEventListener("hashchange", openServiceAnchor);
   function layout() {
     scheduled = false;
     if (dialog.open) return;
-    const rect = launch.getBoundingClientRect();
     const focused = document.activeElement;
-    let away = Boolean(
-      focused?.closest("form input,form textarea,form select"),
-    );
-    for (const item of visible) {
-      const r = item.getBoundingClientRect();
-      if (
-        !r.width ||
-        !r.height ||
-        r.bottom < rect.top - 11 ||
-        r.top > rect.bottom + 11
-      )
-        continue;
-      if (r.right > rect.left - 7 && r.left < rect.right + 7) {
-        away = true;
-        break;
+    if (focused === launch) return;
+    const rect = launch.getBoundingClientRect();
+    const top = rect.top + Number(launch.dataset.lift || 0);
+    const obstacles = Array.from(visible, (item) => item.getBoundingClientRect())
+      .filter((r) => r.width && r.height && r.right > rect.left - 8 && r.left < rect.right + 8);
+    // Move above a control in the first view. Keep the button steady while reading.
+    const offsets = [0];
+    if (!scrollY) {
+      for (const r of obstacles) {
+        const space = Math.ceil(top + rect.height - r.top + 12);
+        if (space > 0 && space < innerHeight * 0.46) offsets.push(space);
       }
+      offsets.sort((a, b) => a - b);
     }
-    launch.toggleAttribute("data-away", away && focused !== launch);
+    const lift = offsets.find((n) => top - n > 72 && obstacles.every(
+      (r) => r.bottom < top - n - 11 || r.top > top - n + rect.height + 11,
+    ));
+    if (lift !== undefined && lift !== Number(launch.dataset.lift || 0)) {
+      launch.dataset.lift = String(lift);
+      launch.style.setProperty("--lift", lift + "px");
+    }
+    const editing = focused?.closest("form input,form textarea,form select");
+    launch.toggleAttribute("data-away", Boolean(editing) || lift === undefined);
   }
   function schedule() {
     if (!scheduled) {
@@ -557,7 +573,8 @@ window.addEventListener("hashchange", openServiceAnchor);
     dialog.querySelector("#rc-topic").textContent = option.textContent.trim();
     message.value =
       drafts.get(topic) ??
-      "Hello Retreat Partners Cape Town, " + introductions[topic];
+      "Hello Retreat Partners Cape Town, " + introductions[topic] +
+        (enquiryContext ? " " + enquiryContext : "");
     validateDraft();
     choose.hidden = true;
     write.hidden = false;
@@ -649,7 +666,7 @@ function startHeroFilm(hero, control) {
       movie.poster = frame.querySelector("img").currentSrc;
       movie.autoplay = true;
       movie.src = service
-        ? "/media/cape-terrace-loop.mp4"
+        ? portrait.matches ? "/media/terrace-mobile.mp4" : "/media/cape-terrace-loop.mp4"
         : portrait.matches
           ? "/media/reveal-mobile.mp4"
           : "/media/reveal-desktop.mp4";
@@ -683,16 +700,15 @@ function startHeroFilm(hero, control) {
     attributes: true,
     attributeFilter: ["class"],
   });
-  if (!service)
-    portrait.addEventListener("change", () => {
-      failed = false;
-      movie.pause();
-      hero.classList.remove("has-film");
-      movie.classList.remove("is-playing");
-      movie.removeAttribute("src");
-      movie.load();
-      sync();
-    });
+  portrait.addEventListener("change", () => {
+    failed = false;
+    movie.pause();
+    hero.classList.remove("has-film");
+    movie.classList.remove("is-playing");
+    movie.removeAttribute("src");
+    movie.load();
+    sync();
+  });
   for (const item of [motion, savings, connection])
     item?.addEventListener?.("change", sync);
   control.addEventListener("click", sync);
