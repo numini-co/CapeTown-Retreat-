@@ -77,3 +77,54 @@ test('The launch stays within the 25-page cap, with video confined to two heroes
     assert.ok(existsSync('dist/media/' + clip + '.mp4'));
   }
 });
+
+test('The guide, the worksheet and the contact draft work without external scripts', () => {
+  const pdf = readFileSync('dist/media/cape-town-retreat-brief.pdf');
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.doesNotMatch(pdf.toString('latin1'), /\/(?:JavaScript|SubmitForm)\b/);
+  const contact = readFileSync('dist/contact/index.html', 'utf8');
+  assert.match(contact, /<option value="private">Private group/);
+  assert.doesNotMatch(contact, /name="email"[^>]*required/);
+  for (const name of ['agency','brand','dayLimit','nightLimit']) {
+    assert.match(contact, new RegExp('<(?:input|select) (?=[^>]*disabled)[^>]*name="' + name + '"'));
+  }
+  const distinctNotes = new Set();
+  for (const route of routes) {
+    const html = readFileSync('dist' + route + 'index.html', 'utf8');
+    const titles = [...html.matchAll(/<h2 id="notes-title">([^<]+)<\/h2>/g)];
+    assert.equal(titles.length, 1, route);
+    distinctNotes.add(titles[0][1]);
+    assert.equal(html.match(/<footer class="cape-footer">/g)?.length, 1, route);
+    assert.equal(html.match(/<script [^>]*src=/g)?.length, 1, route);
+    assert.match(html, /src="\/studio\/site\.js\?v=[a-z0-9]+"/, route);
+    assert.doesNotMatch(html, /\{\{|\}\}\s*<\/main>/);
+  }
+  assert.equal(distinctNotes.size, routes.length);
+});
+
+test('All photo transitions have a local image and there is an itinerary without JavaScript', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  const scenes = [...home.matchAll(/data-source="([^"]*)"/g)];
+  assert.equal(scenes.length, 4);
+  for (const [, base] of scenes.slice(1)) {
+    for (const suffix of ['.webp','-mobile.webp']) {
+      assert.ok(existsSync('dist/assets/' + base + suffix));
+    }
+  }
+  const timeline = [...home.matchAll(/<li data-photo="([^"]+)" data-alt="[^"]+">([\s\S]*?)<\/li>/g)];
+  assert.equal(timeline.length, 6);
+  for (const [, photo, body] of timeline) {
+    assert.ok(existsSync('dist' + photo));
+    assert.match(body, /<time>.+<\/time>/);
+    assert.match(body, /<h3>.*<\/h3><p>.+<\/p>/);
+  }
+});
+
+test('Public source comparisons retain the underlying references', () => {
+  const html = readFileSync('dist/locations/index.html', 'utf8');
+  assert.ok(html.includes('id="access-comparison"'));
+  assert.ok(html.includes('https://www.sanbi.org/gardens/'));
+  assert.ok(html.includes('https://www.cticc.co.za/visitor-parking-and-fees/'));
+  const costs = readFileSync('dist/guides/corporate-retreat-cost-cape-town/index.html', 'utf8');
+  assert.ok(costs.includes('https://mychefs.co.za/pricing/'));
+});

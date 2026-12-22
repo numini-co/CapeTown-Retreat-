@@ -345,6 +345,8 @@ function setupNavigation(nav) {
     );
   }
   const guidance = {
+    private:
+      "Start with the number staying, your villa or area and which meals you want to share. Mention if you only need help with one dinner.",
     agencies:
       "Tell us which bookings your agency holds, whose name guests should see and when you need the trade proposal. Leave passenger lists out of this brief.",
     villas:
@@ -372,6 +374,8 @@ function setupNavigation(nav) {
     const villa = audience.value === "villas";
     document.getElementById("villa-details").hidden = !villa;
     field("propertyCount").disabled = !villa;
+    field("dayLimit").disabled = !villa;
+    field("nightLimit").disabled = !villa;
     field("propertyListing").disabled = !villa;
     document.getElementById("agency-details").hidden = !agency;
     field("frequency").disabled = !agency;
@@ -401,6 +405,8 @@ function setupNavigation(nav) {
       agency: "Agency",
       frequency: "Departures",
       propertyCount: "Properties",
+      dayLimit: "Daytime limit including staff",
+      nightLimit: "Overnight limit",
       propertyListing: "Villa listing",
       email: "Email",
       phone: "Phone",
@@ -518,7 +524,7 @@ window.addEventListener("hashchange", openServiceAnchor);
   let current;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const invitationKey = "rp-concierge-invited";
-  let invite = !reduce.matches && Boolean(film);
+  let invite = !reduce.matches && Boolean(film) && !document.querySelector(".cape-scenes");
   try {
     if (sessionStorage.getItem(invitationKey)) invite = false;
   } catch {
@@ -540,7 +546,7 @@ window.addEventListener("hashchange", openServiceAnchor);
   launch.hidden = false;
   const protectedItems = [
     ...document.querySelectorAll(
-      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main figcaption,main label,main address,.lead,.display,footer a,footer p",
+      "header,main a,main button,main summary,main input,main select,main textarea,main h1,main h2,main h3,main p,main dd,main figcaption,main label,main address,.lead,.display,footer a,footer p,footer [data-address],footer [data-cape-clock],footer h2,footer h3,footer small",
     ),
   ];
   const visible = new Set(protectedItems);
@@ -772,6 +778,7 @@ function startHeroFilm(hero, control) {
     const stopped =
       control.getAttribute("aria-pressed") === "true" ||
       document.hidden ||
+      hero.hasAttribute("data-area") ||
       !visible ||
       document.querySelector("html.drawer-visible,#retreat-concierge[open]");
     if (!use || stopped) {
@@ -841,6 +848,7 @@ function startHeroFilm(hero, control) {
   });
   for (const item of [motion, savings, connection])
     item?.addEventListener?.("change", sync);
+  hero.addEventListener("scenechange", sync);
   control.addEventListener("click", sync);
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("pagehide", () => movie.pause());

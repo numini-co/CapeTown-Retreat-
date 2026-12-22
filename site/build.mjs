@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir, copyFile, cp, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { renderEdition } from './studio/edition.mjs';
 import { renderFieldwork, articleSchema } from './studio/sections.mjs';
 import { routes, pages, getReferencedAssets } from './render.mjs';
 
@@ -44,10 +45,19 @@ const links = new Map();
 await cp('studio/static', folder, {recursive: true});
 await cp('web/assets/icons', folder + '/assets/icons', {recursive: true});
 const revision = createHash('sha256');
-for (const asset of ['site.css', 'site.js']) {
+for (const asset of ['site.css', 'site.js', 'edition.css', 'edition.js', 'footer.css']) {
   revision.update(await readFile('studio/static/studio/' + asset));
 }
 const version = revision.digest('hex').slice(0, 12);
+// Serve one stylesheet and one deferred script per page while keeping sources modular.
+for (const [target, parts] of [
+  ['site.css', ['site.css', 'edition.css', 'footer.css']],
+  ['site.js', ['site.js', 'edition.js']],
+]) {
+  const files = await Promise.all(parts.map(file => readFile('studio/static/studio/' + file, 'utf8')));
+  const body = files.join(target.endsWith('js') ? '\n;\n' : '\n');
+  await writeFile(folder + '/studio/' + target, body);
+}
 let inlineCss = '';
 
 for (const name of [
@@ -97,7 +107,7 @@ for (let i = 0; i < pages.length; i++) {
   const route = routes[i];
   const template = await readFile('studio/pages' + route + 'index.html', 'utf8');
   if (template.split('{{fieldwork}}').length !== 2) throw Error('Missing or repeated article slot on ' + route);
-  let html = template
+  let html = renderEdition(template, route)
     .replace('{{fieldwork}}', renderFieldwork(route))
     .replace(/(\/studio\/site\.(?:js|css)\?v=)[a-z0-9]+/g, (_, asset) => asset + version)
     .replaceAll('{{robots}}', live ? 'index, follow' : 'noindex, nofollow')
@@ -143,6 +153,7 @@ for (let i = 0; i < pages.length; i++) {
 const seen = new Set(['/']);
 for (const route of seen) {
   for (const {pathname, hash} of links.get(route)) {
+    if (pathname === '/media/cape-town-retreat-brief.pdf' && existsSync(folder + pathname)) continue;
     if (!links.has(pathname) || (hash && !fragments.get(pathname).has(hash.slice(1)))) {
       throw Error('Invalid link from ' + route + ' to ' + pathname + hash);
     }
