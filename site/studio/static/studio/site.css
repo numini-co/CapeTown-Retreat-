@@ -18,6 +18,17 @@
 #brief-summary{display:block;margin-block:1.2rem;border-left:2px solid var(--clay);padding:.65rem 1rem;background:var(--ivory);font-size:.96rem;white-space:pre-line;line-height:1.6}
 @font-face{font-family:"Chef Newsreader";font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/newsreader.woff2) format("woff2")}
 
+/* Buyer-specific decisions and the agency's departure brief */
+#agency-handover { scroll-margin-top: 1.5rem; }
+#agency-handover h2 + p { margin-top: 1rem; }
+#agency-handover h3 { font-size:clamp(1.45rem,2.2vw,1.95rem); text-wrap:balance; margin-bottom:.7rem; }
+#agency-handover p+h3 { margin-top:1.7rem; }
+#agency-handover .button { margin-top:1.4rem; text-align:center; }
+#agency-handover .eyebrow svg { flex:none; width:1.5rem; height:1.5rem; }
+#agency-handover:focus-visible { outline-offset:-5px; }
+#worked-example aside div .text-link { margin-top:.65rem; }
+#brief .buyer-instruction {font-size:1rem;line-height:1.5;margin:.65rem 0 1rem;padding-left:1rem;border-left:2px solid var(--clay)}
+
 /* Keep the contact control out of the document flow and off other actions. */
 #retreat-chat,
 #retreat-concierge {

@@ -344,6 +344,17 @@ function setupNavigation(nav) {
       "."
     );
   }
+  const guidance = {
+    agencies:
+      "Tell us which bookings your agency holds, whose name guests should see and when you need the trade proposal. Leave passenger lists out of this brief.",
+    villas:
+      "Start with the proposed use, day and overnight numbers, and the owner’s access rules. We can discuss staffing and who will invoice the guest.",
+    hosts:
+      "Tell us which sessions you lead and which tasks you need covered while you teach. Include any venue commitment or minimum group decision date.",
+    corporate:
+      "Include the decision your offsite needs to reach, who is attending and any finance approval deadline. Flag confidential sessions without naming attendees.",
+  };
+  const hint = document.getElementById("buyer-guidance");
   function invalidate() {
     const summary = document.querySelector("#brief-summary");
     const current = scopeSummary();
@@ -353,6 +364,20 @@ function setupNavigation(nav) {
     copyStatus.textContent = "";
     open.removeAttribute("href");
     const agency = audience.value === "agencies";
+    const prompt = Object.hasOwn(guidance, audience.value)
+      ? guidance[audience.value]
+      : "";
+    if (hint.textContent !== prompt) hint.textContent = prompt;
+    hint.hidden = !prompt;
+    const villa = audience.value === "villas";
+    document.getElementById("villa-details").hidden = !villa;
+    field("propertyCount").disabled = !villa;
+    field("propertyListing").disabled = !villa;
+    document.getElementById("agency-details").hidden = !agency;
+    field("frequency").disabled = !agency;
+    field("agency").disabled = !agency;
+    field("company").disabled = agency;
+    field("company").closest("label").hidden = agency;
     field("brand").disabled = !agency;
     field("brand").closest("label").hidden = !agency;
   }
@@ -373,6 +398,10 @@ function setupNavigation(nav) {
     for (const [key, label] of Object.entries({
       name: "Contact",
       company: "Company",
+      agency: "Agency",
+      frequency: "Departures",
+      propertyCount: "Properties",
+      propertyListing: "Villa listing",
       email: "Email",
       phone: "Phone",
       guests: "Group size",
