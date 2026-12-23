@@ -328,6 +328,26 @@ function setupNavigation(nav) {
     city: "I’m planning a City Bowl or Waterfront offsite. Can we check meeting space and pickup points?",
   };
   const origin = params.get("from");
+  // Each project enquiry is routed to the same Cape Town brief.
+  // Only fixed service options and editable prompts can be preselected.
+  if (origin === "about" && !field("goals").value) {
+    const projects = {
+      event: ["People and staffing", "Please help plan event coordination in Cape Town, including venue access, setup and the on-site lead."],
+      menu: ["Chefs and catering", "Please help plan a chef-led menu around our session times and venue kitchen."],
+      itinerary: ["Programme design", "Please help plan the timing and transfers for a wedding weekend or a group tour in Cape Town."],
+      catering: ["Chefs and catering", "Please help plan catering, service staff, deliveries and the kitchen handover."],
+    };
+    if (Object.hasOwn(projects, plan)) {
+      const [service, prompt] = projects[plan];
+      const choice = Array.from(form.querySelectorAll('[name="services"]')).find(item => item.value === service);
+      if (choice) {
+        field("scope").value = "selected";
+        choice.checked = true;
+      }
+      field("goals").value = prompt;
+      field("goals").closest("label").hidden = false;
+    }
+  }
   if (Object.hasOwn(locationPrompts, origin) && !field("goals").value) {
     field("goals").value = locationPrompts[origin];
     field("goals").closest("label").hidden = false;
