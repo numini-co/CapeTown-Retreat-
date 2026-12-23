@@ -170,6 +170,8 @@ for (const article of articles) {
   });
 }
 
+import { library } from './studio/guide-library.mjs';
+for (const data of library) entries.push({kind:'guide',slug:data.slug,route:data.path,navName:data.title,data});
 export const pages = entries;
 export const routes = entries.map(e => e.route);
 

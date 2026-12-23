@@ -30,7 +30,7 @@ export function renderFieldwork(route) {
   const copy = chapter || fieldwork[route];
   if (!copy) throw Error('Missing planning content for ' + route);
   const icon = icons[route] || (chapter ? 'book' : 'location');
-  const heading = `<p class="eyebrow"><img src="/assets/icons/${icon}.svg" width="32" height="32" alt="" loading="lazy">${copy.label}</p><h2 id="fieldwork-title">${copy.title}</h2>`;
+  const heading = `<p class="eyebrow"><img src="/assets/icons/${icon}.svg" width="32" height="32" alt="" loading="lazy">${copy.label}</p><h2 id="${chapter?.library ? 'notes-title' : 'fieldwork-title'}">${copy.title}</h2>`;
   if (!chapter) {
     return `<section class="fieldwork" aria-labelledby="fieldwork-title" id="fieldwork">
       <div class="wrap field-columns"><div>${heading}</div><div>${paragraphs(copy.paragraphs)}${action(copy.action)}</div></div>
@@ -39,7 +39,7 @@ export function renderFieldwork(route) {
   const details = chapter.sections.map(([title, ...lines]) =>
     `<section><h3>${title}</h3>${paragraphs(lines)}</section>`).join('');
   const tasks = chapter.checks.map(task => `<label><input type="checkbox" autocomplete="off">${task}</label>`).join('');
-  return `<section class="fieldwork field-chapter" id="fieldwork" aria-labelledby="fieldwork-title">
+  return `<section class="fieldwork field-chapter" id="fieldwork" aria-labelledby="${chapter.library ? 'notes-title' : 'fieldwork-title'}">
     <div class="wrap field-columns">
       <div>${heading}<p>${chapter.intro}</p>${photo(chapter.photo)}</div>
       <div class="chapter-body">${details}

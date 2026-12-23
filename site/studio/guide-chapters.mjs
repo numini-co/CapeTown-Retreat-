@@ -177,3 +177,32 @@ export const chapters = {
     action: ['Plan a retreat with a villa partner', '/villa-partners/'],
   },
 };
+
+import { library } from './guide-library.mjs';
+const photos = Object.fromEntries(Object.values(chapters).map(c=>[c.photo[0],c.photo]));
+const tasks = {
+  'conference-venues':['city','Sketch the breakout tables','Mark technician access on the schedule','Compare hire at two attendance levels'],
+  'stellenbosch-conference-venues':['winelands','Confirm the correct estate gate','Time the walk from meeting to lunch','List travellers needing a room'],
+  'team-building-activities':['planning','Write down one behaviour to practise','Assign a route checker','Schedule a follow-up at work'],
+  'leadership-retreat':['city','Circulate the two proposals','Set a policy for notes and photographs','Name the budget holder'],
+  'year-end-function':['buffet','Identify the shift overlap','Check the pack-down deadline','Appoint a drinks budget holder'],
+  'villa-dinner':['handover','Measure the dining table','Draw a service route','Arrange linen collection'],
+  'retreat-catering':['chefs','Count facilitator meals','Mark all packed lunches','Confirm the menu sign-off date'],
+  'private-wine-tour':['winelands','Book an anchor meal','Record the last departure','Check the second stop cancellation terms'],
+  'cooking-team-building':['chefs','Get permission for guest participation','List roles for each station','Agree when the chef takes over'],
+  'private-dining-room':['buffet','Calculate any spend shortfall','Check VAT and service charges','Test privacy during restaurant hours'],
+  'yoga-retreat-venues':['coast','Mark the mat positions','Check morning deliveries','Note the studio booking deadline'],
+  'pilates-retreat':['planning','Obtain the equipment list','Confirm instructor permissions','Allow time for cleaning between groups'],
+  'sound-bath':['coast','Listen during the proposed hour','Share a session description','Check instrument unloading access'],
+  'mobile-massage':['handover','Include breaks in appointment times','Check privacy and table clearance','Record the cancellation deadline'],
+  'wellness-day':['planning','Find a common lunch window','Count preferences before allocating rooms','Prepare a short feedback form'],
+  'destination-management':['city','Assign each supplier contract','Agree the quote currency','Nominate the after-hours contact'],
+  'airport-transfers':['arrival','Group travellers by likely pickup time','Count oversized bags','Share an offline meeting point'],
+  'villa-hire':['coast','Draw a peak attendance grid','Check bedroom sharing preferences','Record the deposit return terms'],
+  'accessible-retreats':['arrival','Trace the route from vehicle to seat','Check door clearances with the guest','Verify emergency arrangements'],
+  'retreat-series':['handover','Record option expiry dates','Split setup and recurring fees','Remove guest details from reusable notes']
+};
+for (const g of library) {
+  const [image,...checks] = tasks[g.slug];
+  chapters[g.path] = {...g.chapter,library:true,intro:g.scenario,photo:photos['cape-'+image],checks};
+}

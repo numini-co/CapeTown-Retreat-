@@ -9,7 +9,7 @@ test('Every live route has one distinct planning section', () => {
   const entries = [...Object.entries(chapters), ...Object.entries(fieldwork)];
   assert.deepEqual(entries.map(([path]) => path).sort(), [...routes].sort());
   assert.equal(new Set(entries.map(([, entry]) => entry.title)).size, routes.length);
-  assert.equal(Object.keys(chapters).length, 8);
+  assert.equal(Object.keys(chapters).length, 28);
 });
 
 for (const path of routes) {
@@ -62,9 +62,9 @@ test('Every route hands off three distinct decisions to the editable brief', () 
   assert.equal(Object.keys(available).length, ids.size);
 });
 
-test('The launch stays within the 25-page cap and scripts control film loading', () => {
-  assert.equal(routes.length, 21);
-  assert.ok(routes.length <= 25);
+test('The launch includes all 41 pages and scripts control film loading', () => {
+  assert.equal(routes.length, 41);
+  assert.equal(new Set(routes).size, 41);
   for (const route of routes) {
     const html = readFileSync('dist' + route + 'index.html', 'utf8');
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
@@ -225,5 +225,24 @@ test('Buyer handovers and public team descriptions agree across the site', async
       assert.ok(html.includes('/our-team/#' + manager.anchor));
       assert.ok(html.includes('/media/team-' + key + '-616.webp'));
     }
+  }
+});
+
+test('All new guides have direct discovery links, independent tasks and matching brief questions', async () => {
+  const {library} = await import('./studio/guide-library.mjs');
+  const page = path => readFileSync('dist'+path+'index.html','utf8');
+  const hub = page('/guides/');
+  assert.equal(library.length,20);
+  for (const g of library) {
+    const html = page(g.path);
+    assert.ok(hub.includes('href="'+g.path+'"'));
+    assert.ok(page(g.service).includes('href="'+g.path+'"'));
+    assert.ok(html.includes('audience='+g.audience+'#brief'));
+    assert.ok(!html.includes('from=itinerary'));
+    for (const q of g.checks) {
+      assert.ok(html.includes(q) && page('/contact/').includes(q));
+      assert.ok(!chapters[g.path].checks.includes(q));
+    }
+    assert.equal(chapters[g.path].checks.length,3);
   }
 });

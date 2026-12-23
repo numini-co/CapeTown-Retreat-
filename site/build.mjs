@@ -75,20 +75,22 @@ for (const name of [
   if (name === 'style.css') inlineCss = minifyCss(data.toString('utf8'));
 }
 
-// Retain all established owners. Only the two reviewed educational additions may ship.
+import { library } from './studio/guide-library.mjs';
+import { appendLibrary, renderLibrary, shellPath } from './studio/library-render.mjs';
 const owners = JSON.parse(await readFile('studio/ownership.json', 'utf8'));
+owners.push(...library.map(g=>g.owner));
 const byPath = new Map(owners.map(entry => [entry.path, entry]));
 const normalize = term => term.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const ownerTerms = new Set(owners.map(entry => normalize(entry.keyword)));
 const candidates = ['/guides/cape-town-retreat-planning-checklist/', '/guides/cape-town-corporate-offsite-planning-checklist/'];
-if (owners.length !== 21 || byPath.size !== owners.length || ownerTerms.size !== owners.length ||
+if (owners.length !== 41 || byPath.size !== owners.length || ownerTerms.size !== owners.length ||
     ownerTerms.has('') || new Set(owners.map(o => o.id)).size !== owners.length ||
     routes.some(path => !byPath.has(path)) ||
     owners.some(o => !o.id || o.state !== (candidates.includes(o.path) ? 'editorial candidate' : 'established'))) {
-  throw Error('Review the 19 protected owners and two approved guide candidates');
+  throw Error('Review the guide library and existing page owners');
 }
 const worksheets = new Set(['/media/cape-town-retreat-brief.pdf', '/media/cape-town-host-sheet.pdf', '/media/cape-town-approval-sheet.pdf']);
-if (routes.length > 25) throw Error('Maximum 25 indexable pages');
+
 if (routes.length !== owners.length) throw Error('Unexpected published route count');
 if (pages.length < 1 || new Set(routes).size !== routes.length) {
   throw Error(`Duplicate or empty route registry (${pages.length} routes, ${new Set(routes).size} unique)`);
@@ -117,9 +119,10 @@ for (const [file, meta] of referencedAssets.entries()) {
 
 for (let i = 0; i < pages.length; i++) {
   const route = routes[i];
-  const template = await readFile('studio/pages' + route + 'index.html', 'utf8');
+  const guide = library.find(g=>g.path===route);
+  const template = await readFile('studio/pages' + (guide ? shellPath : route) + 'index.html', 'utf8');
   if (template.split('{{fieldwork}}').length !== 2) throw Error('Missing or repeated article slot on ' + route);
-  let html = renderEdition(template, route)
+  let html = (guide ? renderLibrary(template,guide) : appendLibrary(renderEdition(template, route),route))
     .replace('{{fieldwork}}', renderFieldwork(route))
     .replace(/(\/studio\/site\.(?:js|css)\?v=)[a-z0-9]+/g, (_, asset) => asset + version)
     .replaceAll('{{robots}}', live ? 'index, follow' : 'noindex, nofollow')

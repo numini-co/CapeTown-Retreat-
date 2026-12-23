@@ -1,6 +1,6 @@
 # Retreat Partners • Cape Town
 
-A 19-page static site for corporate teams, retreat hosts, travel partners and villas in Cape Town. The production hostname is `www.retreatpartners.co.za`.
+A 41-page static site for corporate teams, retreat hosts, travel partners and villas in Cape Town. The production hostname is `www.retreatpartners.co.za`.
 
 ## Website
 
