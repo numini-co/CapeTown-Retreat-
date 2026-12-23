@@ -32,12 +32,18 @@
       {
         "@type": "City",
         "name": "Cape Town",
-        "containedInPlace": { "@type": "Country", "name": "South Africa" }
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "South Africa"
+        }
       },
       {
         "@type": "AdministrativeArea",
         "name": "Cape Winelands (Stellenbosch & Franschhoek)",
-        "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Western Cape, South Africa"
+        }
       }
     ]
   },
@@ -50,12 +56,18 @@
       {
         "@type": "City",
         "name": "Cape Town",
-        "containedInPlace": { "@type": "Country", "name": "South Africa" }
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "South Africa"
+        }
       },
       {
         "@type": "AdministrativeArea",
         "name": "Cape Winelands",
-        "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Western Cape, South Africa"
+        }
       }
     ]
   },
@@ -68,12 +80,18 @@
       {
         "@type": "City",
         "name": "Cape Town",
-        "containedInPlace": { "@type": "Country", "name": "South Africa" }
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "South Africa"
+        }
       },
       {
         "@type": "AdministrativeArea",
         "name": "Cape Winelands",
-        "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
+        "containedInPlace": {
+          "@type": "AdministrativeArea",
+          "name": "Western Cape, South Africa"
+        }
       }
     ]
   },
@@ -86,12 +104,18 @@
       {
         "@type": "City",
         "name": "Cape Town",
-        "containedInPlace": { "@type": "Country", "name": "South Africa" }
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "South Africa"
+        }
       },
       {
         "@type": "AdministrativeArea",
         "name": "Western Cape, South Africa",
-        "containedInPlace": { "@type": "Country", "name": "South Africa" }
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "South Africa"
+        }
       }
     ]
   },
@@ -118,7 +142,10 @@
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "Camps Bay & Atlantic Seaboard, Cape Town",
-      "containedInPlace": { "@type": "City", "name": "Cape Town" }
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     }
   },
   "/locations/constantia/": {
@@ -129,7 +156,10 @@
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "Constantia Valley, Cape Town",
-      "containedInPlace": { "@type": "City", "name": "Cape Town" }
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     }
   },
   "/locations/cape-winelands/": {
@@ -140,7 +170,10 @@
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "Cape Winelands (Stellenbosch & Franschhoek)",
-      "containedInPlace": { "@type": "AdministrativeArea", "name": "Western Cape, South Africa" }
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "Western Cape, South Africa"
+      }
     }
   },
   "/locations/city-bowl-waterfront/": {
@@ -151,7 +184,10 @@
     "areaServed": {
       "@type": "AdministrativeArea",
       "name": "City Bowl & V&A Waterfront, Cape Town",
-      "containedInPlace": { "@type": "City", "name": "Cape Town" }
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     }
   },
   "/guides/": {
@@ -166,8 +202,14 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Operations & Scoping",
     "about": [
-      { "@type": "Thing", "name": "Planning and scoping customized corporate retreat operations in Cape Town" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Planning and scoping customized corporate retreat operations in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   },
   "/guides/cape-town-offsite-itinerary/": {
@@ -177,8 +219,14 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Planning & Logistics",
     "about": [
-      { "@type": "Thing", "name": "Structuring multi-day retreat schedules and daily logistics in Cape Town" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Structuring multi-day retreat schedules and daily logistics in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   },
   "/guides/small-group-indoor-team-building-cape-town/": {
@@ -188,8 +236,14 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Planning & Logistics",
     "about": [
-      { "@type": "Thing", "name": "Indoor workshops, catering and team session coordination in Cape Town" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Indoor workshops, catering and team session coordination in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   },
   "/guides/villa-retreat-compliance-checklist-cape-town/": {
@@ -199,8 +253,14 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Venues & Operations",
     "about": [
-      { "@type": "Thing", "name": "Venue suitability, kitchen readiness and operational preparation for Cape Town retreats" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Venue suitability, kitchen readiness and operational preparation for Cape Town retreats"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   },
   "/guides/cape-town-retreat-venues-vs-villas/": {
@@ -210,8 +270,14 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Venues & Operations",
     "about": [
-      { "@type": "Thing", "name": "Comparing private estates, boutique hotels and corporate meeting venues in Cape Town" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Comparing private estates, boutique hotels and corporate meeting venues in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   },
   "/guides/private-chef-in-villa-wellness-cape-town/": {
@@ -221,8 +287,42 @@
     "author": "Retreat Partners Cape Town",
     "articleSection": "Food & Hospitality",
     "about": [
-      { "@type": "Thing", "name": "Private chefs, customized retreat dining, coffee bars and kitchen operations in Cape Town" },
-      { "@type": "City", "name": "Cape Town" }
+      {
+        "@type": "Thing",
+        "name": "Private chefs, customized retreat dining, coffee bars and kitchen operations in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
+    ]
+  },
+  "/guides/cape-town-retreat-planning-checklist/": {
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Planning & Logistics",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Cape Town retreat planning checklist"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
+    ]
+  },
+  "/guides/cape-town-corporate-offsite-planning-checklist/": {
+    "author": "Retreat Partners Cape Town",
+    "articleSection": "Planning & Logistics",
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "How to plan a corporate offsite in Cape Town"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Town"
+      }
     ]
   }
 }

@@ -1,5 +1,69 @@
-// Supplements to the six printable guides. These worked examples are illustrative.
+// Supplements to the eight printable guides. These worked examples are illustrative.
 export const chapters = {
+  '/guides/cape-town-corporate-offsite-planning-checklist/': {
+    "label": "Sample approval request",
+    "title": "Approve the meeting, hold the dinner",
+    "photo": [
+      "cape-arrival",
+      "A group arriving at a prepared meeting table with a mountain view."
+    ],
+    "intro": "Consider an offsite for 18 colleagues. Six are based in Cape Town, twelve need accommodation and two of those arrive after the workshop begins.",
+    "sections": [
+      [
+        "Make the recommendation specific",
+        "Request a room for eighteen, AV access before the start and twelve beds. Show whether the late arrivals need a second vehicle. Keep the group dinner optional until the chair confirms the end time. State who can release that option and the deadline."
+      ],
+      [
+        "Separate approval from availability",
+        "An internal signature gives the buyer authority to proceed within agreed limits. It cannot extend a supplier’s hold. Ask for a revised option if the purchase order will land after the expiry date. Tell the sponsor what is at risk before a price or room needs rechecking."
+      ],
+      [
+        "Protect the decision meeting",
+        "If the late arrivals have voting authority, compare a remote connection with moving the decision. Check room extension, catering and transport consequences before choosing. Give the chair one person to call and the local lead a written spending limit."
+      ]
+    ],
+    "checks": [
+      "Reconcile the meeting seats, beds and transfers.",
+      "Mark the next supplier deadline and purchasing lead time.",
+      "Separate the approved commitments from optional items."
+    ],
+    "action": [
+      "Review a sample three-day agenda",
+      "/guides/cape-town-offsite-itinerary/"
+    ]
+  },
+  '/guides/cape-town-retreat-planning-checklist/': {
+    "label": "Worked example",
+    "title": "Twelve beds, sixteen at lunch",
+    "photo": [
+      "cape-buffet",
+      "A service team setting out a shared lunch on a terrace."
+    ],
+    "intro": "Imagine twelve residents at a villa and four day guests joining a workshop. The room plan fits. The seated lunch needs a separate decision.",
+    "sections": [
+      [
+        "Count people at the busiest moment",
+        "Write the number using each space, including the facilitator and anyone who needs a seat to assist a guest. Ask the manager to confirm visitor limits, use of the kitchen, dining capacity and the indoor plan. An extra table solves only one of those questions."
+      ],
+      [
+        "Choose what changes if the answer is no",
+        "If the manager approves the workshop but lunch fits residents only, compare lunch elsewhere with keeping the invitation residential. Include the vehicle, travel time and cost of holding the villa team during the break. Tell visitors what the option includes before accepting their booking."
+      ],
+      [
+        "Set the handover before you start teaching",
+        "For a 09:00 class, arrange a separate contact for a late arrival. The arrival lead knows where bags go and when to give the chef the final lunch count. The host decides whether the class can be interrupted. Send guests one version of the joining instructions, with an agreed way to reach that lead."
+      ]
+    ],
+    "checks": [
+      "Check who is included in each count.",
+      "Confirm both the outdoor and indoor layouts.",
+      "Name the person taking calls during practice."
+    ],
+    "action": [
+      "See a seven-day example",
+      "/#sample-week"
+    ]
+  },
   '/guides/cape-town-offsite-itinerary/': {
     label: 'A worked afternoon',
     title: 'Can you fit a Winelands lunch into day two?',

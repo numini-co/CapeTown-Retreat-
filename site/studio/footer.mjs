@@ -1,8 +1,16 @@
 // The final invitation picks up the decision the reader has just been weighing.
 const invitations = {
+  '/guides/cape-town-corporate-offsite-planning-checklist/': [
+    "What does your <em>sponsor need?</em>",
+    "Start with the attendance split and approval date. We can discuss the supplier details your company needs to make a decision."
+  ],
+  '/guides/cape-town-retreat-planning-checklist/': [
+    "Ready to check <em>your dates?</em>",
+    "Bring your programme, room needs and first supplier deadline. We can discuss which commitments to make before opening bookings."
+  ],
   '/': [
-    'Who’s coming to <em>Cape Town?</em>',
-    'Send your dates, group size and any bookings you’ve made. We’ll help you decide what to arrange locally.',
+    'Tell us what you <em>want to create.</em>',
+    'Share your group type, rough dates, guest count and the one decision holding you back. We’ll discuss feasibility and what belongs in your plan.',
   ],
   '/corporate-retreats/': [
     'What’s on <em>the agenda?</em>',

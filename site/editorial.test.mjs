@@ -9,7 +9,7 @@ test('Every live route has one distinct planning section', () => {
   const entries = [...Object.entries(chapters), ...Object.entries(fieldwork)];
   assert.deepEqual(entries.map(([path]) => path).sort(), [...routes].sort());
   assert.equal(new Set(entries.map(([, entry]) => entry.title)).size, routes.length);
-  assert.equal(Object.keys(chapters).length, 6);
+  assert.equal(Object.keys(chapters).length, 8);
 });
 
 for (const path of routes) {
@@ -63,7 +63,7 @@ test('Every route hands off three distinct decisions to the editable brief', () 
 });
 
 test('The launch stays within the 25-page cap and scripts control film loading', () => {
-  assert.equal(routes.length, 19);
+  assert.equal(routes.length, 21);
   assert.ok(routes.length <= 25);
   for (const route of routes) {
     const html = readFileSync('dist' + route + 'index.html', 'utf8');
@@ -79,9 +79,11 @@ test('The launch stays within the 25-page cap and scripts control film loading',
 });
 
 test('The guide, the worksheet and the contact draft work without external scripts', () => {
-  const pdf = readFileSync('dist/media/cape-town-retreat-brief.pdf');
+  for (const sheet of ['retreat-brief','host-sheet','approval-sheet']) {
+  const pdf = readFileSync('dist/media/cape-town-' + sheet + '.pdf');
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   assert.doesNotMatch(pdf.toString('latin1'), /\/(?:JavaScript|SubmitForm)\b/);
+  }
   const contact = readFileSync('dist/contact/index.html', 'utf8');
   assert.match(contact, /<option value="private">Private group/);
   assert.doesNotMatch(contact, /name="email"[^>]*required/);
@@ -138,4 +140,35 @@ test('Public source comparisons retain the underlying references', () => {
   assert.ok(html.includes('https://www.cticc.co.za/visitor-parking-and-fees/'));
   const costs = readFileSync('dist/guides/corporate-retreat-cost-cape-town/index.html', 'utf8');
   assert.ok(costs.includes('https://mychefs.co.za/pricing/'));
+});
+
+test('The Cape Town showcase retains the right regional posters and motion controls', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  assert.doesNotMatch(home, /Bali design study|\/media\/bali-/i);
+  for (const asset of ['reveal-desktop.webp','reveal-mobile.webp']) assert.ok(home.includes('/media/' + asset));
+  assert.match(home, /Pause film and automatic slides/);
+  assert.equal((home.match(/<h3><span>Day [1-7]<\/span>/g) || []).length, 7);
+  assert.ok(home.includes('Get my retreat plan'));
+  assert.ok(home.includes('id="sample-week"'));
+  const js = readFileSync('dist/studio/site.js','utf8');
+  assert.ok(js.includes('startHeroFilm(hero, rotation)'));
+  assert.ok(js.includes('hero.hasAttribute("data-paused")'));
+  assert.ok(js.includes('const idle = cta.querySelector'));
+});
+
+test('The guide collection and counterpart pages link to both new worksheets', () => {
+  const hub = readFileSync('dist/guides/index.html','utf8');
+  const expectations = [
+    ['cape-town-retreat-planning-checklist','private-wellness-retreats','hosts','host'],
+    ['cape-town-corporate-offsite-planning-checklist','corporate-retreats','corporate','approval']
+  ];
+  for (const [slug,pillar,audience,key] of expectations) {
+    const route = '/guides/' + slug + '/';
+    const guide = readFileSync('dist' + route + 'index.html','utf8');
+    assert.ok(hub.includes('href="' + route + '"'));
+    assert.ok(readFileSync('dist/' + pillar + '/index.html','utf8').includes('href="' + route + '"'));
+    assert.ok(guide.includes('href="/' + pillar + '/"'));
+    assert.ok(guide.includes('audience=' + audience + '#brief'));
+    assert.ok(guide.includes('cape-town-' + key + '-sheet.pdf'));
+  }
 });

@@ -10,6 +10,15 @@
     setInterval(update, 30000);
   }
 
+  const week = document.getElementById('sample-week');
+  if (week) {
+    const showWeek = () => {
+      if (location.hash === '#sample-week') week.open = true;
+    };
+    window.addEventListener('hashchange', showWeek);
+    showWeek();
+  }
+
   const hero = document.querySelector('.showcase');
   if (hero) {
     const controls = hero.querySelector('.cape-scenes');
@@ -17,7 +26,7 @@
     const steps = [...controls.querySelectorAll('.scene-steps button')];
     const rotation = controls.querySelector('.rotation');
     const status = controls.querySelector('[role="status"]');
-    const duration = 6000;
+    const duration = 10500;
     let index = 0;
     let paused = false;
     let hovering = false;
@@ -37,6 +46,7 @@
     function sync() {
       const hold = blocked();
       hero.toggleAttribute('data-paused', hold);
+      hero.dispatchEvent(new Event('scenechange'));
       rotation.hidden = reduced.matches;
       if (reduced.matches) {
         progress?.cancel();
@@ -70,7 +80,11 @@
         const image = slides[next].querySelector('img');
         try {
           // Forced colours hide the pictures, so a lazy image may never load.
-          if (!matchMedia('(forced-colors: active)').matches) await image.decode();
+          if (!matchMedia('(forced-colors: active)').matches) {
+            // A selected panel can still be outside the browser's lazy-load threshold.
+            image.loading = 'eager';
+            await image.decode();
+          }
         } catch {
           if (request !== revision) return;
           // A failed photograph must never strand the Previous and Next controls.
@@ -113,6 +127,8 @@
       }
     });
     controls.hidden = false;
+    // The same control governs the moving first scene and the four-panel clock.
+    startHeroFilm(hero, rotation);
     controls.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button) return;
@@ -121,7 +137,7 @@
         // A deliberate Resume takes priority over the button's own hover/focus hold.
         resumed = !paused;
         rotation.toggleAttribute('data-stopped', paused);
-        rotation.setAttribute('aria-label', paused ? 'Resume automatic slides' : 'Pause automatic slides');
+        rotation.setAttribute('aria-label', paused ? 'Resume film and automatic slides' : 'Pause film and automatic slides');
         status.textContent = paused ? 'Automatic slides paused.' : 'Automatic slides resumed.';
         sync();
         return;
@@ -134,7 +150,7 @@
       show(index + (e.key === 'ArrowRight' ? 1 : -1), true, true);
     });
     hero.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || !e.target.closest('.intro, .cape-scenes, .showcase-proof')) return;
       hovering = true;
       resumed = false;
       sync();
@@ -149,6 +165,8 @@
       sync();
     });
     hero.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') hovering = Boolean(e.target.closest('.actions, .cape-scenes, .showcase-proof'));
+      if (!resumed) sync();
       if (resumed && e.pointerType !== 'touch' && !rotation.contains(e.target)) {
         resumed = false;
         sync();

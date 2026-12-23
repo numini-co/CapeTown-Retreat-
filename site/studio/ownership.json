@@ -1,0 +1,170 @@
+[
+  {
+    "id": "home",
+    "path": "/",
+    "keyword": "retreat planning Cape Town",
+    "state": "established",
+    "title": "Retreat Planning Cape Town | Retreat Partners",
+    "h1": "Retreat planning in Cape Town."
+  },
+  {
+    "id": "corporate",
+    "path": "/corporate-retreats/",
+    "keyword": "corporate retreats Cape Town",
+    "state": "established",
+    "title": "Corporate Retreats Cape Town | Team Offsites",
+    "h1": "Corporate retreats in Cape Town"
+  },
+  {
+    "id": "services",
+    "path": "/programmes/",
+    "keyword": "retreat services Cape Town",
+    "state": "established",
+    "title": "Retreat Services Cape Town | Planning & Hospitality",
+    "h1": "Retreat services in Cape Town"
+  },
+  {
+    "id": "villas",
+    "path": "/villa-partners/",
+    "keyword": "retreat operations partner Cape Town",
+    "state": "established",
+    "title": "Villa Retreat Operations Partner Cape Town | Host Support",
+    "h1": "Retreat operations for Cape Town villas"
+  },
+  {
+    "id": "hosts",
+    "path": "/private-wellness-retreats/",
+    "keyword": "wellness retreat organisers Cape Town",
+    "state": "established",
+    "title": "Wellness Retreat Organisers Cape Town | Host Support",
+    "h1": "Support for wellness retreat organisers in Cape Town"
+  },
+  {
+    "id": "about",
+    "path": "/our-team/",
+    "keyword": "Retreat Partners Cape Town team",
+    "state": "established",
+    "title": "Retreat Partners Cape Town Team | People & Partners",
+    "h1": "The Retreat Partners Cape Town team"
+  },
+  {
+    "id": "contact",
+    "path": "/contact/",
+    "keyword": "Retreat Partners Cape Town contact",
+    "state": "established",
+    "title": "Retreat Partners Cape Town Contact | Plan your retreat",
+    "h1": "Plan your Cape Town retreat"
+  },
+  {
+    "id": "locations",
+    "path": "/locations/",
+    "keyword": "retreat locations Cape Town",
+    "state": "established",
+    "title": "Retreat Locations Cape Town | Coast, City & Winelands",
+    "h1": "Where to host a retreat in Cape Town"
+  },
+  {
+    "id": "coast",
+    "path": "/locations/camps-bay-atlantic-seaboard/",
+    "keyword": "Camps Bay retreats",
+    "state": "established",
+    "title": "Camps Bay Retreats | Atlantic Seaboard Villa Planning",
+    "h1": "Camps Bay retreats on the Atlantic Seaboard"
+  },
+  {
+    "id": "valley",
+    "path": "/locations/constantia/",
+    "keyword": "Constantia retreats",
+    "state": "established",
+    "title": "Constantia Retreats | Cape Town Villas & Garden Estates",
+    "h1": "Constantia retreats in villas and gardens"
+  },
+  {
+    "id": "winelands",
+    "path": "/locations/cape-winelands/",
+    "keyword": "Cape Winelands retreats",
+    "state": "established",
+    "title": "Cape Winelands Retreats | Estate & Transport Planning",
+    "h1": "Cape Winelands retreats"
+  },
+  {
+    "id": "city",
+    "path": "/locations/city-bowl-waterfront/",
+    "keyword": "City Bowl Waterfront retreats",
+    "state": "established",
+    "title": "City Bowl & Waterfront Retreats | Cape Town Offsites",
+    "h1": "City Bowl and Waterfront retreats"
+  },
+  {
+    "id": "guides",
+    "path": "/guides/",
+    "keyword": "Cape Town retreat planning guide",
+    "state": "established",
+    "title": "Cape Town Retreat Planning Guides | Retreat Partners",
+    "h1": "Cape Town retreat planning guides"
+  },
+  {
+    "id": "cost",
+    "path": "/guides/corporate-retreat-cost-cape-town/",
+    "keyword": "corporate retreat cost Cape Town",
+    "state": "established",
+    "title": "Corporate Retreat Cost Cape Town | Budget Calculator",
+    "h1": "What does a corporate retreat cost in Cape Town?"
+  },
+  {
+    "id": "compare",
+    "path": "/guides/cape-town-retreat-venues-vs-villas/",
+    "keyword": "Cape Town retreat venues vs villas",
+    "state": "established",
+    "title": "Cape Town Retreat Venues vs Villas | Comparison Guide",
+    "h1": "Cape Town retreat venues vs private villas"
+  },
+  {
+    "id": "itinerary",
+    "path": "/guides/cape-town-offsite-itinerary/",
+    "keyword": "Cape Town corporate offsite itinerary",
+    "state": "established",
+    "title": "Cape Town Corporate Offsite Itinerary | Three Days",
+    "h1": "A three-day Cape Town corporate offsite itinerary"
+  },
+  {
+    "id": "indoor",
+    "path": "/guides/small-group-indoor-team-building-cape-town/",
+    "keyword": "small group indoor team building Cape Town",
+    "state": "established",
+    "title": "Small Group Indoor Team Building Cape Town | Ideas",
+    "h1": "Indoor team building for small groups in Cape Town"
+  },
+  {
+    "id": "readiness",
+    "path": "/guides/villa-retreat-compliance-checklist-cape-town/",
+    "keyword": "Cape Town villa retreat venue checklist",
+    "state": "established",
+    "title": "Cape Town Villa Retreat Venue Checklist | Site Visits",
+    "h1": "Cape Town villa retreat venue checklist"
+  },
+  {
+    "id": "chef",
+    "path": "/guides/private-chef-in-villa-wellness-cape-town/",
+    "keyword": "private chef for retreats Cape Town",
+    "state": "established",
+    "title": "Private Chef for Retreats Cape Town | Villa Dining",
+    "h1": "Booking a private chef for a Cape Town retreat"
+  },
+  {
+    "id": "launch",
+    "path": "/guides/cape-town-retreat-planning-checklist/",
+    "keyword": "Cape Town retreat planning checklist",
+    "state": "editorial candidate",
+    "title": "Cape Town Retreat Planning Checklist for Organisers",
+    "h1": "Cape Town retreat planning checklist"
+  },
+  {
+    "id": "approval",
+    "path": "/guides/cape-town-corporate-offsite-planning-checklist/",
+    "keyword": "how to plan a corporate offsite Cape Town",
+    "state": "editorial candidate",
+    "title": "How to Plan a Corporate Offsite in Cape Town | Approval",
+    "h1": "How to plan a corporate offsite in Cape Town"
+  }
+]

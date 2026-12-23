@@ -55,7 +55,7 @@ export const fieldwork = {
     label: 'Working with our hospitality partner',
     title: 'Who will be in the kitchen?',
     paragraphs: [
-      'Lauren Mcinulty leads the Cape Town team at myCHEF. The team brings the chef, floor staff and coordinator into the same conversation about the venue. A long lunch at a Winelands estate has different staffing needs from a private breakfast at a Camps Bay villa.',
+      'Lauren McInulty leads the Cape Town team at myCHEF. The team brings the chef, floor staff and coordinator into the same conversation about the venue. A long lunch at a Winelands estate has different staffing needs from a private breakfast at a Camps Bay villa.',
       'myCHEF describes five checks for its chefs. These cover identity and background, references, a practical cooking assessment, food safety training and reviews of bookings. For your own group, ask who is assigned, what relevant experience they have and how cover would work if someone became unavailable.',
       'For a movement session or nutrition workshop, confirm the individual practitioner’s training and scope separately. Your proposal should make clear who is providing each service.',
     ],

@@ -75,9 +75,21 @@ for (const name of [
   if (name === 'style.css') inlineCss = minifyCss(data.toString('utf8'));
 }
 
-// This release preserves the established route set. Expansion requires editorial approval.
+// Retain all established owners. Only the two reviewed educational additions may ship.
+const owners = JSON.parse(await readFile('studio/ownership.json', 'utf8'));
+const byPath = new Map(owners.map(entry => [entry.path, entry]));
+const normalize = term => term.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const ownerTerms = new Set(owners.map(entry => normalize(entry.keyword)));
+const candidates = ['/guides/cape-town-retreat-planning-checklist/', '/guides/cape-town-corporate-offsite-planning-checklist/'];
+if (owners.length !== 21 || byPath.size !== owners.length || ownerTerms.size !== owners.length ||
+    ownerTerms.has('') || new Set(owners.map(o => o.id)).size !== owners.length ||
+    routes.some(path => !byPath.has(path)) ||
+    owners.some(o => !o.id || o.state !== (candidates.includes(o.path) ? 'editorial candidate' : 'established'))) {
+  throw Error('Review the 19 protected owners and two approved guide candidates');
+}
+const worksheets = new Set(['/media/cape-town-retreat-brief.pdf', '/media/cape-town-host-sheet.pdf', '/media/cape-town-approval-sheet.pdf']);
 if (routes.length > 25) throw Error('Maximum 25 indexable pages');
-if (routes.length !== 19) throw Error('Review changes to the 19-page baseline');
+if (routes.length !== owners.length) throw Error('Unexpected published route count');
 if (pages.length < 1 || new Set(routes).size !== routes.length) {
   throw Error(`Duplicate or empty route registry (${pages.length} routes, ${new Set(routes).size} unique)`);
 }
@@ -142,6 +154,11 @@ for (let i = 0; i < pages.length; i++) {
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"');
   if ([...titles.values()].includes(titleText)) throw Error('Duplicate title on ' + route);
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,'').replaceAll('&amp;', '&').replace(/\s+/g,' ').trim();
+  const owner = byPath.get(route);
+  if (owner.title !== titleText || owner.h1 !== heading || !html.includes('data-choice-page="' + owner.id + '"')) {
+    throw Error('Review heading, title or brief owner for ' + route + ' — ' + heading);
+  }
   titles.set(route, titleText);
   if (titleText.length > 60) {
     warnings.push(`Title length (${titleText.length} > 60) on ${route}: ${titleText}`);
@@ -153,7 +170,7 @@ for (let i = 0; i < pages.length; i++) {
 const seen = new Set(['/']);
 for (const route of seen) {
   for (const {pathname, hash} of links.get(route)) {
-    if (pathname === '/media/cape-town-retreat-brief.pdf' && existsSync(folder + pathname)) continue;
+    if (worksheets.has(pathname) && existsSync(folder + pathname)) continue;
     if (!links.has(pathname) || (hash && !fragments.get(pathname).has(hash.slice(1)))) {
       throw Error('Invalid link from ' + route + ' to ' + pathname + hash);
     }

@@ -1,4 +1,48 @@
 export const notes = {
+  '/guides/cape-town-corporate-offsite-planning-checklist/': {
+    "title": "The day after the offsite",
+    "intro": "Close the project in two parts so the reason for meeting stays visible alongside the supplier accounts.",
+    "items": [
+      [
+        "Who records the decisions?",
+        "Give each agreed action an owner, a due date and a follow-up meeting. Limit access to confidential material to the group authorised to see it."
+      ],
+      [
+        "Who checks the final account?",
+        "Match final quantities and any changes against the approval pack. Separate work delivered, unused options and outstanding disputes."
+      ],
+      [
+        "What should the organiser keep?",
+        "Record the actual room access time, the weakest connection between sessions and which backup was used. Keep operational learning separate from attendee details."
+      ]
+    ],
+    "link": [
+      "Choose a workshop format",
+      "/guides/small-group-indoor-team-building-cape-town/"
+    ]
+  },
+  '/guides/cape-town-retreat-planning-checklist/': {
+    "title": "After the last guest leaves",
+    "intro": "Keep one working copy open until the property and suppliers have handed back their responsibilities.",
+    "items": [
+      [
+        "Who signs off the house?",
+        "Walk through with the manager. Record returned keys, equipment still awaiting collection and a named person for anything unresolved."
+      ],
+      [
+        "Which changes affected the bill?",
+        "Match each additional shift or trip to the approval record. Ask for clarification on unmatched items before closing the accounts."
+      ],
+      [
+        "What would you repeat?",
+        "Compare the real room reset, meal and transfer times with the plan. Write down one change for the next group while the details are fresh."
+      ]
+    ],
+    "link": [
+      "Compare venues and villas",
+      "/guides/cape-town-retreat-venues-vs-villas/"
+    ]
+  },
   '/': {
     title: 'An afternoon with nothing booked',
     intro: 'Three free hours in Cape Town feel generous until guests spend the first hour finding out how to get back for dinner.',

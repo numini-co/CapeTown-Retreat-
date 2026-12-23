@@ -381,6 +381,100 @@
         "title": "Planning dining and hospitality for your retreat?",
         "text": "Tell us about your group and menu preferences to get started."
       }
+    },
+    {
+      "slug": "cape-town-retreat-planning-checklist",
+      "navLabel": "Host planning checklist",
+      "title": "Cape Town Retreat Planning Checklist for Organisers",
+      "description": "Use a Cape Town retreat planning checklist to decide when to open bookings. Download a fillable sheet for numbers, guest communication and supplier handovers.",
+      "h1": "Cape Town retreat planning checklist",
+      "faq": [
+        [
+          "How early should I announce the retreat dates?",
+          "Work back from the first non-refundable commitment and your decision date. Ask suppliers how long an option lasts. If the minimum group or critical space remains uncertain, collect interest separately and explain that the dates are provisional."
+        ],
+        [
+          "What if I’ve already booked some suppliers?",
+          "Start a handover list with each booking reference, the person who can amend it and any time restrictions. Share only operational information the local team needs. Agree who will contact the supplier and handle extra charges before transferring any work."
+        ]
+      ],
+      "summary": "Before you invite guests, settle three things. Can the programme run at your minimum group size? Is the property ready for that use? Who takes the calls while you teach?",
+      "intro": "Write the invitation in one sentence before choosing a property. A quiet residential week with small morning classes calls for a different room, kitchen and arrivals plan from a weekend that welcomes day visitors. Underline the parts that would make you change the invitation if they fell through.",
+      "sections": [
+        {
+          "title": "Test a smaller group",
+          "body": [
+            "Write down the smallest group you would accept and the largest you can serve. Count facilitators who sleep on site, staff who need meals and visitors joining just one session. Ask which commitments stay fixed if numbers fall. Put the last date for reducing those commitments beside your decision to go ahead."
+          ]
+        },
+        {
+          "title": "Check the working space",
+          "body": [
+            "Start with the activity needing the most room. A villa might sleep twelve yet seat only eight indoors for a shared meal. For a coastal terrace, ask where the whole group moves in wind. For a garden session in Constantia, confirm who else may use the grounds and when deliveries can enter."
+          ]
+        },
+        {
+          "title": "Write two versions of the day",
+          "body": [
+            "Guests need a meeting point, a start time and anything to bring. The working copy should show who opens the room, clears furniture, meets a delayed guest and tells the chef when practice ends. Give every change a time, an owner and someone to call if the first person is unavailable."
+          ]
+        },
+        {
+          "title": "Decide before announcing",
+          "body": [
+            "Mark each feature confirmed, awaiting a reply or optional. Record the party that holds the booking, the deadline for releasing it and who pays if plans change. If an essential answer is missing, keep that feature out of the invitation or wait to open bookings."
+          ]
+        }
+      ],
+      "cta": "Discuss my Cape Town retreat plan",
+      "category": "Organiser tools"
+    },
+    {
+      "slug": "cape-town-corporate-offsite-planning-checklist",
+      "navLabel": "Company offsite approval",
+      "title": "How to Plan a Corporate Offsite in Cape Town | Approval",
+      "description": "Learn how to plan a corporate offsite in Cape Town. Build a one-page approval request covering attendance, spend, supplier deadlines and authority for changes.",
+      "h1": "How to plan a corporate offsite in Cape Town",
+      "faq": [
+        [
+          "Can we approve one part while another stays provisional?",
+          "Ask each supplier which elements can be separated. Record the approved item, the party signing it and the last day to confirm the rest. A minimum catering spend or combined room and accommodation agreement can change the answer."
+        ],
+        [
+          "What should I share with the local organiser before finance signs?",
+          "Share the decision deadline, rough attendance and practical requirements. Ask which costs depend on supplier replies and what could change if approval arrives late. Internal financial limits and confidential meeting content can stay with the company."
+        ]
+      ],
+      "summary": "Start with the decision your sponsor needs to approve. Put the purpose, attendance, cost exposure and last day to change the booking on one page.",
+      "intro": "‘Can we have an offsite?’ leaves the approver to guess the commitment. A better request identifies the preferred option, what can be signed today, what remains provisional and when the next commitment falls due. Attach the supporting quotes separately.",
+      "sections": [
+        {
+          "title": "State the business outcome",
+          "body": [
+            "Name the sponsor and describe what people will leave with, such as an agreed operating plan and one owner for each action. Separate the people needed for that decision from colleagues joining a workshop or dinner. If a director will join remotely, record the connection test and backup dial-in."
+          ]
+        },
+        {
+          "title": "Reconcile the attendance lists",
+          "body": [
+            "Keep one row per day for meeting seats, meals and beds. Add facilitators who need room access and any crew meals. Compare that with the vehicle plan. A Cape Town colleague coming only for dinner may need a return journey even though they need neither a bedroom nor an airport pickup."
+          ]
+        },
+        {
+          "title": "Show what the company would commit to",
+          "body": [
+            "List room hire, accommodation, staff, AV, transfers, food and optional activities separately. Ask whether tax, service charges, travel and extra hours are included. Mark direct company bookings so they appear once. Show the cost that remains if the event changes after each release date."
+          ]
+        },
+        {
+          "title": "Name the decision owners",
+          "body": [
+            "Record who signs each contract, who can approve a change on the day and who acts if that person is in a closed session. Get the terms in writing. Include any supplier insurance documents or emergency arrangements your procurement team requires."
+          ]
+        }
+      ],
+      "cta": "Discuss our approval pack",
+      "category": "Organiser tools"
     }
   ]
 }

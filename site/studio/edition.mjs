@@ -5,6 +5,16 @@ import { notes } from './planning-notes.mjs';
 import { renderFooter } from './footer.mjs';
 
 const pages = {
+  '/guides/cape-town-corporate-offsite-planning-checklist/': [
+    "boardroom",
+    "A boardroom with a clear view of the presentation wall",
+    "case"
+  ],
+  '/guides/cape-town-retreat-planning-checklist/': [
+    "mats",
+    "An instructor preparing the room for a group practice",
+    "yoga"
+  ],
   '/': ['courtyard', 'A quiet courtyard beneath the mountain', 'sunrise'],
   '/corporate-retreats/': ['cape-city-1024', 'A speaker leading a small workshop', 'case'],
   '/villa-partners/': ['villa', 'A private villa and its garden entrance', 'hotel'],
@@ -50,46 +60,49 @@ function planningNotes(route) {
 // Keep the heading, photograph and two routes for each service together.
 const slides = [
   {
-    label: 'Planning', icon: 'coast', audience: 'For teams, hosts, agencies &amp; villas',
+    label: 'Planning', icon: 'coast', audience: 'Your retreat. Your brand. We make it happen.',
     title: 'Retreat planning', emphasis: 'in Cape Town.',
-    lead: 'From a private villa dinner to a team offsite, we arrange venues, chefs and transfers. You keep your programme and your brand.',
-    action: ['Start my brief', '/contact/?from=home#brief'], more: ['Sample day', '#run-sheet'],
-    image: 'arrival', alt: 'Bali retreat concept with a host setting the welcome table beside a pool overlooking the valley.',
+    lead: 'You lead the programme and keep the guest relationship. We coordinate Cape Town venues, local teams, private chefs and transfers under your name.',
+    action: ['Get my retreat plan', '/contact/?from=home#brief'], more: ['See how we work', '#run-sheet'],
+    image: 'reveal', alt: 'A retreat terrace overlooking the Cape Town coastline and mountains.',
   },
   {
     label: 'Design', icon: 'plan', audience: 'Retreat design for hosts',
     title: 'Your practice', emphasis: 'sets the pace.',
     lead: 'A quiet room before sunrise. Breakfast when practice ends. We plan the space, equipment and meals around the way you teach.',
     action: ['Design a retreat', '/private-wellness-retreats/'], more: ['Find a setting', '/locations/'],
-    image: 'practice',
-    alt: 'Bali yoga retreat design concept with mats and bolsters set out in an open bamboo pavilion.',
+    image: 'cape-setting',
+    alt: 'Yoga mats arranged on a villa terrace overlooking the coast.',
   },
   {
     label: 'Operations', icon: 'route', audience: 'Turnkey retreat management',
     title: 'Global arrivals.', emphasis: 'One local team.',
     lead: 'A guest lands late as dinner begins. We coordinate the airport pickup and a meal on arrival, so you can stay at the table.',
-    action: ['See our services', '/programmes/'], more: ['Start a brief', '/contact/?from=home#brief'],
-    image: 'kitchen',
-    alt: 'A retreat coordinator and private chef checking the first course in a Bali dining pavilion concept.',
+    action: ['See our services', '/programmes/'], more: ['Discuss support', '/contact/?from=home#brief'],
+    image: 'cape-arrival',
+    alt: 'A group arriving for a workshop in a prepared meeting room.',
   },
   {
     label: 'Brand growth', icon: 'sunrise', audience: 'Hospitality brand strategy',
     title: 'More retreats.', emphasis: 'Still your brand.',
     lead: 'Turn one retreat into a series. From the first welcome to the closing dinner, local suppliers work to your brief under your name.',
     action: ['Plan a series', '/contact/?from=services&audience=agencies&plan=series#brief'], more: ['How it works', '/programmes/#agency-handover'],
-    image: 'table',
-    alt: 'Bali hospitality concept with guests gathering beside a candlelit retreat dinner under woven lanterns.',
+    image: 'cape-buffet',
+    alt: 'A hospitality team preparing a shared buffet for a retreat.',
   },
 ];
 
 function scenePhoto({ image, alt }, first) {
   // The initial portrait and landscape candidates match the preloads in the page head.
-  const src = '/media/bali-' + image;
-  return `<picture class="scene-photo">
-    <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="${src}-portrait.webp" width="728" height="940">
-    <img alt="${esc(alt)}" src="${src}.webp" width="1672" height="941"
-      ${first ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" decoding="async" loading="lazy"'}>
-  </picture>`;
+  const src = '/media/' + image;
+  const assets = first
+    ? `<source media="(max-aspect-ratio: 4/5)" srcset="${src}-mobile.webp" width="720" height="1280">
+       <img alt="${esc(alt)}" src="${src}-desktop.webp" width="1280" height="720" fetchpriority="high" loading="eager">`
+    : `<img alt="${esc(alt)}" src="${src}-1024.webp"
+        srcset="${src}-640.webp 640w, ${src}-1024.webp 1024w, ${src}-1600.webp 1600w"
+        sizes="(max-aspect-ratio: 4/5) 110vh, 100vw" width="1600" height="900"
+        fetchpriority="low" decoding="async" loading="lazy">`;
+  return `<div class="scene-photo"><picture>${assets}</picture></div>`;
 }
 
 function scenes() {
@@ -119,9 +132,8 @@ function scenes() {
         <a href="/our-team/#source-check">${icon('check', 19)}myCHEF vetting</a>
       </div>
     </div>
-    <span class="showcase-credit">Bali design study</span>
     <div class="cape-scenes" hidden>
-      <button class="rotation" type="button" aria-label="Pause automatic slides">
+      <button class="rotation" type="button" aria-label="Pause film and automatic slides">
         <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
           <path class="pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play" d="M5 2l12 8-12 8Z"/>
         </svg>

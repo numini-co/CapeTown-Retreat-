@@ -9,3 +9,5 @@ seo/
 .env*
 site/dist/
 !site/studio/static/media/cape-town-retreat-brief.pdf
+!site/studio/static/media/cape-town-host-sheet.pdf
+!site/studio/static/media/cape-town-approval-sheet.pdf

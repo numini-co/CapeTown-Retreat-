@@ -13,7 +13,7 @@ const request = (label, from, audience) => [label, '/contact/?from=' + from + (a
 const briefs = {
   '/corporate-retreats/': [
     'case', 'For finance', 'One agenda, two headcounts',
-    'Ask for a version with everyone staying over and another with day guests. Keep the room, coordination fee and transport separate from meals and beds. David handles operations. Ask who will be on site, who can approve overtime and when each supplier’s quote expires.',
+    'Ask for a version with everyone staying over and another with day guests. Keep the room, coordination fee and transport separate from meals and beds. Lauren leads Cape Town operations. Ask who will be on site, who can approve overtime and when each supplier’s quote expires.',
     budget, team,
   ],
   '/private-wellness-retreats/': [
@@ -113,23 +113,28 @@ function buyerTool(route) {
 
 function clientRoutes() {
   return `<div class="other-clients">
-    <a href="/programmes/#agency-handover">${icon('bags',26)}<span>Travel agencies &amp; DMCs<small>Keep the client relationship. Hand over local bookings under your brand.</small></span>${icon('upRight')}</a>
-    <a href="/contact/?from=home&amp;audience=private#brief">${icon('dining',26)}<span>Private groups<small>Bring us a villa, a guest count or a dinner you’d like to plan.</small></span>${icon('upRight')}</a>
+    <a href="/programmes/#agency-handover">${icon('bags',26)}<span>Travel agencies &amp; DMCs<small>Keep your client relationship. Bring in local support for supplier bookings and a guest itinerary under your brand.</small><span class="route-outcome">Explore a white-label partnership</span></span>${icon('upRight')}</a>
+    <a href="/contact/?from=home&amp;audience=private#brief">${icon('dining',26)}<span>Private groups<small>Already booked your villa? Choose meals, movement and transfers around your stay, or ask us to shortlist a setting.</small><span class="route-outcome">Plan our private retreat</span></span>${icon('upRight')}</a>
   </div>`;
 }
 
 function peopleIndex() {
-  const people = [['David','Operations'],['Greg','Retreat design'],['Theo','Brand strategy']];
+  const people = [
+    ['David','Bali, Indonesia','Regional operations'],
+    ['Greg','Dubai, UAE','Retreat design'],
+    ['Theo','Dubai, UAE','Brand & guest experience'],
+    ['Lauren','Cape Town, South Africa','Regional operations'],
+  ];
   return `<section class="team-intro wrap" aria-labelledby="local-team">
-    <div><p class="section-tag">${icon('team',25)}Retreat Partners</p><h2 id="local-team">Who’s behind the plan?</h2>
-    <p>Meet the people who design your retreat and coordinate the stay. For your dates, ask who will be on site and who takes over at each handover.</p>
-    ${link(['Meet the team and our hospitality partner', team[1]])}</div>
-    <div class="team-images">${people.map(([name,role]) => `<figure><img alt="" width="360" height="450" src="/media/portrait-${name.toLowerCase()}-360.webp" loading="lazy" decoding="async"><figcaption><strong>${name}</strong>${role}</figcaption></figure>`).join('')}</div>
+    <div><p class="section-tag">${icon('team',25)}Our founders · Global leadership</p><h2 id="local-team">Four founders.<br>Three regions.</h2>
+    <p>One retreat operations network, led locally across Bali, Dubai and Cape Town. From programme design to on-the-ground coordination, our regional founders bring their different expertise together under one promise: your retreat, your brand, our operational support.</p>
+    ${link(['Meet our founders and hospitality partner', team[1]])}</div>
+    <div class="team-images founder-grid">${people.map(([name,region,role]) => `<figure><img alt="" width="360" height="450" src="/media/portrait-${name.toLowerCase()}-360.webp" loading="lazy" decoding="async"><figcaption><strong>${name}</strong><span class="founder-region">${region}</span><span class="founder-role">Co-founder · ${role}</span></figcaption></figure>`).join('')}</div>
   </section>`;
 }
 
 function contactCheck() {
-  return `<div class="shared-contact"><p>Ask for Retreat Partners on the shared line. David leads operations, Greg designs the retreat and Theo shapes the brand and guest experience. Before you book, check the name of the contracting party, each supplier’s terms and who is assigned to your dates.</p>
+  return `<div class="shared-contact"><p>Ask for Retreat Partners on the shared line. Lauren leads our Cape Town operation. Her fellow founders are David in Bali, Indonesia, and Greg and Theo in Dubai, UAE. Before you book, check the name of the contracting party, each supplier’s terms and who is assigned to your dates.</p>
     ${link(['Check the shared line on myCHEF’s site', 'https://mychefs.co.za/contact/'])}
     ${link(shiftSheet)}</div>`;
 }

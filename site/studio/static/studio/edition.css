@@ -58,6 +58,11 @@ button,summary,a {-webkit-tap-highlight-color:transparent}
     display: grid;
     width: min(calc(100% - 2 * var(--pad)), 88rem);
     grid-template-columns: minmax(0,1fr);
+    padding-inline-start:clamp(0px, 6vw - 1.25rem, 5.5rem);
+  }
+  .showcase-slide:first-child {
+    --headline-scale:1.1;
+    --summary-scale:1.05;
   }
   .showcase-slide {grid-area: 1 / 1; min-width: 0; align-self: center;}
   .showcase-slide:not([data-active]) {pointer-events: none;}
@@ -132,7 +137,7 @@ button,summary,a {-webkit-tap-highlight-color:transparent}
   .hero.showcase .display {
     font-family: var(--serif), Georgia, serif;
     font-weight: 455;
-    font-size: clamp(4rem, min(8.4vw,13.2svh), 9.7rem);
+    font-size: calc(clamp(4rem, min(8.4vw,13.2svh), 9.7rem) * var(--headline-scale, 1));
     margin: 0;
     max-width: none;
     line-height: .94;
@@ -149,7 +154,7 @@ button,summary,a {-webkit-tap-highlight-color:transparent}
     color: var(--shell);
   }
   .showcase .intro .lead {
-    font: 420 clamp(1.1rem,1.37vw,1.35rem)/1.5 var(--sans), sans-serif;
+    font: 420 calc(clamp(1.1rem,1.37vw,1.35rem) * var(--summary-scale, 1))/1.5 var(--sans), sans-serif;
     margin-top: clamp(1.35rem,3.1svh,2rem);
     max-width: min(26em, 53vw);
     color: var(--ivory);
@@ -269,18 +274,19 @@ button,summary,a {-webkit-tap-highlight-color:transparent}
       linear-gradient(65deg,#061c1585,transparent 76%);
   }
   .showcase-credit {font-size:1rem;top:calc(var(--safe-top) + var(--header) + .7rem);}
+  .showcase-stage {margin-block-end:clamp(0px, 18svh - 7.5rem, 2.5rem);}
   .showcase-proof {gap:1.15rem;margin-top:.65rem;}
   .showcase-proof a {font-size:.87rem;gap:.4rem;}
   .showcase-proof svg {width:17px;}
   .showcase .hero-audience {font-size:.89rem;gap:.6rem;margin-bottom:1.1rem;}
   .showcase .hero-audience svg {width:22px;height:22px;}
   .hero.showcase .display {
-    font-size:clamp(2.45rem,min(12.4vw,8.6svh),4.95rem);
+    font-size:calc(clamp(2.45rem,min(12.4vw,8.6svh),4.95rem) * var(--headline-scale, 1));
     line-height:.99;
     font-weight:480;
   }
   .showcase .display em {font-size:1.07em;margin-left:.14em;}
-  .showcase .intro .lead {font-size:clamp(1rem,4.15vw,1.13rem);max-width:27em;line-height:1.47;margin-top:1.28rem;}
+  .showcase .intro .lead {font-size:calc(clamp(1rem,4.15vw,1.13rem) * var(--summary-scale, 1));max-width:27em;line-height:1.47;margin-top:1.28rem;}
   .showcase .intro .actions {gap:.44rem clamp(.85rem,4vw,1.6rem);margin-top:1.55rem;}
   .showcase .actions .button {min-height:3.25rem;font-size:.94rem;padding-inline:1.04rem;gap:.52rem;}
   .showcase .actions .day-link {font-size:.92rem;gap:.36rem;}
@@ -697,4 +703,141 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
 /* Reserve room while the local draft fields initialise. The no-script contact stays compact. */
 @media screen and (scripting:enabled) {
   #brief:has(> fieldset[hidden][disabled]) {min-height:min(65rem,100svh)}
+}
+
+/* Local leadership portraits, adapted from the existing team layout. */
+@media screen and (min-width: 741px) {
+  .people ul {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .people picture img {aspect-ratio:4/5;max-height:30rem;object-position:center 32%;}
+}
+@media screen {
+  .team-images {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .team-images figure:nth-child(2) {margin-top:0}
+  .team-images strong {font-size:clamp(1.3rem,3vw,1.85rem)}
+  .lauren-help {display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:clamp(1.3rem,4vw,3.8rem);align-items:center;padding-block:2rem;border-block:1px solid var(--rule);margin-block:1.5rem}
+  .lauren-help img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border-radius:4px}
+  .lauren-help-copy .section-tag {margin:0 0 .65rem}
+  .lauren-help-copy h2 {font-size:clamp(1.6rem,3vw,2.7rem);margin:0 0 .8rem;text-wrap:balance}
+  .lauren-help-copy p {max-width:60ch}
+  .lauren-help-copy .text-link {margin-right:1.25rem;min-height:44px}
+}
+@media screen and (max-width: 540px) {
+  .lauren-help {grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .lauren-help-photo {max-width:180px}
+}
+/* Cape Town reveal and the host's handover pages */
+.showcase .scene-photo picture{display:block;width:100%;height:100%}
+.hero.showcase .scene-photo .terrace-film{z-index:1;object-position:50% 50%}
+.hero.showcase .showcase-slide:first-child .scene-photo img{animation:none;object-position:center}
+.showcase .showcase-slide:nth-child(2){--frame:54%}
+.showcase .showcase-slide:nth-child(3){--frame:63%}
+.showcase .showcase-slide:nth-child(4){--frame:50%}
+.hero.showcase .intro .hero-audience{text-transform:none;letter-spacing:.01em;line-height:1.35}
+.showcase .actions .button,.showcase .actions .day-link{white-space:normal}
+.route-outcome {display:inline-block;color:#71422d;font:580 .91rem/1.45 var(--sans);margin-top:.6rem;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#af8564}
+.wrap.assurances.plan-sample>p:not(.eyebrow){max-width:55ch;line-height:1.62}
+.plan-sample .plan-number {display:block;color:#844529;font:500 1.4rem/1 var(--serif)}
+.plan-sample h3 svg{flex:none}
+.wrap.assurances.plan-sample>.text-link {display:inline-flex;margin-top:1.6rem;align-items:center;gap:.6rem;text-decoration:underline;text-underline-offset:.32em}
+#run-sheet .week-sheet {border-block:1px solid #dcd1b96b;margin-top:clamp(2rem,4vw,4.6rem);color:inherit}
+#run-sheet .week-sheet summary {display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;min-height:60px;padding-block:1.3rem;cursor:pointer;list-style:none}
+.week-sheet summary::-webkit-details-marker {display:none}
+.week-sheet summary span:first-child{font:500 clamp(1.9rem,3.2vw,3.5rem)/1.1 var(--serif);letter-spacing:-.028em}
+.week-sheet summary span+span {display:inline-flex;align-items:center;gap:.6rem;color:var(--shell);font-weight:550}
+.week-sheet[open] summary svg{transform:rotate(180deg)}
+#run-sheet .week-sheet ol {display:block;list-style:none;max-width:none;margin:1.9rem 0 1.1rem;padding:0}
+#run-sheet .week-sheet li {display:grid;grid-template-columns:1fr 1.12fr 1.12fr;gap:2.4rem;align-items:start;padding:1.5rem 0;border-top:1px solid #dcd1b945}
+#run-sheet .week-sheet li > * {grid-column:auto;grid-row:auto;min-width:0;width:auto}
+#run-sheet .week-sheet h3 {font:500 clamp(1.6rem,2.42vw,2.4rem)/1.12 var(--serif);margin:0}
+#run-sheet .week-sheet h3 span,#run-sheet .week-sheet strong {display:block;text-transform:uppercase;letter-spacing:.1em;color:var(--shell);font:600 .79rem/1.6 var(--sans);margin-bottom:.48rem}
+#run-sheet .week-sheet p {font:400 1.02rem/1.55 var(--sans);margin:0;max-width:62ch;color:inherit}
+#run-sheet .week-sheet .text-link {display:inline-flex;gap:.6rem;align-items:center;min-height:44px;margin:0 1.7rem 1.2rem 0;color:inherit}
+#run-sheet .week-sheet :focus-visible {outline:2px solid currentColor;outline-offset:5px}
+.body-copy .context .scope-choice {margin:1.6rem 0 2rem;display:block}
+.body-copy .context .scope-choice div {display:block;padding:.95rem 0;border-top:var(--line)}
+.body-copy .context .scope-choice dt{font:550 1.55rem/1.18 var(--serif);margin-bottom:.45rem}
+.body-copy .context .scope-choice dd{margin:0;line-height:1.6}
+.body-copy .context .text-link+.text-link {display:flex;width:fit-content}
+.priority-paper .decision-prompt{margin-bottom:1.7rem;border-left:2px solid #ab7556;padding-left:1.25rem}
+.priority-paper .decision-prompt h3{font:540 clamp(1.66rem,2.55vw,2.35rem)/1.08 var(--serif);text-wrap:balance;letter-spacing:-.025em;margin:0 0 .75rem}
+.priority-paper .decision-prompt p,.planning-sheet .sheet-hint{font-size:.97rem;line-height:1.58;margin:0}
+.planning-sheet .sheet-file {display:inline-flex;gap:.5rem;max-width:100%;margin-bottom:.9rem;white-space:normal;justify-content:center}
+.planning-sheet .sheet-file svg{flex:none}
+.planning-sheet .sheet-hint {margin-top:0;max-width:39ch}
+.planning-sheet .more .text-link {height:auto;white-space:normal}
+.planning-sheet .more .text-link svg{flex:none}
+@media(max-width:760px){
+ #run-sheet .week-sheet li{grid-template-columns:1fr;gap:1.2rem;padding:1.45rem 0}
+ #run-sheet .week-sheet h3 span{display:inline-block;margin:0 .75rem 0 0}
+ #run-sheet .week-sheet strong{margin-bottom:.1rem}
+ #run-sheet .week-sheet .text-link{display:flex;margin:0 0 .75rem}
+ .showcase .intro .actions .button {padding-inline:.9rem;gap:.37rem}
+ .showcase .intro .actions .day-link{gap:.25rem}
+ .showcase .showcase-slide:first-child .hero-audience{font-size:clamp(.86rem,3.45vw,.95rem)}
+ .showcase .showcase-slide:first-child .hero-audience svg{display:none}
+ .planning-sheet .sheet-file{font-size:.95rem}
+}
+@media(max-width:390px){
+ .showcase .intro .actions {column-gap:.75rem}
+ .showcase .intro .actions .button{padding-inline:.72rem;font-size:.88rem}
+ .showcase .intro .actions .day-link{font-size:.88rem}
+ .showcase .intro .actions .day-link svg{display:none}
+}
+@media(max-width:374px){
+ .showcase .intro .actions .button svg{display:none}
+ .showcase .intro .actions .button {padding-inline:.64rem;max-width:100%}
+ .showcase .intro .lead{line-height:1.38}
+ main>.wrap.mast .button{white-space:normal;text-align:left}
+}
+@media(max-height:660px) and (max-width:720px){
+ .hero.showcase{padding-top:calc(var(--header) + var(--safe-top) + .9rem);padding-bottom:calc(6.5rem + var(--safe-bottom))}
+ .hero.showcase .intro .lead{font-size:calc(1rem * var(--summary-scale, 1));margin-top:.72rem;line-height:1.33}
+ .hero.showcase .hero-audience{margin-bottom:.65rem}
+ .hero.showcase .display{font-size:calc(clamp(2.2rem,10.3vw,2.72rem) * var(--headline-scale, 1))}
+ .hero.showcase .intro .actions{margin-top:.82rem}
+ .showcase .actions .button{min-height:46px}
+ .hero.showcase .showcase-proof{margin-top:.25rem;gap:.75rem}
+ .showcase .showcase-proof a{min-height:39px}
+ .showcase .cape-scenes{bottom:calc(.45rem + var(--safe-bottom))}
+}
+@media print{
+ .sheet-file,.sheet-hint,.week-sheet .text-link,.week-sheet summary span+span{display:none!important}
+ #run-sheet .week-sheet li {break-inside:avoid}
+}
+
+
+/* crumb-target: keep the first two breadcrumb links distinct on narrow rows. */
+@media screen {
+  main nav[aria-label="Breadcrumb"] .crumbs a {display:inline-flex;align-items:center;min-height:28px;vertical-align:middle}
+}
+
+/* Reserve the control row on short viewports without scaling the actions. */
+@media screen and (min-width: 391px) and (max-width: 425px) {
+  .hero.showcase .intro .actions {column-gap: .6rem; margin-inline-end: -1rem;}
+}
+@media screen and (min-width: 1081px) and (max-height: 890px) {
+  .hero.showcase {
+    padding-block: calc(var(--header) + var(--safe-top) + .75rem) calc(var(--rail) + var(--safe-bottom) + 3.9rem);
+  }
+}
+@media screen and (min-width: 1081px) and (max-height: 760px) {
+  .hero.showcase .hero-audience {margin-bottom: .75rem;}
+  .hero.showcase .intro .lead {line-height: 1.32; margin-top: .65rem;}
+  .hero.showcase .intro .actions {margin-top: .85rem;}
+}
+
+
+/* Founding team: clear regional ownership at mobile and desktop sizes. */
+@media screen {
+  .team-intro .founder-grid {gap:clamp(1rem,2vw,1.6rem)}
+  .founder-grid img {display:block}
+  .founder-grid figcaption {margin-top:.7rem;line-height:1.38}
+  .founder-grid strong {font-size:clamp(1.62rem,3.8vw,2.05rem);line-height:1.14}
+  .founder-grid .founder-region {display:block;font-weight:650;font-size:clamp(.87rem,1.25vw,1.04rem);margin:.24rem 0 .18rem}
+  .founder-grid .founder-role {display:block;font-size:clamp(.79rem,1.12vw,.94rem);line-height:1.42}
+}
+@media screen and (max-width:380px) {
+  .team-intro .founder-grid {gap:.85rem}
+  .founder-grid .founder-region {font-size:.84rem}
+  .founder-grid .founder-role {font-size:.78rem}
 }

@@ -226,6 +226,7 @@ function setupNavigation(nav) {
     const checks = Array.from(panel.querySelectorAll("input[type=checkbox]"));
     const cta = panel.querySelector(".priority-next a");
     const base = new URL(cta.href);
+    const idle = cta.querySelector("span").textContent;
     const source = panel.dataset.choicePage;
     const selected = () =>
       checks
@@ -239,7 +240,7 @@ function setupNavigation(nav) {
       cta.href = url.pathname + url.search + url.hash;
       cta.querySelector("span").textContent = codes
         ? "Add to my brief"
-        : "Start my brief";
+        : idle;
       panel.querySelector(".priority-status").textContent = codes.length
         ? codes.length +
           (codes.length === 1 ? " priority selected" : " priorities selected")
@@ -361,7 +362,7 @@ function setupNavigation(nav) {
   }
   const guidance = {
     private:
-      "Start with the number staying, your villa or area and which meals you want to share. Mention if you only need help with one dinner.",
+      "Share your group size and dates, any existing villa booking and the meals, movement or transfers you’d like. We can discuss house rules, alternatives and who pays each supplier.",
     agencies:
       "Tell us which bookings your agency holds, whose name guests should see and when you need the trade proposal. Leave passenger lists out of this brief.",
     villas:
@@ -772,7 +773,9 @@ window.addEventListener("hashchange", openServiceAnchor);
 // The responsive picture is always present and paints before any movie request.
 function startHeroFilm(hero, control) {
   const service = hero.matches(".rc-services");
-  const frame = service ? hero.querySelector("figure") : hero;
+  const showcase = hero.matches(".showcase");
+  const frame = service ? hero.querySelector("figure") : showcase ? hero.querySelector(".scene-photo") : hero;
+  const forced = matchMedia("(forced-colors: active)");
   const portrait = matchMedia("(max-aspect-ratio: 4/5)");
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const savings = matchMedia("(prefers-reduced-data: reduce)");
@@ -790,7 +793,7 @@ function startHeroFilm(hero, control) {
     visible = false,
     failed = false;
   const allowed = () =>
-    motion.matches &&
+    motion.matches && !forced.matches &&
     !savings.matches &&
     !connection?.saveData &&
     !/2g|3g/.test(connection?.effectiveType || "");
@@ -798,6 +801,7 @@ function startHeroFilm(hero, control) {
     const use = allowed() && !failed;
     hero.classList.toggle("still", !use);
     const stopped =
+      (showcase && (!frame.parentElement.hasAttribute("data-active") || hero.hasAttribute("data-paused"))) ||
       control.getAttribute("aria-pressed") === "true" ||
       document.hidden ||
       hero.hasAttribute("data-area") ||
@@ -870,7 +874,7 @@ function startHeroFilm(hero, control) {
     movie.load();
     sync();
   });
-  for (const item of [motion, savings, connection])
+  for (const item of [motion, savings, connection, forced])
     item?.addEventListener?.("change", sync);
   hero.addEventListener("scenechange", sync);
   control.addEventListener("click", sync);
