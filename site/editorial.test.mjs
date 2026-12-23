@@ -172,3 +172,58 @@ test('The guide collection and counterpart pages link to both new worksheets', (
     assert.ok(guide.includes('cape-town-' + key + '-sheet.pdf'));
   }
 });
+
+test('Each planner has a 25-word profile, a location and a separate shared WhatsApp draft', async () => {
+  const { managers } = await import('./studio/project-managers.mjs');
+  const { phone } = JSON.parse(readFileSync('contact.json', 'utf8'));
+  const site = path => readFileSync('dist' + path + 'index.html', 'utf8');
+  const team = site('/our-team/');
+  const drafts = new Set();
+  const places = { lauren: 'Cape Town', david: 'Bali', greg: 'Dubai', theo: 'Dubai' };
+  assert.equal(team.match(/class="pm-card"/g)?.length, 4);
+  for (const [key, region] of Object.entries(places)) {
+    const person = managers[key];
+    assert.equal(person.region, region);
+    const card = team.split('class="pm-card" id="' + person.anchor + '">')[1].split('</li>')[0];
+    assert.ok(card.includes(person.role.replaceAll('&', '&amp;')));
+    assert.ok(card.includes('<h3>' + person.name + '</h3>'));
+    assert.ok(card.includes('class="pm-place">' + region));
+    assert.equal(person.profile.split(/\s+/).length, 25);
+    assert.ok(card.includes('<p class="pm-scope">' + person.profile + '</p>'));
+    assert.ok(card.includes('/media/team-' + key + '-374.webp'));
+    assert.ok(card.includes('/media/team-' + key + '-616.webp'));
+    const href = card.match(/data-manager="(\w+)" href="([^"]+)"/);
+    assert.equal(href[1], key);
+    const chat = new URL(href[2]);
+    assert.equal(chat.origin + chat.pathname, 'https://wa.me/' + phone.replace(/\D/g, ''));
+    const message = chat.searchParams.get('text');
+    assert.ok(message.startsWith('Hello Retreat Partners Cape Town, ') && message.includes(person.name));
+    drafts.add(message);
+    assert.ok(site('/').includes('/our-team/#' + person.anchor));
+    assert.ok(site('/contact/').includes('/our-team/#' + person.anchor));
+  }
+  assert.equal(drafts.size, 4);
+});
+
+test('Buyer handovers and public team descriptions agree across the site', async () => {
+  const { managers } = await import('./studio/project-managers.mjs');
+  const placements = {
+    '/villa-partners/': ['lauren'],
+    '/private-wellness-retreats/': ['lauren'],
+    '/corporate-retreats/': ['david'],
+    '/programmes/': ['theo', 'greg'],
+  };
+  for (const path of routes) {
+    const html = readFileSync('dist' + path + 'index.html', 'utf8');
+    assert.doesNotMatch(html, /\b(?:co[- ]?)?founders?\b/i);
+    if (!placements[path]) continue;
+    assert.deepEqual(Array.from(html.matchAll(/data-manager="(\w+)"/g), m => m[1]), placements[path]);
+    for (const key of placements[path]) {
+      const manager = managers[key];
+      assert.ok(html.includes(manager.role.replaceAll('&', '&amp;')));
+      assert.ok(html.includes(manager.profile));
+      assert.ok(html.includes('/our-team/#' + manager.anchor));
+      assert.ok(html.includes('/media/team-' + key + '-616.webp'));
+    }
+  }
+});

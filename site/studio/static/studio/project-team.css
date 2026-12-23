@@ -20,7 +20,7 @@
 }
 .pm-inner {padding-block:clamp(2.75rem,5.2vw,5.25rem) clamp(1.65rem,3.4vw,3.65rem)}
 .pm-head {display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:var(--pm-gutter);margin-bottom:clamp(2rem,3.65vw,3.5rem)}
-.pm-label,.pm-role,.pm-related a,.pm-action {display:flex;align-items:center;gap:.6rem}
+.pm-label,.pm-role,.pm-related a,.manager-chat {display:flex;align-items:center;gap:.6rem}
 .pm-label,.pm-role {font:550 1rem/1.4 var(--sans),sans-serif}
 .pm-label {color:var(--shell);margin:0 0 1rem}
 .pm-head h2,.pm-card h3 {margin:0;font-family:var(--serif),Georgia,serif;font-weight:500;letter-spacing:-.044em;text-wrap:balance}
@@ -30,28 +30,29 @@
 .pm-intro p {margin:0;color:inherit;font-size:clamp(1.04rem,1.35vw,1.29rem);line-height:1.5;text-wrap:pretty}
 .pm-intro .pm-note {margin-top:1.15rem;font-size:.93rem;color:#e3d7bf}
 .pm-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pm-gutter);margin:0;padding:0;list-style:none}
-.pm-card {display:grid;grid-template-columns:40% minmax(0,1fr);color:var(--ink);background:var(--ivory)}
+.pm-card {scroll-margin-top:1.5rem;display:grid;grid-template-columns:41% minmax(0,1fr);color:var(--ink);background:var(--ivory)}
 .pm-scene {margin:0;position:relative;overflow:hidden;min-height:100%;background:var(--tide)}
 .pm-scene img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pm-focal,50%) 39%}
-.pm-card:nth-child(1) {--pm-focal:57%}
-.pm-card:nth-child(2) {--pm-focal:43%}
-.pm-card:nth-child(3) {--pm-focal:43%}
-.pm-copy {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.15rem,2vw,2.1rem)}
-.pm-role {font-size:clamp(.92rem,1.075vw,1.08rem);color:var(--clay);margin:0 0 1.15rem}
+#lauren-mcinulty {--pm-focal:61%}
+#theo {--pm-focal:41%}
+#greg {--pm-focal:42%}
+#david {--pm-focal:40%}
+.pm-copy {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.15rem,1.8vw,1.85rem)}
+.pm-role {align-items:flex-start;text-wrap:pretty;font-size:clamp(.92rem,1.075vw,1.08rem);color:var(--clay);margin:0 0 1.15rem}
 .pm-role svg,.pm-label svg {width:1.45rem;height:1.45rem}
 .pm-card h3 {color:var(--forest-deep);font-size:clamp(2.25rem,2.8vw,3.1rem);line-height:1.04}
 .pm-card .pm-place {margin:.42rem 0 0;color:var(--tide);font-size:.93rem;line-height:1.35}
 .pm-card .pm-scope {margin:1rem 0 1.1rem;line-height:1.52;font-size:clamp(1rem,1.08vw,1.07rem);text-wrap:pretty}
-.pm-action,.pm-related a {min-height:46px;font-size:1rem;line-height:1.38;font-weight:550;text-decoration:none}
-.pm-action {margin-top:auto;padding-top:.55rem;justify-content:space-between;align-self:stretch;border-top:1px solid #193b3238;color:var(--forest-deep)}
+.manager-chat,.pm-related a {min-height:46px;font-size:1rem;line-height:1.38;font-weight:550;text-decoration:none}
+.pm-card .manager-chat {margin-top:auto;align-self:flex-start}
 .pm-related {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem 2rem;margin-top:clamp(1.65rem,3vw,3rem);padding-top:1rem;border-top:var(--pm-rule)}
 .pm-related a {color:var(--ivory)}
 .pm-related svg {color:var(--shell)}
-.pm-action svg,.pm-related svg {width:1.2rem;height:1.2rem}
+.manager-chat svg,.pm-related svg {width:1.2rem;height:1.2rem}
 .pm-inner a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.25em}
 .pm-inner a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
 @media (prefers-reduced-motion:no-preference) {
-  .pm-action svg,.pm-related svg {transition:transform .22s var(--coast-ease)}
+  .manager-chat svg,.pm-related svg {transition:transform .22s var(--coast-ease)}
   .pm-inner a:is(:hover,:focus-visible) svg {transform:translateX(.16rem)}
 }
 @media screen and (max-width:1119px) {
@@ -67,7 +68,7 @@
   .pm-head h2 {font-size:clamp(2.65rem,10vw,3.8rem)}
   .pm-intro {max-width:54ch}
   .pm-intro .pm-note {margin-top:.75rem;font-size:.89rem}
-  .pm-card {grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto}
+  .pm-card {grid-template-columns:41% minmax(0,1fr);grid-template-rows:auto}
   .pm-scene {aspect-ratio:auto;min-height:100%}
   .pm-scene img {object-position:var(--pm-focal,50%) 39%}
   .pm-related {align-items:stretch;flex-direction:column;gap:.45rem;padding-top:.6rem}
@@ -89,5 +90,12 @@
   .pm-list,.pm-head {display:block}
   .pm-card {break-inside:avoid;margin-bottom:1rem}
   .pm-inner * {color:black!important}
-  .project-team::before,.pm-action,.pm-related {display:none}
+  .project-team::before,.manager-chat,.pm-related {display:none}
+}
+
+.pm-card .pm-role {font-weight:600;margin-bottom:.94rem;line-height:1.35}
+.pm-role svg {flex:none}
+.pm-card h3 {text-wrap:balance}
+@media (max-width:550px) {
+  .pm-card .manager-chat {align-self:stretch}
 }

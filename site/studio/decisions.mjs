@@ -1,4 +1,5 @@
 import { icon } from './icons.mjs';
+import { directory, managerSpotlight, agencyContact, teamCards } from './project-managers.mjs';
 
 const venueSheet = ['Download the comparison sheet (PDF)', '/media/cape-town-retreat-brief.pdf'];
 const shiftSheet = ['Download the handover sheet (PDF)', venueSheet[1]];
@@ -13,13 +14,13 @@ const request = (label, from, audience) => [label, '/contact/?from=' + from + (a
 const briefs = {
   '/corporate-retreats/': [
     'case', 'For finance', 'One agenda, two headcounts',
-    'Ask for a version with everyone staying over and another with day guests. Keep the room, coordination fee and transport separate from meals and beds. Lauren leads Cape Town operations. Ask who will be on site, who can approve overtime and when each supplier’s quote expires.',
+    'Ask for a version with everyone staying over and another with day guests. Keep the room, coordination fee and transport separate from meals and beds. David helps prepare the workshop brief. Lauren coordinates local arrangements in Cape Town. Ask who will be on site, who can approve overtime and when each supplier’s quote expires.',
     budget, team,
   ],
   '/private-wellness-retreats/': [
     'yoga', 'While you teach', 'Who takes the call during class?',
     'Say a driver arrives at 11:45 while you teach until noon. One person meets the car. A second person cues the kitchen when you finish. Ask us to quote those 15 minutes of overlap, check any minimum shift and agree who can approve extra time.',
-    ['Meet Greg and David', team[1]], shiftSheet,
+    ['Meet Lauren', '/our-team/#lauren-mcinulty'], shiftSheet,
   ],
   '/villa-partners/': [
     'hotel', 'Protect the next check-in', 'The keys are back. The chairs are still here.',
@@ -119,22 +120,20 @@ function clientRoutes() {
 }
 
 function peopleIndex() {
-  const people = [
-    ['David','Bali, Indonesia','Regional operations'],
-    ['Greg','Dubai, UAE','Retreat design'],
-    ['Theo','Dubai, UAE','Brand & guest experience'],
-    ['Lauren','Cape Town, South Africa','Regional operations'],
-  ];
   return `<section class="team-intro wrap" aria-labelledby="local-team">
-    <div><p class="section-tag">${icon('team',25)}Our founders · Global leadership</p><h2 id="local-team">Four founders.<br>Three regions.</h2>
-    <p>One retreat operations network, led locally across Bali, Dubai and Cape Town. From programme design to on-the-ground coordination, our regional founders bring their different expertise together under one promise: your retreat, your brand, our operational support.</p>
-    ${link(['Meet our founders and hospitality partner', team[1]])}</div>
-    <div class="team-images founder-grid">${people.map(([name,region,role]) => `<figure><img alt="" width="360" height="450" src="/media/portrait-${name.toLowerCase()}-360.webp" loading="lazy" decoding="async"><figcaption><strong>${name}</strong><span class="founder-region">${region}</span><span class="founder-role">Co-founder · ${role}</span></figcaption></figure>`).join('')}</div>
+    <div><p class="section-tag">${icon('team',25)}Project management</p><h2 id="local-team">Who will plan<br>your retreat?</h2>
+    <p>Lauren coordinates venues, villa teams and suppliers in Cape Town. David supports corporate groups from Bali. Based in Dubai, Greg works with travel partners and Theo plans day-to-day services. We confirm the local team for your dates.</p>
+    ${link(['Meet the project managers', team[1]])}
+    <p class="manager-note">Planning scenes adapted from team portraits.</p></div>
+    <div class="team-images manager-grid">${directory()}</div>
   </section>`;
 }
 
 function contactCheck() {
-  return `<div class="shared-contact"><p>Ask for Retreat Partners on the shared line. Lauren leads our Cape Town operation. Her fellow founders are David in Bali, Indonesia, and Greg and Theo in Dubai, UAE. Before you book, check the name of the contracting party, each supplier’s terms and who is assigned to your dates.</p>
+  return `<div class="shared-contact">
+    <p>Our shared WhatsApp line serves Retreat Partners and myCHEF. Mention Retreat Partners Cape Town and the part of your retreat you need help with.</p>
+    <p><a href="/our-team/#lauren-mcinulty">Lauren</a> coordinates local arrangements, villa partnerships and wellness retreats in Cape Town. <a href="/our-team/#david">David</a> in Bali supports corporate retreats and workshops. In Dubai, <a href="/our-team/#greg">Greg</a> supports agencies and DMCs, and <a href="/our-team/#theo">Theo</a> coordinates operations and services.</p>
+    <p>Before booking, check the contracting party, supplier terms and who is assigned to your dates.</p>
     ${link(['Check the shared line on myCHEF’s site', 'https://mychefs.co.za/contact/'])}
     ${link(shiftSheet)}</div>`;
 }
@@ -143,5 +142,8 @@ export function buyerDecisions(template, route) {
   if (route === '/') return template.replace('{{clientRoutes}}', clientRoutes)
     .replace('{{peopleIndex}}', peopleIndex);
   if (route === '/contact/') return template.replace('{{contactCheck}}', contactCheck);
-  return template.replace('{{buyerTool}}', () => buyerTool(route));
+  return template.replace('{{buyerTool}}', () => buyerTool(route))
+    .replace('{{teamCards}}', teamCards)
+    .replace('{{managerSpotlight}}', () => managerSpotlight(route))
+    .replace('{{agencyContact}}', agencyContact);
 }

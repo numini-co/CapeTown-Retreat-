@@ -603,7 +603,7 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
 .team-images strong {display:block;font:500 1.85rem/1.16 var(--serif);letter-spacing:-.025em}
 .shared-contact {margin-top:1.5rem;padding:1.4rem 0 1.2rem;border-block:1px solid #213e3340}
 .shared-contact p {margin:0 0 .6rem;font-size:1rem}
-.shared-contact a {display:flex;width:fit-content}
+.shared-contact > a {display:flex;width:fit-content}
 #brief .buyer-instruction {font-size:.97rem}
 @media screen {
   #run-sheet .day-mode {display:inline-flex;align-items:center;gap:.65rem;color:var(--shell);border:0;background:transparent;min-height:44px;padding:0;margin-bottom:1rem;cursor:pointer;text-decoration:underline;text-decoration-color:#eed5ae90;text-underline-offset:.35rem}
@@ -714,16 +714,15 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
   .team-images {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .team-images figure:nth-child(2) {margin-top:0}
   .team-images strong {font-size:clamp(1.3rem,3vw,1.85rem)}
-  .lauren-help {display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:clamp(1.3rem,4vw,3.8rem);align-items:center;padding-block:2rem;border-block:1px solid var(--rule);margin-block:1.5rem}
-  .lauren-help img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border-radius:4px}
-  .lauren-help-copy .section-tag {margin:0 0 .65rem}
-  .lauren-help-copy h2 {font-size:clamp(1.6rem,3vw,2.7rem);margin:0 0 .8rem;text-wrap:balance}
-  .lauren-help-copy p {max-width:60ch}
-  .lauren-help-copy .text-link {margin-right:1.25rem;min-height:44px}
+  .manager-help {display:grid;grid-template-columns:minmax(0,min(34vw,340px)) minmax(0,1fr);gap:clamp(1.3rem,4vw,3.8rem);align-items:center;padding-block:2rem;border-block:1px solid var(--rule);margin-block:1.5rem}
+  .manager-help-copy .section-tag {margin:0 0 .65rem}
+  .manager-help-copy h2 {font-size:clamp(1.6rem,3vw,2.7rem);margin:0 0 .8rem;text-wrap:balance}
+  .manager-help-copy p {max-width:60ch}
+  .manager-help-copy .text-link {margin-right:1.25rem;min-height:44px}
 }
 @media screen and (max-width: 540px) {
-  .lauren-help {grid-template-columns:minmax(0,1fr);gap:1.15rem}
-  .lauren-help-photo {max-width:180px}
+  .manager-help {grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .manager-help-photo {max-width:100%}
 }
 /* Cape Town reveal and the host's handover pages */
 .showcase .scene-photo picture{display:block;width:100%;height:100%}
@@ -827,17 +826,63 @@ a.decision-link:hover svg {transform:translate(2px,-2px)}
 }
 
 
-/* Founding team: clear regional ownership at mobile and desktop sizes. */
+/* Project managers and their regional bases. */
 @media screen {
-  .team-intro .founder-grid {gap:clamp(1rem,2vw,1.6rem)}
-  .founder-grid img {display:block}
-  .founder-grid figcaption {margin-top:.7rem;line-height:1.38}
-  .founder-grid strong {font-size:clamp(1.62rem,3.8vw,2.05rem);line-height:1.14}
-  .founder-grid .founder-region {display:block;font-weight:650;font-size:clamp(.87rem,1.25vw,1.04rem);margin:.24rem 0 .18rem}
-  .founder-grid .founder-role {display:block;font-size:clamp(.79rem,1.12vw,.94rem);line-height:1.42}
+  .team-intro .manager-grid {gap:clamp(1rem,2vw,1.6rem)}
+  .manager-grid img {display:block;aspect-ratio:1;object-position:center}
+  .manager-grid figcaption {margin-top:.7rem;line-height:1.38}
+  .manager-grid strong {font-size:clamp(1.62rem,3.8vw,2.05rem);line-height:1.14}
+  .manager-grid .manager-region {display:block;font-weight:650;font-size:clamp(.87rem,1.25vw,1.04rem);margin:.24rem 0 .18rem}
+  .manager-grid .manager-role {display:block;font-size:clamp(.79rem,1.12vw,.94rem);line-height:1.42}
 }
 @media screen and (max-width:380px) {
-  .team-intro .founder-grid {gap:.85rem}
-  .founder-grid .founder-region {font-size:.84rem}
-  .founder-grid .founder-role {font-size:.78rem}
+  .team-intro .manager-grid {gap:.85rem}
+  .manager-grid .manager-region {font-size:.84rem}
+  .manager-grid .manager-role {font-size:.78rem}
 }
+
+/* One enquiry desk, with a different draft for each project manager. */
+.manager-grid .manager-profile {display:block;color:inherit;text-decoration:none}
+.manager-grid .manager-profile:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.17em}
+.manager-grid .manager-role {font-size:clamp(.9rem,1.12vw,1rem);text-wrap:pretty}
+.manager-grid .manager-profile strong {font-size:clamp(1.52rem,2.2vw,2rem);text-wrap:balance}
+.manager-help .section-tag {display:block;color:var(--forest-deep);font-size:1rem;margin:0 0 .28rem}
+.manager-help .section-tag a {font-weight:650;text-underline-offset:.2em}
+.manager-help .manager-title {color:var(--clay);font-weight:550;line-height:1.4;margin:0 0 .95rem}
+.manager-help .manager-summary {margin:0 0 1.2rem;line-height:1.55}
+.manager-help-copy small,.agency-manager small {display:block;margin:.65rem 0 0;color:var(--tide);font-size:.9rem;line-height:1.45}
+.manager-actions {display:flex;gap:.5rem 1.3rem;flex-wrap:wrap;align-items:center}
+.manager-actions .text-link {margin:0;line-height:1.45}
+main a.manager-chat {display:inline-flex;min-height:48px;font:550 1rem/1.3 var(--sans),sans-serif;align-items:center;justify-content:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:999px;background:var(--forest-deep);color:var(--ivory);text-decoration:none;text-align:center;max-width:100%}
+main a.manager-chat:is(:focus-visible,:hover) {background:var(--tide);color:var(--ivory);text-decoration:underline;text-underline-offset:.22em}
+main a.manager-chat:focus-visible,main a.manager-profile:focus-visible {outline:3px solid var(--clay);outline-offset:4px}
+.agency-manager {margin:1.4rem 0 .75rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.agency-manager .agency-lead {display:block;text-decoration:none;line-height:1.4;font-size:.97rem;color:var(--clay)}
+.agency-manager strong {display:block;color:var(--forest-deep);margin-bottom:.3rem;text-decoration:underline;text-underline-offset:.22em}
+main .manager-help-photo {margin:0}
+main .manager-help-photo img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 14%;border-radius:3px}
+main .manager-help-photo figcaption {position:static;display:block;margin-top:.5rem;letter-spacing:normal;line-height:1.4;padding:0;color:var(--tide);font-size:.84rem;background:transparent}
+main .agency-manager .manager-help-photo {max-width:23rem;margin-bottom:1.1rem}
+main .agency-manager .manager-help-photo img {aspect-ratio:1.35}
+@media (max-width:540px) {
+  main .manager-help-photo img,main .agency-manager .manager-help-photo img {aspect-ratio:1.4;object-position:center 10%}
+  main .agency-manager .manager-help-photo {max-width:none}
+}
+@media (max-width:364px) {
+  .manager-grid .manager-profile:nth-child(-n+2) strong {min-height:2.3em;text-wrap:balance}
+}
+.agency-manager p {margin:.95rem 0 1.12rem}
+main .shared-contact p a {display:inline;color:inherit;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+@media (max-width:540px) {
+  .manager-help {gap:1rem}
+  .manager-help .section-tag,.manager-help .manager-title {font-size:.97rem}
+  .manager-grid .manager-role {font-size:.9rem}
+  .manager-grid .manager-profile strong {font-size:1.39rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  main a.manager-chat {transition:background .2s var(--coast-ease)}
+}
+@media (forced-colors:active) {main a.manager-chat {border:1px solid LinkText}}
+@media print {main a.manager-chat {display:none}}
+
+.team-intro .manager-note {margin:.85rem 0 0;color:var(--tide);font-size:.9rem;line-height:1.45}
